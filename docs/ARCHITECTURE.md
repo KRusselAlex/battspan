@@ -1,0 +1,34 @@
+# Architecture
+
+## Layers
+
+| Layer | Folder | Rule |
+| --- | --- | --- |
+| Routes | `src/app/` | Expo Router screens. Compose components; no calculations. |
+| Presentation | `src/components/`, `src/hooks/` | Reusable UI. |
+| Business logic | `src/core/` | Plain TypeScript. Must not import React, React Native or Expo. |
+| Integration and data | `src/services/` | The only place that calls Expo or iOS APIs. Returns `core` types. |
+
+Dependencies point towards `core`. That keeps the logic testable on Ubuntu without a phone.
+Folders for later phases are created when their first file is needed.
+
+## Decisions
+
+| # | Date | Decision | Reason |
+| --- | --- | --- | --- |
+| 1 | 2026-12-26 | Expo SDK 58, not 59 | App Store Expo Go was 58.0.9 and Expo Go runs one SDK version. SDK 59 was in beta. |
+| 2 | 2026-12-26 | Routes in `src/app/` instead of `app/` | Default of the SDK 58 template; keeps all source under `src/`. |
+| 3 | 2026-12-26 | `StyleSheet`, not NativeWind | Enough for the current UI, with no extra dependency. |
+| 4 | 2026-12-26 | No backend | Data stays on the device; nothing planned so far needs a server. |
+| 5 | 2026-12-26 | Unknown values are `null` and shown as "Not reported" | The app must never invent diagnostic data. |
+
+### When SDK 59 arrives
+
+Expo announced that App Store Expo Go moves to SDK 59 in early January 2027. After
+that, a phone with the updated Expo Go will not open this SDK 58 project. Upgrade then with:
+
+```bash
+npx expo install expo@^59.0.0 --fix
+```
+
+Then rerun the checks and the device checklist.
