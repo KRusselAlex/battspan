@@ -1,11 +1,43 @@
+<img src="assets/brand/readme-logo.png" alt="Battspan logo: a battery with a green band between two gaps" width="96">
+
 # Battspan
 
-**Battery + span:** how long something lasts, and the distance between two marks. An evidence-based iPhone battery analysis app, built with React Native, Expo and TypeScript.
+**Don't just trust the battery percentage. Test the battery.**
 
-> Don't just trust the battery percentage. Test the battery.
+Battspan is an iPhone app that helps people judge a battery on evidence, not on one number. It is for:
 
-**Status: early development.** The app has its main screens, a buyer guide for used iPhones, and English and
-French. It cannot analyse a battery yet. See the [roadmap](docs/ROADMAP.md) and [changelog](CHANGELOG.md).
+- **People buying a used iPhone**, who need to know what to check before they pay.
+- **iPhone owners** whose battery seems worse than the percentage says.
+
+## Why it exists
+
+The battery percentage in iPhone Settings is only one figure, and repair tools are reported to be able to change it.
+A seller may not know, or may not say, what happened to a phone. Battspan's answer is to compare several kinds of
+evidence, show where each value comes from, and say clearly what cannot be known.
+
+It never claims to prove that a battery is genuine or that someone cheated. If a battery's own data was altered,
+any app that reads it can be misled, including this one.
+
+## The name
+
+**Battspan = battery + span.** A span is how long something lasts, and also the distance between two marks. The app is
+about both: how a battery ages, and answers given as a range instead of a falsely exact number.
+
+The logo says the same. The outline is a battery, the two gaps are marks on a scale, and the green band between them
+is the span. It is a range, not a charge level, so it never touches the ends.
+
+## Status: early development
+
+| Works now | Planned |
+| --- | --- |
+| Buyer guide: two rules, six checks, reasons not to buy, sources | Import and read iPhone Analytics files |
+| English and French | Compare values and point out what does not match |
+| Main screens, light and dark mode | Battery tests and monitoring, within iOS limits |
+| About, privacy and disclaimer screens | Reports that show the evidence, calculations and sources |
+
+**The app cannot analyse a battery yet.** See the [roadmap](docs/ROADMAP.md) and [changelog](CHANGELOG.md).
+
+Built with React Native, Expo and TypeScript. Data stays on the phone: there is no account and no server.
 
 ## Requirements
 
@@ -54,6 +86,12 @@ python3 scripts/generate-icons.py
 | [Roadmap](docs/ROADMAP.md) | The nine phases |
 | [Legal](docs/legal/README.md) | Draft privacy policy, draft disclaimer, compliance checklist |
 | [Changelog](CHANGELOG.md) | Every notable change |
+
+## Author
+
+Created by [Kouawou Alex-Russel](https://github.com/KRusselAlex).
+
+Battspan is independent, and not affiliated with or endorsed by Apple Inc. iPhone is a trademark of Apple Inc.
 
 ## Licence
 
