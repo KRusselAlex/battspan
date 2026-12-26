@@ -1,4 +1,4 @@
-import { AppMark } from '@/components/app-mark';
+import { BrandLogo } from '@/components/brand-logo';
 import { ListCard } from '@/components/list-card';
 import { ListRow } from '@/components/list-row';
 import { Screen } from '@/components/screen';
@@ -14,8 +14,7 @@ export default function AboutScreen() {
   const unknown = t.about.notReported;
   return (
     <Screen title={t.about.title}>
-      <AppMark />
-      <ThemedText variant="title">{t.appName}</ThemedText>
+      <BrandLogo name={t.appName} />
       <ThemedText color="textSecondary">{t.tagline}</ThemedText>
 
       <ListCard>

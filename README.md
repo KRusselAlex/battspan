@@ -1,6 +1,6 @@
-# Battery Diagnostic
+# Battspan
 
-An evidence-based iPhone battery analysis app, built with React Native, Expo and TypeScript.
+**Battery + span:** how long something lasts, and the distance between two marks. An evidence-based iPhone battery analysis app, built with React Native, Expo and TypeScript.
 
 > Don't just trust the battery percentage. Test the battery.
 
@@ -33,6 +33,14 @@ If the phone cannot connect, see [Testing](docs/TESTING.md#troubleshooting).
 ```bash
 npm run typecheck
 npm test
+```
+
+## Icons
+
+All icons are drawn by one script, which needs Python with Pillow:
+
+```bash
+python3 scripts/generate-icons.py
 ```
 
 ## Documentation

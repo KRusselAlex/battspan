@@ -33,7 +33,9 @@ Working notes, not legal advice. Check the current text of each rule before subm
 - [ ] Apple Developer Program membership in the correct legal name.
 - [ ] App Store privacy details and privacy manifest match what the app does.
 - [ ] Answer the export-compliance (encryption) question.
-- [ ] Replace the Expo placeholder icon and splash image.
-- [ ] Check that the app name is available and not someone else's trademark.
+- [x] Replace the Expo placeholder icon and splash image.
+- [ ] Professional trademark search for "Battspan" (EUIPO, INPI, USPTO and other target countries). First look on
+      2026-12-26: no App Store app in the US or France, no web result, `battspan.com` not registered. This is not a
+      trademark clearance.
 - [ ] Choose a source-code licence, or keep the code proprietary.
 - [ ] Review dependency licences and show required notices in the app.

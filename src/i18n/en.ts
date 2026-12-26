@@ -1,6 +1,6 @@
 /** English is the reference: `fr.ts` must have exactly the same shape. */
 export const en = {
-  appName: 'Battery Diagnostic',
+  appName: 'Battspan',
   tagline: 'Don’t just trust the battery percentage. Test the battery.',
   tabs: {
     dashboard: 'Dashboard',

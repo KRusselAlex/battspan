@@ -1,8 +1,7 @@
 # Third-party notices
 
 This project was generated from Expo's default template (`expo-template-default`, SDK 58).
-Some files, including the placeholder icons in `assets/`, come from it. The template's
-licence is reproduced below. npm dependencies carry their own licences in `node_modules/`.
+Some configuration files come from it. The template's licence is reproduced below. npm dependencies carry their own licences in `node_modules/`.
 
 ---
 

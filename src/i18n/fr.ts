@@ -2,7 +2,7 @@ import type { Translations } from '@/i18n/en';
 
 /** Names of iOS settings follow Apple's French support pages. */
 export const fr: Translations = {
-  appName: 'Battery Diagnostic',
+  appName: 'Battspan',
   tagline: 'Ne vous fiez pas qu’au pourcentage. Testez la batterie.',
   tabs: {
     dashboard: 'Accueil',

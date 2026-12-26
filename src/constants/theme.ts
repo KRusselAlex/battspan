@@ -14,6 +14,8 @@ export const Colors = {
     danger: '#B3261E',
     primary: '#11181C',
     onPrimary: '#FFFFFF',
+    logoShell: '#17607A',
+    logoSpan: '#4FB68B',
   },
   dark: {
     text: '#ECEDEE',
@@ -29,6 +31,8 @@ export const Colors = {
     danger: '#FF9C8F',
     primary: '#ECEDEE',
     onPrimary: '#11181C',
+    logoShell: '#9FD2E3',
+    logoSpan: '#4CC38A',
   },
 } as const;
 

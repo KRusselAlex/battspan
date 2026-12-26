@@ -23,6 +23,8 @@ Add an entry under "Unreleased" in the same commit as the change it describes.
 
 ### Changed
 
+- The app is now called **Battspan** (was "Battery Diagnostic"), with its own logo, app icons (light, dark, tinted)
+  and launch screen.
 - iOS limitations: 5% rounding confirmed by Apple's release notes; corrected the Expo Go background-task entry.
 
 ### Removed
