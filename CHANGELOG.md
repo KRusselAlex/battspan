@@ -7,6 +7,8 @@ Add an entry under "Unreleased" in the same commit as the change it describes.
 
 ### Added
 
+- Introduction, battery tips, "Check online", reported battery health and "Delete all data" screens.
+- Research: layout and field names confirmed on one real Analytics file. Its contents stay private.
 - Contact email in About, the README and the draft privacy policy.
 - README screenshots in English and French, from the browser preview.
 - Roadmap: plan for a user guide.

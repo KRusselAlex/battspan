@@ -16,6 +16,150 @@ export const fr: Translations = {
     notBuilt: 'Pas encore disponible dans cette version.',
     back: 'Retour',
   },
+  percent: (value) => `${value} %`,
+  onboarding: {
+    next: 'Continuer',
+    start: 'J’ai compris, commencer',
+    steps: [
+      {
+        title: 'Testez la batterie, pas le pourcentage',
+        subtitle: 'Voyez les données, et à quel point elles sont sûres.',
+      },
+      { title: 'iOS fixe des limites', subtitle: 'Elles valent pour toutes les apps.' },
+      {
+        title: 'Vos données restent sur cet iPhone',
+        subtitle: 'Pas de compte. L’app n’envoie rien.',
+      },
+    ],
+    scales: {
+      exact: 'Valeur exacte : un trait',
+      range: 'Estimation : une plage',
+      missing: 'Valeur absente : rien',
+      example: 'Ce sont des exemples, pas votre batterie.',
+    },
+    limits: {
+      canTitle: 'Une app peut',
+      can: [
+        'Lire le niveau de la batterie et la recharge',
+        'Lire un fichier que vous choisissez',
+        'Lancer des tests quand elle est ouverte',
+      ],
+      cannotTitle: 'Une app ne peut pas',
+      cannot: [
+        'Lire seule l’état de la batterie',
+        'Surveiller la batterie sans interruption',
+        'Voir ce que consomment les autres apps',
+        'Fonctionner quand l’iPhone est éteint',
+      ],
+      now: 'La lecture de fichiers et les tests arriveront dans de prochaines versions. Le guide d’achat et les conseils sont déjà prêts.',
+    },
+    know: {
+      title: 'Bon à savoir',
+      items: [
+        'Les résultats sont des estimations et peuvent être faux',
+        'Une anomalie ne prouve pas une manipulation',
+        'L’app ne remplace pas un technicien',
+        'App indépendante, non affiliée à Apple',
+      ],
+      link: 'Avertissement complet',
+    },
+  },
+  health: {
+    label: 'Capacité maximum',
+    hint: 'Un nombre entier de 1 à 100',
+    error: 'Entrez un nombre entier de 1 à 100.',
+    enteredByYou: 'Saisi par vous',
+    save: 'Enregistrer',
+    remove: 'Supprimer ce chiffre',
+    whereTitle: 'Où le trouver',
+    steps: [
+      'Ouvrez Réglages, puis Batterie',
+      'Touchez État de santé de la batterie',
+      'Copiez Capacité maximum',
+    ],
+    warning:
+      'C’est ce que l’iPhone affiche. Ce chiffre peut être gonflé : Battspan ne le prend jamais pour une preuve.',
+  },
+  tips: {
+    title: 'Faire durer la batterie',
+    ageingTitle: 'Ralentir le vieillissement',
+    cool: { title: 'Gardez-le au frais', detail: 'Évitez les lieux à plus de 35 °C' },
+    optimised: {
+      title: 'Gardez la recharge optimisée',
+      detail: 'Réglages > Batterie > État de santé de la batterie',
+    },
+    phoneCase: { title: 'Il chauffe en charge ?', detail: 'Retirez l’étui' },
+    storage: { title: 'Rangé pendant des mois ?', detail: 'Laissez-le à environ 50 %' },
+    todayTitle: 'Tenir plus longtemps aujourd’hui',
+    lowPower: {
+      title: 'Mode économie d’énergie',
+      detail: 'Assombrit l’écran et réduit les animations',
+    },
+    brightness: {
+      title: 'Activez la luminosité automatique',
+      detail: 'L’écran s’adapte à la lumière ambiante',
+    },
+    wifi: { title: 'Préférez le Wi-Fi', detail: 'Consomme moins que le réseau cellulaire' },
+    source: {
+      title: 'Lire les conseils d’Apple',
+      detail: 'apple.com',
+      url: 'https://www.apple.com/fr/batteries/maximizing-performance/',
+    },
+  },
+  online: {
+    title: 'Vérifier en ligne',
+    subtitle: 'Les pages et la chaîne d’Apple. L’app ne leur envoie aucune donnée.',
+    links: [
+      {
+        title: 'Garantie et couverture',
+        detail: 'checkcoverage.apple.com',
+        url: 'https://checkcoverage.apple.com/',
+      },
+      {
+        title: 'Une pièce a-t-elle été remplacée ?',
+        detail: 'support.apple.com',
+        url: 'https://support.apple.com/fr-fr/102658',
+      },
+      {
+        title: 'Remplacement de la batterie',
+        detail: 'support.apple.com',
+        url: 'https://support.apple.com/fr-fr/iphone/repair/battery-replacement',
+      },
+      {
+        title: 'Trouver un réparateur agréé',
+        detail: 'locate.apple.com',
+        url: 'https://locate.apple.com/',
+      },
+      {
+        title: 'Contacter l’assistance Apple',
+        detail: 'getsupport.apple.com',
+        url: 'https://getsupport.apple.com/',
+      },
+      {
+        title: 'Vidéos d’Apple Support (en anglais)',
+        detail: 'youtube.com/applesupport',
+        url: 'https://www.youtube.com/applesupport',
+      },
+    ],
+    realTitle: 'Est-ce vraiment une page d’Apple ?',
+    realChecks: [
+      'Cherchez .apple.com juste avant le premier /',
+      'Apple ne demande jamais votre code d’accès',
+      'Appel inattendu ? Raccrochez et utilisez un lien d’ici',
+    ],
+    scam: { title: 'Repérer une arnaque', url: 'https://support.apple.com/fr-fr/102568' },
+  },
+  deleteAll: {
+    title: 'Supprimer toutes les données ?',
+    subtitle: 'Cette action est irréversible.',
+    removesTitle: 'Seront supprimés',
+    health: 'L’état de la batterie que vous avez saisi',
+    language: 'Votre choix de langue',
+    introduction: 'La trace de votre passage dans l’introduction, qui s’affichera de nouveau',
+    backup: 'Une sauvegarde antérieure de l’iPhone peut encore contenir ces données.',
+    confirm: 'Supprimer toutes les données',
+    keep: 'Garder mes données',
+  },
   dashboard: {
     status: 'Données insuffisantes',
     title: 'Pas encore de diagnostic',
@@ -24,7 +168,7 @@ export const fr: Translations = {
     reported: 'État affiché par l’iPhone',
     cycles: 'Nombre de cycles',
     needsFile: 'Nécessite un fichier d’analyse',
-    fromSettings: 'Visible dans les Réglages de l’iPhone',
+    fromSettings: 'À copier depuis les Réglages',
   },
   buyerCard: {
     title: 'Vous achetez un iPhone d’occasion ?',
@@ -54,6 +198,7 @@ export const fr: Translations = {
     language: 'Langue',
     help: 'Aide',
     buyerGuide: 'Acheter un iPhone d’occasion',
+    tips: 'Conseils pour la batterie',
     privacyAndAbout: 'Confidentialité et informations',
     privacy: 'Confidentialité',
     disclaimer: 'Avertissement',
@@ -172,9 +317,11 @@ export const fr: Translations = {
     title: 'Confidentialité',
     points: [
       'Pas de compte, de publicité ni de pistage',
-      'Cette version n’enregistre que votre choix de langue, sur cet iPhone',
+      'L’app n’enregistre que vos réglages et l’état de batterie que vous saisissez, sur cet iPhone',
       'Elle n’envoie rien à l’auteur',
+      'Vous pouvez tout supprimer dans les Réglages',
     ],
+    backup: 'Les sauvegardes de l’iPhone peuvent inclure ces données.',
     links:
       'Les liens s’ouvrent dans votre navigateur. Les sites visités ont leurs propres règles de confidentialité.',
     draft: 'Brouillon : une politique complète sera publiée avant la sortie.',

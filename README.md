@@ -41,7 +41,7 @@ is the span. It is a range, not a charge level, so it never touches the ends.
 | --- | --- |
 | Buyer guide: two rules, six checks, reasons not to buy, sources | Import and read iPhone Analytics files |
 | English and French | Compare values and point out what does not match |
-| Main screens, light and dark mode | Battery tests and monitoring, within iOS limits |
+| Introduction, battery tips, Apple links, reported health, delete all data | Battery tests and monitoring, within iOS limits |
 | About, privacy and disclaimer screens | Reports that show the evidence, calculations and sources |
 
 **The app cannot analyse a battery yet.** See the [roadmap](docs/ROADMAP.md) and [changelog](CHANGELOG.md).

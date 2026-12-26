@@ -62,6 +62,12 @@ IEC and ISO capacity-test procedures are known only through B1. Read them before
 | D3 | [Device turning old iPhones into 'new' ones](https://vietnamnet.vn/en/device-turning-old-iphones-into-new-ones-available-in-vietnam-545547.html), VietNamNet (2019) | Technicians and users say health can be reset to 100% and cycle counts fabricated, and that battery apps are fooled |
 | D4 | JCID product page for a battery "data cycle modify" board, iPhone 11 to 15 Pro Max (seen 2026-12-26) | The vendor states it can reset health data or cycles. Not linked, to avoid promoting it |
 
+## O: Our own observations
+
+| ID | Observation | Used for |
+| --- | --- | --- |
+| O1 | One real Analytics file, one iPhone, iOS 27, read on 2026-12-26. Kept private | File layout and field names. Not a validation |
+
 ## E: Tools
 
 | ID | Source |

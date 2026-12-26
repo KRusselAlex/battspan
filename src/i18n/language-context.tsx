@@ -16,6 +16,7 @@ const TRANSLATIONS: Record<Language, Translations> = { en, fr };
 
 interface LanguageContextValue {
   t: Translations;
+  language: Language;
   preference: LanguagePreference;
   setPreference: (preference: LanguagePreference) => void;
 }
@@ -38,7 +39,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <LanguageContext value={{ t: TRANSLATIONS[language], preference, setPreference }}>
+    <LanguageContext value={{ t: TRANSLATIONS[language], language, preference, setPreference }}>
       {children}
     </LanguageContext>
   );

@@ -50,4 +50,6 @@ Battery Diagnostic - Screens.html
 *.ips
 *.ips.*
 *.analytics
+*.synced
+Analytics-*
 !tests/fixtures/**

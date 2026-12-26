@@ -16,11 +16,14 @@ One phase at a time. The app must stay runnable after each.
 
 ## Phase 2 detail
 
-Built from the 42-screen design: the five tabs in their empty state, Language, Privacy, Disclaimer and About.
+Built from the 42-screen design: the five tabs in their empty state, Language, Privacy, Disclaimer, About, the introduction,
+battery tips, "Check online", reported health and "Delete all data".
 Added to the design: the buyer guide and French.
 
-Still to build from the design: onboarding, battery tips, "Check online", reported-health entry, "Delete all data",
-and the import, test, monitoring and report flows (Phases 4 to 7).
+Still to build from the design: the import, test, monitoring and report flows (Phases 4 to 7).
+
+Changes from the design: the introduction says what *an app* can do, not what this version does; "Delete all data" lists
+only what is really stored and returns to the introduction; Save sits above the keyboard; the health scale grows below 70%.
 
 Differences to settle in the design: "Suspicious" status, "Medium" confidence, test length by time only, and "4,352 mAh"
 as design capacity. The [methodology proposal](METHODOLOGY_PROPOSAL.md) changes all four.

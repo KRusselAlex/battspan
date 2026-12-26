@@ -24,6 +24,21 @@ denominator under D2's gives opposite conclusions. It is excluded from every cal
 D1's example also has a raw capacity (2891) above the nominal one (2716), without explanation.
 A difference between them is therefore not a warning sign.
 
+## What one real file showed (O1)
+
+Seen on 2026-12-26: one iPhone, iOS 27. Values are not published, because they belong to the owner.
+
+- Name: `Analytics-YYYY-MM-DD-HHMMSS.ips.ca.synced`. An importer that accepts only `.ips` would refuse it.
+- About 3 MB and 5,000 lines. **Every line is one JSON object.** The first holds the iOS version and date.
+- D1's key style is confirmed. D2's keys were not found.
+- `MaximumFCC` has a matching `MinimumFCC`, with current values in between: probably lifetime extremes.
+- The file holds both the displayed percentage and the capacities, so **one file can show that they disagree**.
+- It also holds device identifiers, the mobile carrier, the country and names of installed apps. This confirms that
+  files must be read on the phone, and everything outside the battery discarded.
+
+A disagreement has several possible causes: calibration, a different calculation by Apple, a recent battery change, or
+altered data. The file alone cannot say which.
+
 ## Parser requirements
 
 - Support both layouts and keep the original key, text and line position.

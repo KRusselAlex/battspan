@@ -16,6 +16,10 @@ Follow the [README](../README.md#run-it-on-an-iphone), then check:
 - [ ] Settings > About: device and iOS version match the iPhone, and "Running in" says "Expo Go".
 - [ ] The app starts in French if the iPhone is in French, otherwise in English.
 - [ ] Settings > Language: the choice applies at once and is kept after closing the app.
+- [ ] First launch: three introduction pages, then the home screen. They do not return after a restart.
+- [ ] Reported health: the number keyboard does not hide Save. The figure is still there after a restart.
+- [ ] Delete all data: the introduction returns and the figure is gone, also after a restart.
+- [ ] Check online: every link opens.
 - [ ] Buyer guide: ticks work, and the links open in the browser.
 - [ ] Text stays readable with a large iOS text size.
 - [ ] Switching between light and dark mode changes the colours.

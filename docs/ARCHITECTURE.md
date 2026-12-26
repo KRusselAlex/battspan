@@ -24,6 +24,8 @@ Folders for later phases are created when their first file is needed.
 | 6 | 2026-12-26 | Traceability is a core requirement | Every finding links to its evidence, calculation version and sources. See the [proposal](METHODOLOGY_PROPOSAL.md) (awaiting approval). |
 | 7 | 2026-12-26 | Own typed dictionary (`src/i18n/`), no translation library | Two languages and fixed texts. A missing French key fails the type check. |
 | 8 | 2026-12-26 | Settings in `expo-sqlite/kv-store` | SQLite is already planned. The web preview uses browser storage. |
+| 9 | 2026-12-26 | Shared state in React context (`src/state/`), no state library | Three stored values. Revisit when reports exist. |
+| 10 | 2026-12-26 | All storage keys in one typed list | "Delete all data" cannot miss a key. |
 
 To add a text: add it to `src/i18n/en.ts`, then to `fr.ts`. Never write text directly in a screen.
 

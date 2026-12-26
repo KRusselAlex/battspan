@@ -1,41 +1,69 @@
 import { useRouter, type Href } from 'expo-router';
+import type { ReactNode } from 'react';
 import { Linking, Pressable, StyleSheet, View } from 'react-native';
 
-import { Icon } from '@/components/icon';
+import { Icon, type IconName } from '@/components/icon';
 import { ThemedText } from '@/components/themed-text';
-import { Spacing } from '@/constants/theme';
+import { Radius, Spacing, type ThemeColor } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
 interface ListRowProps {
   title: string;
   detail?: string;
   value?: string;
+  icon?: IconName;
+  /** Draws the icon on a tile and the title in bold, for rows that give advice. */
+  isTip?: boolean;
+  color?: ThemeColor;
   /** An app route, or an external address. Without either, the row is plain text. */
   href?: Href;
   url?: string;
   isFirst?: boolean;
+  /** Drawn under the text, at full width. */
+  children?: ReactNode;
 }
 
-export function ListRow({ title, detail, value, href, url, isFirst = false }: ListRowProps) {
+export function ListRow({
+  title,
+  detail,
+  value,
+  icon,
+  isTip = false,
+  color = 'text',
+  href,
+  url,
+  isFirst = false,
+  children,
+}: ListRowProps) {
   const theme = useTheme();
   const router = useRouter();
   const content = (
     <>
-      <View style={styles.text}>
-        <ThemedText variant="row">{title}</ThemedText>
-        {detail ? (
-          <ThemedText variant="caption" color="textSecondary">
-            {detail}
+      <View style={styles.line}>
+        {icon ? (
+          <View style={isTip && [styles.tile, { backgroundColor: theme.neutral }]}>
+            <Icon name={icon} size={isTip ? 20 : 22} color={theme[color]} />
+          </View>
+        ) : null}
+        <View style={styles.text}>
+          <ThemedText variant="row" color={color} style={isTip && styles.bold}>
+            {title}
+          </ThemedText>
+          {detail ? (
+            <ThemedText variant="caption" color="textSecondary">
+              {detail}
+            </ThemedText>
+          ) : null}
+        </View>
+        {value ? (
+          <ThemedText color="textSecondary" style={styles.value}>
+            {value}
           </ThemedText>
         ) : null}
+        {href ? <Icon name="chevron" size={18} color={theme.tick} /> : null}
+        {url ? <Icon name="external" size={18} color={theme.accent} /> : null}
       </View>
-      {value ? (
-        <ThemedText color="textSecondary" style={styles.value}>
-          {value}
-        </ThemedText>
-      ) : null}
-      {href ? <Icon name="chevron" size={18} color={theme.tick} /> : null}
-      {url ? <Icon name="external" size={18} color={theme.accent} /> : null}
+      {children}
     </>
   );
   const rowStyle = [styles.row, !isFirst && { borderColor: theme.border, borderTopWidth: 1 }];
@@ -62,14 +90,17 @@ export function ListRow({ title, detail, value, href, url, isFirst = false }: Li
 }
 
 const styles = StyleSheet.create({
-  row: {
+  row: { gap: Spacing.sm, justifyContent: 'center', minHeight: 48, paddingVertical: Spacing.md },
+  line: { alignItems: 'center', flexDirection: 'row', gap: Spacing.md },
+  tile: {
     alignItems: 'center',
-    flexDirection: 'row',
-    gap: Spacing.md,
-    minHeight: 48,
-    paddingVertical: Spacing.md,
+    borderRadius: Radius.badge,
+    height: 40,
+    justifyContent: 'center',
+    width: 40,
   },
   text: { flex: 1, gap: 2 },
+  bold: { fontWeight: '600' },
   value: { flexShrink: 1, textAlign: 'right' },
   pressed: { opacity: 0.6 },
 });

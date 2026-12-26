@@ -13,7 +13,7 @@ export default function PrivacyScreen() {
           <IconLine key={point} icon="check" color="accent" body={point} />
         ))}
       </Card>
-      <ThemedText color="textSecondary">{privacy.links}</ThemedText>
+      <ThemedText color="textSecondary">{privacy.backup} {privacy.links}</ThemedText>
       <ThemedText color="textSecondary">{privacy.draft}</ThemedText>
     </Screen>
   );

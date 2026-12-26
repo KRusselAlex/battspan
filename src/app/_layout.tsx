@@ -3,11 +3,14 @@ import { StatusBar } from 'expo-status-bar';
 
 import { useTheme } from '@/hooks/use-theme';
 import { LanguageProvider, useLanguage } from '@/i18n/language-context';
+import { AppDataProvider, useAppData } from '@/state/app-data-context';
 
 export default function RootLayout() {
   return (
     <LanguageProvider>
-      <RootStack />
+      <AppDataProvider>
+        <RootStack />
+      </AppDataProvider>
     </LanguageProvider>
   );
 }
@@ -15,6 +18,7 @@ export default function RootLayout() {
 function RootStack() {
   const theme = useTheme();
   const { t } = useLanguage();
+  const { introductionSeen } = useAppData();
   return (
     <>
       <StatusBar style="auto" />
@@ -27,7 +31,15 @@ function RootStack() {
           headerTintColor: theme.accent,
           headerShadowVisible: false,
         }}>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Protected guard={!introductionSeen} redirectTo="(tabs)">
+          <Stack.Screen name="onboarding" options={{ headerShown: false }} />
+        </Stack.Protected>
+        {/* Deleting all data closes this group, which returns the user to the introduction. */}
+        <Stack.Protected guard={introductionSeen} redirectTo="onboarding">
+          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+          <Stack.Screen name="reported-health" />
+          <Stack.Screen name="delete-all-data" />
+        </Stack.Protected>
       </Stack>
     </>
   );

@@ -3,6 +3,7 @@ import { fr } from '@/i18n/fr';
 
 /** Lists every text with its path. TypeScript checks keys, but not list lengths or empty texts. */
 function texts(value: unknown, path = ''): [string, string | null][] {
+  if (typeof value === 'function') return [[path, value(89)]];
   if (typeof value === 'string' || value === null) return [[path, value]];
   return Object.entries(value as object).flatMap(([key, child]) => texts(child, `${path}.${key}`));
 }
@@ -17,8 +18,19 @@ describe('translations', () => {
     expect(empty).toEqual([]);
   });
 
+  it('list one icon-matched link per entry, in the same order', () => {
+    expect(fr.online.links.map((link) => link.detail)).toEqual(
+      en.online.links.map((link) => link.detail),
+    );
+  });
+
   it('link only to https pages', () => {
-    const sources = [...en.buyer.sources, ...fr.buyer.sources];
+    const sources = [en, fr].flatMap((language) => [
+      ...language.buyer.sources,
+      ...language.online.links,
+      language.online.scam,
+      language.tips.source,
+    ]);
     expect(sources.every((source) => source.url.startsWith('https://'))).toBe(true);
   });
 });
