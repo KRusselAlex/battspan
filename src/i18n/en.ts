@@ -263,6 +263,7 @@ export const en = {
       lowBattery: 'The battery reached 20%.',
       pluggedIn: 'The charger was connected.',
       stopped: 'You ended it.',
+      interrupted: 'The app was closed or the iPhone was off.',
     },
     meaningTitle: 'Is this good or bad?',
     meaning:
@@ -271,6 +272,28 @@ export const en = {
     method:
       'We time the moments when the level drops, from the first drop to the last. The range covers timing errors only. iOS may also be wrong about the level itself. This method is new and has not been checked against measuring equipment.',
     remove: 'Delete this result',
+  },
+  interrupted: {
+    title: 'Did your iPhone shut down?',
+    stopped: (test: string) => `Your ${test} test stopped early.`,
+    answer: 'Answer',
+    lastReading: 'Last level read',
+    reopened: 'App opened again',
+    question: 'What happened?',
+    causes: {
+      shutdown: 'It switched off by itself',
+      switchedOff: 'I switched it off',
+      leftApp: 'I closed or left the app',
+      unsure: 'I am not sure',
+    },
+    choose: 'Choose an answer to continue.',
+    why: 'The app cannot see a shutdown, so only you can tell. Switching off with charge left can be a sign of a weak battery.',
+    save: 'Save answer',
+    discard: 'Discard this test',
+    yourAnswer: 'Your answer',
+    change: 'Change your answer',
+    shutdownMeaning:
+      'A weak battery, cold, or a software problem can cause this. If it happens again, have the battery tested.',
   },
   importFile: {
     title: 'Import Analytics file',
@@ -400,6 +423,15 @@ export const en = {
         title: 'Insufficient data',
         body: 'There is not enough to judge the battery. This does not mean there is a problem.',
       },
+    },
+    shutdown: {
+      title: 'Shutdowns you reported',
+      body: 'You reported that the iPhone switched off by itself. That can be a sign of a weak battery.',
+      confidence: 'Confidence: low. This rests on your answer. The app cannot see a shutdown or its cause.',
+      note: 'The level is the last one read before the shutdown. It may have been lower when the iPhone switched off.',
+      next: [
+        'If it switches off again, note the battery level and ask Apple or an authorised repairer to test it',
+      ],
     },
     confidence: {
       low: 'Confidence: low. Apple does not publish the meaning of these values, and our method has not been validated.',

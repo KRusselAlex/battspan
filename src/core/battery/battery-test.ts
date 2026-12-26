@@ -1,11 +1,15 @@
 import { drainRate } from './drain-rate';
-import { isPluggedIn, type Reading } from './reading';
+import { isPluggedIn, READING_INTERVAL, type Reading } from './reading';
 
 export const TEST_KINDS = ['mixed', 'idle'] as const;
 export type TestKind = (typeof TEST_KINDS)[number];
 
-const END_REASONS = ['complete', 'lowBattery', 'pluggedIn', 'stopped'] as const;
+const END_REASONS = ['complete', 'lowBattery', 'pluggedIn', 'stopped', 'interrupted'] as const;
 export type EndReason = (typeof END_REASONS)[number];
+
+/** What the user says happened. The app cannot see a shutdown by itself. */
+export const INTERRUPTION_CAUSES = ['shutdown', 'switchedOff', 'leftApp', 'unsure'] as const;
+export type InterruptionCause = (typeof INTERRUPTION_CAUSES)[number];
 
 export interface ActiveTest {
   kind: TestKind;
@@ -16,6 +20,10 @@ export interface ActiveTest {
 export interface FinishedTest extends ActiveTest {
   endedAt: number;
   endReason: EndReason;
+  /** Interrupted tests only: when the app started again. */
+  reopenedAt?: number;
+  /** Interrupted tests only. Missing until the user answers. */
+  cause?: InterruptionCause;
 }
 
 export const CHANGES_NEEDED = 3;
@@ -31,6 +39,25 @@ export function testEndReason(readings: Reading[]): EndReason | null {
   if (isPluggedIn(last)) return 'pluggedIn';
   if (drainRate(readings).changes >= CHANGES_NEEDED) return 'complete';
   return last.level <= LOWEST_LEVEL ? 'lowBattery' : null;
+}
+
+/**
+ * Call this when the app starts, with the test that was still running. iOS resumes a paused app
+ * where it was, so starting from zero means that the app was closed or the iPhone was off.
+ * Returns the test, ended at its last reading, or null when the pause was too short to matter.
+ */
+export function interruptedTest(
+  test: ActiveTest,
+  readings: Reading[],
+  now: number,
+): FinishedTest | null {
+  const endedAt = readings[readings.length - 1]?.at ?? test.startedAt;
+  if (now - endedAt <= READING_INTERVAL) return null;
+  return { ...test, endedAt, endReason: 'interrupted', reopenedAt: now };
+}
+
+export function needsAnswer(test: FinishedTest): boolean {
+  return test.endReason === 'interrupted' && test.cause === undefined;
 }
 
 export function testPhase(kind: TestKind, elapsed: number): 'still' | 'moving' {
@@ -62,10 +89,15 @@ export function parseActiveTest(stored: string | null): ActiveTest | null {
 export function parseTests(stored: string | null): FinishedTest[] {
   const value = parse(stored);
   if (!Array.isArray(value)) return [];
-  return value.filter(
-    (test): test is FinishedTest =>
-      isActiveTest(test) &&
-      Number.isFinite((test as FinishedTest).endedAt) &&
-      END_REASONS.includes((test as FinishedTest).endReason),
-  );
+  return value
+    .filter(
+      (test): test is FinishedTest =>
+        isActiveTest(test) &&
+        Number.isFinite((test as FinishedTest).endedAt) &&
+        END_REASONS.includes((test as FinishedTest).endReason),
+    )
+    .map((test) =>
+      // An unreadable answer is asked again.
+      test.cause && !INTERRUPTION_CAUSES.includes(test.cause) ? { ...test, cause: undefined } : test,
+    );
 }

@@ -2,12 +2,13 @@ import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 import { createContext, use, useEffect, useState, type ReactNode } from 'react';
 
 import {
+  interruptedTest,
   parseActiveTest,
   parseTests,
   testEndReason,
   type ActiveTest,
-  type EndReason,
   type FinishedTest,
+  type InterruptionCause,
   type TestKind,
 } from '@/core/battery/battery-test';
 import type { Reading } from '@/core/battery/reading';
@@ -29,19 +30,31 @@ interface BatteryContextValue {
   stopTest: () => void;
   /** Newest first. */
   tests: FinishedTest[];
+  answerInterruption: (startedAt: number, cause: InterruptionCause) => void;
   removeTest: (startedAt: number) => void;
   removeAllBatteryData: () => void;
 }
 
 const BatteryContext = createContext<BatteryContextValue | null>(null);
 
-function saveFinished(test: ActiveTest, endedAt: number, endReason: EndReason): FinishedTest[] {
+function saveFinished(test: FinishedTest): FinishedTest[] {
   // Read again from storage, so that an older list in memory can never overwrite a newer one.
   const saved = parseTests(settingsStorage.get('tests'));
-  const tests = [{ ...test, endedAt, endReason }, ...saved];
+  const tests = [test, ...saved];
   settingsStorage.set('tests', JSON.stringify(tests));
   settingsStorage.remove('activeTest');
   return tests;
+}
+
+/** The test to continue after the app starts. An interrupted one is moved to the finished tests. */
+function restoreActiveTest(): ActiveTest | null {
+  const test = parseActiveTest(settingsStorage.get('activeTest'));
+  if (!test) return null;
+  const now = Date.now();
+  const interrupted = interruptedTest(test, readingStorage.between(test.startedAt, now), now);
+  if (!interrupted) return test;
+  saveFinished(interrupted);
+  return null;
 }
 
 export function BatteryProvider({ children }: { children: ReactNode }) {
@@ -50,9 +63,9 @@ export function BatteryProvider({ children }: { children: ReactNode }) {
   const [isMonitoring, setMonitoringState] = useState(
     () => settingsStorage.get('monitoring') === 'on',
   );
-  const [activeTest, setActiveTest] = useState(() =>
-    parseActiveTest(settingsStorage.get('activeTest')),
-  );
+  // Before `tests`, because it can add to them, and before the first look at the battery: after a
+  // shutdown the iPhone is often charging, which would end the test as "plugged in".
+  const [activeTest, setActiveTest] = useState(restoreActiveTest);
   const [tests, setTests] = useState(() => parseTests(settingsStorage.get('tests')));
 
   useEffect(
@@ -64,7 +77,7 @@ export function BatteryProvider({ children }: { children: ReactNode }) {
         if (!activeTest) return;
         const reason = testEndReason(readingStorage.between(activeTest.startedAt, at));
         if (reason) {
-          setTests(saveFinished(activeTest, at, reason));
+          setTests(saveFinished({ ...activeTest, endedAt: at, endReason: reason }));
           setActiveTest(null);
         }
       }),
@@ -91,14 +104,21 @@ export function BatteryProvider({ children }: { children: ReactNode }) {
 
   function stopTest() {
     if (!activeTest) return;
-    setTests(saveFinished(activeTest, Date.now(), 'stopped'));
+    setTests(saveFinished({ ...activeTest, endedAt: Date.now(), endReason: 'stopped' }));
     setActiveTest(null);
   }
 
+  function storeTests(changed: FinishedTest[]) {
+    settingsStorage.set('tests', JSON.stringify(changed));
+    setTests(changed);
+  }
+
+  function answerInterruption(startedAt: number, cause: InterruptionCause) {
+    storeTests(tests.map((test) => (test.startedAt === startedAt ? { ...test, cause } : test)));
+  }
+
   function removeTest(startedAt: number) {
-    const rest = tests.filter((test) => test.startedAt !== startedAt);
-    settingsStorage.set('tests', JSON.stringify(rest));
-    setTests(rest);
+    storeTests(tests.filter((test) => test.startedAt !== startedAt));
   }
 
   /** The caller empties the settings storage. */
@@ -120,6 +140,7 @@ export function BatteryProvider({ children }: { children: ReactNode }) {
         startTest,
         stopTest,
         tests,
+        answerInterruption,
         removeTest,
         removeAllBatteryData,
       }}>

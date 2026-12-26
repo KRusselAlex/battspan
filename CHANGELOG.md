@@ -7,6 +7,8 @@ Add an entry under "Unreleased" in the same commit as the change it describes.
 
 ### Added
 
+- "Did your iPhone shut down?": asked when the app was closed or the iPhone was off during a battery test. A reported
+  shutdown (AN-3) appears in the report, which then says "Needs attention".
 - Report history: keep a report exactly as it was, open it later, export it again or remove it.
 - Reports list the version of each calculation.
 - Battery report: status, confidence, evidence, changes, tests, limits, next steps and the calculation with its numbers.
@@ -18,7 +20,7 @@ Add an entry under "Unreleased" in the same commit as the change it describes.
   field name. Compares the capacity with the highest recorded (CALC-I, version 1), without judging it.
 - `expo-document-picker` and `expo-file-system`.
 - Monitoring: records the battery level while the app is open, with a chart of today and every gap shown.
-- Battery tests "Mixed use" and "Idle": they end by themselves, survive an app restart and give the drain as a range
+- Battery tests "Mixed use" and "Idle": they end by themselves and give the drain as a range
   (CALC-E, version 1).
 - `expo-battery` and `expo-keep-awake`. Readings are stored on the phone and removed by "Delete all data".
 - Introduction, battery tips, "Check online", reported battery health and "Delete all data" screens.

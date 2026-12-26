@@ -1,7 +1,13 @@
 import { drainRate } from '@/core/battery/drain-rate';
 import { observedPeriods, observedTime } from '@/core/battery/observed-periods';
 import { toReading, type Reading } from '@/core/battery/reading';
-import { parseTests, testEndReason, testPhase } from '@/core/battery/battery-test';
+import {
+  interruptedTest,
+  needsAnswer,
+  parseTests,
+  testEndReason,
+  testPhase,
+} from '@/core/battery/battery-test';
 import { formatDuration } from '@/core/format-duration';
 
 const MINUTE = 60_000;
@@ -123,6 +129,37 @@ describe('battery test', () => {
       'still',
     ]);
     expect(testPhase('idle', 5 * MINUTE)).toBe('still');
+  });
+
+  it('is interrupted when the app starts again more than a minute after the last reading', () => {
+    const test = { kind: 'mixed' as const, startedAt: 0 };
+    const readings = record(30, hourlyDrop);
+    expect(interruptedTest(test, readings, 31 * MINUTE)).toBeNull();
+    // A shutdown and restart can take less than the three minutes that count as a gap.
+    const interrupted = interruptedTest(test, readings, 32 * MINUTE);
+    expect(interrupted).toEqual({
+      ...test,
+      endedAt: 30 * MINUTE,
+      endReason: 'interrupted',
+      reopenedAt: 32 * MINUTE,
+    });
+    expect(interruptedTest(test, [], 5 * MINUTE)?.endedAt).toBe(0);
+    // The clock was set back.
+    expect(interruptedTest(test, readings, 10 * MINUTE)).toBeNull();
+  });
+
+  it('asks about an interrupted test until there is a valid answer', () => {
+    const test = { kind: 'idle' as const, startedAt: 1, endedAt: 2 };
+    expect(needsAnswer({ ...test, endReason: 'stopped' })).toBe(false);
+    expect(needsAnswer({ ...test, endReason: 'interrupted' })).toBe(true);
+    expect(needsAnswer({ ...test, endReason: 'interrupted', cause: 'unsure' })).toBe(false);
+    const saved = parseTests(
+      JSON.stringify([
+        { ...test, endReason: 'interrupted', cause: 'shutdown' },
+        { ...test, endReason: 'interrupted', cause: 'oops' },
+      ]),
+    );
+    expect(saved.map((item) => item.cause)).toEqual(['shutdown', undefined]);
   });
 
   it('ignores damaged saved tests', () => {

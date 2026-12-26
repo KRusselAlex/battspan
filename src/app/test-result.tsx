@@ -71,6 +71,27 @@ export default function TestResultScreen() {
           title={result.endedTitle}
           body={result.endReasons[test.endReason]}
         />
+        {test.endReason === 'interrupted' ? (
+          <>
+            {test.cause ? (
+              <IconLine
+                icon={test.cause === 'shutdown' ? 'warning' : 'pencil'}
+                color={test.cause === 'shutdown' ? 'warning' : 'textSecondary'}
+                title={`${t.interrupted.yourAnswer}: ${t.interrupted.causes[test.cause]}`}
+                body={test.cause === 'shutdown' ? t.interrupted.shutdownMeaning : undefined}
+              />
+            ) : null}
+            <TextLink
+              label={test.cause ? t.interrupted.change : t.interrupted.answer}
+              onPress={() =>
+                router.push({
+                  pathname: '/test-interrupted',
+                  params: { startedAt: test.startedAt },
+                })
+              }
+            />
+          </>
+        ) : null}
         {away > MAX_SPACING ? (
           <IconLine icon="warning" color="warning" body={t.run.away(formatDuration(away))} />
         ) : null}

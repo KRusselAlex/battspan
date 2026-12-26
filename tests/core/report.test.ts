@@ -148,3 +148,34 @@ describe('report history', () => {
   it('names the PDF after the local day', () =>
     expect(pdfName(new Date(2026, 2, 5, 0, 10).getTime())).toBe('Battspan-2026-03-05.pdf'));
 });
+
+describe('a reported shutdown (AN-3)', () => {
+  const test = {
+    ...FULL.tests[0],
+    endReason: 'interrupted' as const,
+    reopenedAt: 200 * MINUTE,
+    cause: 'shutdown' as const,
+  };
+
+  it('needs attention, even without a file', () => {
+    const report = make({ ...EMPTY, tests: [test] });
+    expect(report.status).toMatchObject({ title: 'Needs attention', tone: 'warning' });
+    expect(report.status.body).toMatch(/You reported/);
+    expect(report.status.confidence).toMatch(/your answer/);
+    const section = report.sections.find(({ title }) => title === 'Shutdowns you reported');
+    expect(section?.rows).toHaveLength(1);
+    expect(section?.notes?.[0]).toMatch(/may have been lower/);
+  });
+
+  it('does not hide a conflict between values', () => {
+    const report = make({ ...FULL, tests: [test] });
+    expect(report.status.title).toBe('Needs further investigation');
+    expect(report.sections.map(({ title }) => title)).toContain('Shutdowns you reported');
+  });
+
+  it.each(['switchedOff', 'leftApp', 'unsure', undefined] as const)('is not assumed from %p', (cause) => {
+    const report = make({ ...EMPTY, tests: [{ ...test, cause }] });
+    expect(report.status.title).toBe('Insufficient data');
+    expect(report.sections.map(({ title }) => title)).not.toContain('Shutdowns you reported');
+  });
+});

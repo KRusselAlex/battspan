@@ -50,6 +50,7 @@ function RootStack() {
           <Stack.Screen name="test-prepare" />
           <Stack.Screen name="test-run" />
           <Stack.Screen name="test-result" />
+          <Stack.Screen name="test-interrupted" />
         </Stack.Protected>
       </Stack>
     </>

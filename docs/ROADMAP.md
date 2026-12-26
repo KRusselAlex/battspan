@@ -41,8 +41,9 @@ Built before Phases 3 and 4 because the owner asked for a test first. Only the c
 
 - A test ends after three timed level drops, at 20%, or when plugged in. The design's Quick, Standard and Extended
   lengths are not used: a fixed time can end before the level has moved.
-- After an interruption the test continues, and measuring starts again after the gap.
-- Not built: the "Did your iPhone shut down?" question, temperature state, brightness and network records, and the
+- After a pause the test continues, and measuring starts again after the gap. If the app had to start from zero more
+  than a minute after the last reading, the test ends there and the app asks whether the iPhone shut down.
+- Not built: temperature state, brightness and network records, and the
   video, browsing, graphics and charging tests.
 
 Changes from the design: the introduction says what *an app* can do, not what this version does; "Delete all data" lists

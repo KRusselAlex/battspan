@@ -60,7 +60,7 @@ export interface ReportTexts {
 const TESTS_SHOWN = 5;
 
 /** Raise a version here and in docs/technical/CALCULATION_REGISTRY.md when a calculation changes. */
-const METHODS = 'CALC-D v1, CALC-E v1, CALC-I v1, CALC-J v1, CALC-K v1, AN-1 v1';
+const METHODS = 'CALC-D v1, CALC-E v1, CALC-I v1, CALC-J v1, CALC-K v1, AN-1 v1, AN-3 v1';
 
 const TONES: Partial<Record<ReportStatus | CapacityGap['level'], Tone>> = {
   investigate: 'danger',
@@ -69,8 +69,14 @@ const TONES: Partial<Record<ReportStatus | CapacityGap['level'], Tone>> = {
   some: 'warning',
 };
 
-export function reportStatus(gap: CapacityGap | null, cyclesDecreased: boolean): ReportStatus {
+export function reportStatus(
+  gap: CapacityGap | null,
+  cyclesDecreased: boolean,
+  reportedShutdown = false,
+): ReportStatus {
   if (cyclesDecreased || gap?.level === 'big') return 'investigate';
+  // AN-3. An ordinary weak battery explains it, so it is not a conflict between values.
+  if (reportedShutdown) return 'attention';
   // An estimate above the shown figure means that our reference is wrong.
   if (!gap || gap.level === 'higher') return 'insufficient';
   return gap.level === 'some' ? 'attention' : 'normal';
@@ -82,7 +88,9 @@ export function createReport(input: ReportInput, texts: ReportTexts): BatteryRep
   const [file, previous] = input.files;
   const gap = file ? capacityGap(file) : null;
   const comparison = previous ? compareReports(previous, file) : null;
-  const status = reportStatus(gap, comparison?.cyclesDecreased ?? false);
+  const shutdowns = input.tests.filter((test) => test.cause === 'shutdown');
+  const status = reportStatus(gap, comparison?.cyclesDecreased ?? false, shutdowns.length > 0);
+  const isAboutShutdown = status === 'attention' && shutdowns.length > 0;
   const dateOf = ({ recordedAt }: SavedReport) =>
     recordedAt ? formatDate(recordedAt) : t.analytics.unknownDate;
 
@@ -123,6 +131,13 @@ export function createReport(input: ReportInput, texts: ReportTexts): BatteryRep
             : [t.compare.note],
         }
       : null,
+    shutdowns.length > 0
+      ? {
+          title: report.shutdown.title,
+          rows: shutdowns.map((test) => shutdownRow(test, texts)),
+          notes: [report.shutdown.note, t.interrupted.shutdownMeaning],
+        }
+      : null,
     input.tests.length > 0
       ? {
           title: t.tabs.tests,
@@ -134,7 +149,10 @@ export function createReport(input: ReportInput, texts: ReportTexts): BatteryRep
       title: report.unknownTitle,
       items: [...report.unknown, ...(input.tests.length > 0 ? [] : [report.noTest])],
     },
-    { title: report.nextTitle, items: report.next[status] },
+    {
+      title: report.nextTitle,
+      items: [...(shutdowns.length > 0 ? report.shutdown.next : []), ...report.next[status]],
+    },
     {
       title: report.methodTitle,
       notes: [
@@ -152,9 +170,16 @@ export function createReport(input: ReportInput, texts: ReportTexts): BatteryRep
     estimate: gap ? t.gap.range(gap.range) : null,
     status: {
       title: report.status[status].title,
-      body: report.status[status].body,
-      confidence:
-        status === 'insufficient' ? report.confidence.notAssessable : report.confidence.low,
+      body: isAboutShutdown
+        ? [report.shutdown.body, gap?.level === 'some' && report.status.attention.body]
+            .filter(Boolean)
+            .join(' ')
+        : report.status[status].body,
+      confidence: isAboutShutdown
+        ? report.shutdown.confidence
+        : status === 'insufficient'
+          ? report.confidence.notAssessable
+          : report.confidence.low,
       tone: TONES[status],
     },
     sections: sections.filter(
@@ -247,6 +272,19 @@ function testRow(
       .filter(Boolean)
       .join(' '),
     value: rate ? t.battery.rate(rate) : t.result.noRate,
+  };
+}
+
+function shutdownRow(
+  test: ReportInput['tests'][number],
+  { t, formatDate }: ReportTexts,
+): ReportRow {
+  const last = test.readings[test.readings.length - 1];
+  return {
+    label: formatDate(test.endedAt),
+    detail: t.interrupted.lastReading,
+    value: last ? t.percent(last.level) : t.battery.unknown,
+    tone: 'warning',
   };
 }
 

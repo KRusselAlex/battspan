@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 
 import { Button } from '@/components/button';
 import { Card } from '@/components/card';
+import { InterruptedTestCard } from '@/components/interrupted-test-card';
 import { ListCard } from '@/components/list-card';
 import { ListRow } from '@/components/list-row';
 import { Screen } from '@/components/screen';
@@ -21,6 +22,7 @@ export default function TestsScreen() {
   const { activeTest, tests } = useBattery();
   return (
     <Screen title={t.tabs.tests} subtitle={t.tests.intro} isTab>
+      <InterruptedTestCard />
       {activeTest ? (
         <Card background="neutral" border="neutral">
           <ThemedText variant="heading">{t.tests.running}</ThemedText>

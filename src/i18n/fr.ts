@@ -285,6 +285,7 @@ export const fr: Translations = {
       lowBattery: 'La batterie a atteint 20 %.',
       pluggedIn: 'Le chargeur a été branché.',
       stopped: 'Vous l’avez arrêté.',
+      interrupted: 'L’app a été fermée ou l’iPhone était éteint.',
     },
     meaningTitle: 'Est-ce bon ou mauvais ?',
     meaning:
@@ -293,6 +294,28 @@ export const fr: Translations = {
     method:
       'Nous chronométrons les baisses du niveau, de la première à la dernière. La plage couvre seulement les erreurs de temps. iOS peut aussi se tromper sur le niveau lui-même. Cette méthode est nouvelle et n’a pas été comparée à un appareil de mesure.',
     remove: 'Supprimer ce résultat',
+  },
+  interrupted: {
+    title: 'Votre iPhone s’est-il éteint ?',
+    stopped: (test) => `Votre test « ${test} » s’est arrêté trop tôt.`,
+    answer: 'Répondre',
+    lastReading: 'Dernier niveau lu',
+    reopened: 'App rouverte',
+    question: 'Que s’est-il passé ?',
+    causes: {
+      shutdown: 'Il s’est éteint tout seul',
+      switchedOff: 'Je l’ai éteint',
+      leftApp: 'J’ai fermé ou quitté l’app',
+      unsure: 'Je ne sais pas',
+    },
+    choose: 'Choisissez une réponse pour continuer.',
+    why: 'L’app ne peut pas voir une extinction : seule votre réponse peut le dire. S’éteindre avec de la charge restante peut être le signe d’une batterie faible.',
+    save: 'Enregistrer la réponse',
+    discard: 'Supprimer ce test',
+    yourAnswer: 'Votre réponse',
+    change: 'Modifier votre réponse',
+    shutdownMeaning:
+      'Une batterie faible, le froid ou un problème logiciel peuvent en être la cause. Si cela se reproduit, faites tester la batterie.',
   },
   importFile: {
     title: 'Importer un fichier d’analyse',
@@ -425,6 +448,16 @@ export const fr: Translations = {
         title: 'Données insuffisantes',
         body: 'Il n’y a pas assez de données pour juger la batterie. Cela ne veut pas dire qu’il y a un problème.',
       },
+    },
+    shutdown: {
+      title: 'Extinctions que vous avez signalées',
+      body: 'Vous avez signalé que l’iPhone s’est éteint tout seul. Cela peut être le signe d’une batterie faible.',
+      confidence:
+        'Confiance : faible. Cela repose sur votre réponse. L’app ne peut voir ni une extinction, ni sa cause.',
+      note: 'C’est le dernier niveau lu avant l’extinction. Il était peut-être plus bas quand l’iPhone s’est éteint.',
+      next: [
+        'S’il s’éteint encore, notez le niveau de la batterie et demandez à Apple ou à un réparateur agréé de la tester',
+      ],
     },
     confidence: {
       low: 'Confiance : faible. Apple ne publie pas le sens de ces valeurs, et notre méthode n’a pas été validée.',

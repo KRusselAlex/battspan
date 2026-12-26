@@ -10,7 +10,8 @@ The app reads the device model, system version and app version to show them on s
 store them or send them to the publisher. It stores on the device: the chosen language, the battery
 health figure the user enters with its date, and whether the introduction was seen. While recording is switched on or a
 battery test runs, it also stores the time, battery level, charging state and Low Power Mode state about once a minute,
-plus the kind, start, end and end reason of each test. Readings are kept until the user deletes them.
+plus the kind, start, end and end reason of each test. If a test was interrupted, it stores when the app was reopened and
+the user's answer about what happened. Readings are kept until the user deletes them.
 
 When the user chooses an Analytics file, the app reads it on the device and stores only its date, iOS version, the time of
 import, and up to seven battery values: maximum capacity, five capacities and the cycle count. It then deletes its

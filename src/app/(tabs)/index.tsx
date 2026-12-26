@@ -5,6 +5,7 @@ import { CapacityGapCard } from '@/components/capacity-gap-card';
 import { Card } from '@/components/card';
 import { HealthScaleView } from '@/components/health-scale-view';
 import { IconLine } from '@/components/icon-line';
+import { InterruptedTestCard } from '@/components/interrupted-test-card';
 import { ListCard } from '@/components/list-card';
 import { ListRow } from '@/components/list-row';
 import { Screen } from '@/components/screen';
@@ -25,6 +26,7 @@ export default function DashboardScreen() {
   const cycles = latest?.values.last_value_CycleCount;
   return (
     <Screen title={t.tabs.dashboard} isTab>
+      <InterruptedTestCard />
       <Card background="warningBackground" border="warningBackground">
         <IconLine
           icon="warning"
