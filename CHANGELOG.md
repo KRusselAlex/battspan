@@ -7,6 +7,8 @@ Add an entry under "Unreleased" in the same commit as the change it describes.
 
 ### Added
 
+- Report history: keep a report exactly as it was, open it later, export it again or remove it.
+- Reports list the version of each calculation.
 - Battery report: status, confidence, evidence, changes, tests, limits, next steps and the calculation with its numbers.
   It can be saved or shared as a PDF, made on the phone. Not yet checked on a device.
 - `expo-print` and `expo-sharing`.

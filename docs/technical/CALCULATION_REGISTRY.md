@@ -1,7 +1,8 @@
 # Calculation registry
 
 Status: CALC-D, E, I, J and K are implemented; the rest is specification. Each is a pure function in `src/core/`
-with this ID, a version, and tests.
+with this ID, a version, and tests. When a calculation changes, raise its version here and in `METHODS` in
+[`create-report.ts`](../../src/core/report/create-report.ts), which reports print.
 
 | ID | Name | Formula | Result kind | Unit | Possible with an iPhone app? | Status |
 | --- | --- | --- | --- | --- | --- | --- |

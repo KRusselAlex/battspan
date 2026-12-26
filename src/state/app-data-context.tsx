@@ -7,6 +7,8 @@ import {
   serializeHealth,
   type ReportedHealth,
 } from '@/core/health/reported-health';
+import type { BatteryReport } from '@/core/report/create-report';
+import { keepReport, parseHistory, type KeptReport } from '@/core/report/report-history';
 import { useLanguage } from '@/i18n/language-context';
 import { settingsStorage } from '@/services/settings/settings-storage';
 import { useBattery } from '@/state/battery-context';
@@ -19,6 +21,10 @@ interface AppDataContextValue {
   /** Returns `importedAt`, which identifies the saved report. */
   saveAnalyticsReport: (report: AnalyticsReport) => number;
   removeAnalyticsReport: (importedAt: number) => void;
+  /** Newest first. */
+  reportHistory: KeptReport[];
+  keepBatteryReport: (report: BatteryReport, language: string) => void;
+  removeKeptReport: (savedAt: number) => void;
   introductionSeen: boolean;
   finishIntroduction: () => void;
   deleteAllData: () => void;
@@ -34,6 +40,9 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
   );
   const [analyticsReports, setReportsState] = useState(() =>
     parseReports(settingsStorage.get('analyticsReports')),
+  );
+  const [reportHistory, setHistoryState] = useState(() =>
+    parseHistory(settingsStorage.get('reportHistory')),
   );
   const [introductionSeen, setIntroductionSeen] = useState(
     () => settingsStorage.get('introductionSeen') === 'yes',
@@ -65,6 +74,19 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     storeReports(analyticsReports.filter((report) => report.importedAt !== importedAt));
   }
 
+  function storeHistory(history: KeptReport[]) {
+    settingsStorage.set('reportHistory', JSON.stringify(history));
+    setHistoryState(history);
+  }
+
+  function keepBatteryReport(report: BatteryReport, language: string) {
+    storeHistory(keepReport(reportHistory, { savedAt: Date.now(), language, report }));
+  }
+
+  function removeKeptReport(savedAt: number) {
+    storeHistory(reportHistory.filter((kept) => kept.savedAt !== savedAt));
+  }
+
   function finishIntroduction() {
     settingsStorage.set('introductionSeen', 'yes');
     setIntroductionSeen(true);
@@ -77,6 +99,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     settingsStorage.removeAll();
     setHealthState(null);
     setReportsState([]);
+    setHistoryState([]);
     setIntroductionSeen(false);
   }
 
@@ -88,6 +111,9 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
         analyticsReports,
         saveAnalyticsReport,
         removeAnalyticsReport,
+        reportHistory,
+        keepBatteryReport,
+        removeKeptReport,
         introductionSeen,
         finishIntroduction,
         deleteAllData,

@@ -15,7 +15,7 @@ export default function ReportsScreen() {
   const { t } = useLanguage();
   const router = useRouter();
   const formatDate = useFormatDate();
-  const { analyticsReports } = useAppData();
+  const { analyticsReports, reportHistory } = useAppData();
   const { tests } = useBattery();
   const hasReport = analyticsReports.length > 0 || tests.length > 0;
   return (
@@ -26,12 +26,29 @@ export default function ReportsScreen() {
           <ThemedText color="textSecondary">{t.report.intro}</ThemedText>
           <Button label={t.report.see} onPress={() => router.push('/report')} />
         </Card>
-      ) : (
+      ) : reportHistory.length > 0 ? null : (
         <Card>
           <ThemedText variant="heading">{t.reports.title}</ThemedText>
           <ThemedText color="textSecondary">{t.reports.body}</ThemedText>
         </Card>
       )}
+      {reportHistory.length > 0 ? (
+        <>
+          <ThemedText variant="heading">{t.report.history}</ThemedText>
+          <ListCard>
+            {reportHistory.map(({ savedAt, report }, index) => (
+              <ListRow
+                key={savedAt}
+                isFirst={index === 0}
+                title={formatDate(savedAt)}
+                detail={report.status.title}
+                value={report.estimate ?? t.report.noEstimate}
+                href={{ pathname: '/kept-report', params: { savedAt } }}
+              />
+            ))}
+          </ListCard>
+        </>
+      ) : null}
       {analyticsReports.length > 0 ? (
         <>
           <ThemedText variant="heading">{t.reports.files}</ThemedText>

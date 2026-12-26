@@ -159,6 +159,7 @@ export const fr: Translations = {
     health: 'L’état de la batterie que vous avez saisi',
     battery: 'Les niveaux enregistrés et les résultats des tests',
     analytics: 'Les valeurs de batterie des fichiers d’analyse',
+    reports: 'Les rapports gardés dans l’historique',
     language: 'Votre choix de langue',
     introduction: 'La trace de votre passage dans l’introduction, qui s’affichera de nouveau',
     backup: 'Une sauvegarde antérieure de l’iPhone peut encore contenir ces données.',
@@ -398,6 +399,13 @@ export const fr: Translations = {
     share: 'Enregistrer ou partager le PDF',
     making: 'Création du PDF…',
     failed: 'Le PDF n’a pas pu être créé. Réessayez.',
+    keep: 'Garder dans l’historique',
+    kept: 'Gardé dans l’historique',
+    history: 'Historique des rapports',
+    keptNote: 'Gardé sur cet iPhone tel quel. Il ne change pas quand vos données ou l’app changent.',
+    noEstimate: 'Sans estimation',
+    remove: 'Supprimer de l’historique',
+    methods: (list) => `Versions des calculs : ${list}`,
     privacy:
       'Le PDF contient les résultats de cette page et rien d’autre : ni nom, ni numéro de série. Il va seulement là où vous l’envoyez.',
     status: {

@@ -1,6 +1,7 @@
 import type { SavedReport } from '@/core/analytics/saved-reports';
 import type { Reading } from '@/core/battery/reading';
 import { createReport, reportStatus, type ReportInput } from '@/core/report/create-report';
+import { isKept, keepReport, parseHistory, pdfName } from '@/core/report/report-history';
 import { reportHtml } from '@/core/report/report-html';
 import { en } from '@/i18n/en';
 import { fr } from '@/i18n/fr';
@@ -112,4 +113,38 @@ describe('reportHtml', () => {
     const html = reportHtml(make({ ...FULL, modelName: '<b>"A&B"</b>' }), 'en');
     expect(html).toContain('&lt;b&gt;&quot;A&amp;B&quot;&lt;/b&gt;');
   });
+});
+
+describe('report history', () => {
+  const kept = (savedAt: number, input = FULL) => ({ savedAt, language: 'en', report: make(input) });
+
+  it('keeps the newest first and survives storage unchanged', () => {
+    const history = [kept(1), kept(3), kept(2)].reduce(keepReport, [] as ReturnType<typeof kept>[]);
+    expect(history.map(({ savedAt }) => savedAt)).toEqual([3, 2, 1]);
+    expect(parseHistory(JSON.stringify(history))).toEqual(history);
+  });
+
+  it('notices a report that is already kept, until something in it changes', () => {
+    const history = parseHistory(JSON.stringify([kept(1)]));
+    expect(isKept(history, make(FULL))).toBe(true);
+    expect(isKept(history, make({ ...FULL, tests: [] }))).toBe(false);
+    expect(isKept(history, make({ ...FULL, now: FULL.now + 86_400_000 }))).toBe(false);
+  });
+
+  it('drops damaged entries', () => {
+    const { status, ...withoutStatus } = make(FULL);
+    expect(status).toBeDefined();
+    const damaged = [null, {}, { savedAt: 2, language: 'en', report: withoutStatus }];
+    expect(parseHistory(JSON.stringify([kept(1), ...damaged]))).toEqual([kept(1)]);
+    expect(parseHistory('oops')).toEqual([]);
+    expect(parseHistory(null)).toEqual([]);
+  });
+
+  it('gives the estimate for the list, or nothing', () => {
+    expect(make(FULL).estimate).toBe('70–79%');
+    expect(make(EMPTY).estimate).toBeNull();
+  });
+
+  it('names the PDF after the local day', () =>
+    expect(pdfName(new Date(2026, 2, 5, 0, 10).getTime())).toBe('Battspan-2026-03-05.pdf'));
 });

@@ -10,6 +10,7 @@ export const STORAGE_KEYS = [
   'activeTest',
   'tests',
   'analyticsReports',
+  'reportHistory',
 ] as const;
 
 export type StorageKey = (typeof STORAGE_KEYS)[number];

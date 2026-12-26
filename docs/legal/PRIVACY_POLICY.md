@@ -21,6 +21,9 @@ The battery report is made on the device from this data. When the user exports i
 the device model and app version, opens the iOS share sheet, and then deletes its own copy. The PDF goes only where the
 user sends it. Copies the user saved or sent are outside the app.
 
+A report the user keeps in the history is stored on the device with its values, even after the Analytics file it came from
+is removed from the app. The user can remove each kept report.
+
 "Delete all data" removes everything the app stores.
 iPhone backups may include them. External links
 open in the browser, where the visited site's own policy applies. It has no account, advertising, analytics or tracking.

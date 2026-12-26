@@ -32,6 +32,8 @@ export interface ReportSection {
 export interface BatteryReport {
   title: string;
   subtitle: string;
+  /** The estimated range, for lists. Null without an estimate. */
+  estimate: string | null;
   status: { title: string; body: string; confidence: string; tone?: Tone };
   sections: ReportSection[];
   footer: string[];
@@ -56,6 +58,9 @@ export interface ReportTexts {
 }
 
 const TESTS_SHOWN = 5;
+
+/** Raise a version here and in docs/technical/CALCULATION_REGISTRY.md when a calculation changes. */
+const METHODS = 'CALC-D v1, CALC-E v1, CALC-I v1, CALC-J v1, CALC-K v1, AN-1 v1';
 
 const TONES: Partial<Record<ReportStatus | CapacityGap['level'], Tone>> = {
   investigate: 'danger',
@@ -144,6 +149,7 @@ export function createReport(input: ReportInput, texts: ReportTexts): BatteryRep
   return {
     title: report.title,
     subtitle: formatDate(input.now),
+    estimate: gap ? t.gap.range(gap.range) : null,
     status: {
       title: report.status[status].title,
       body: report.status[status].body,
@@ -157,6 +163,7 @@ export function createReport(input: ReportInput, texts: ReportTexts): BatteryRep
     ),
     footer: [
       report.madeOn(input.modelName ?? t.battery.unknown, input.appVersion ?? '?'),
+      report.methods(METHODS),
       report.otherPhone,
       ...t.disclaimer.items.slice(0, 3).map(({ title, body }) => `${title}. ${body}`),
     ],

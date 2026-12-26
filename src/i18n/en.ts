@@ -144,6 +144,7 @@ export const en = {
     health: 'The reported health you entered',
     battery: 'Recorded battery levels and test results',
     analytics: 'Battery values from Analytics files',
+    reports: 'Reports kept in your history',
     language: 'Your language choice',
     introduction: 'The record that you have seen the introduction, so it will show again',
     backup: 'An iPhone backup made earlier may still contain this data.',
@@ -373,6 +374,13 @@ export const en = {
     share: 'Save or share PDF',
     making: 'Making the PDF…',
     failed: 'The PDF could not be made. Try again.',
+    keep: 'Keep in history',
+    kept: 'Kept in history',
+    history: 'Report history',
+    keptNote: 'Kept on this iPhone exactly as it was. It does not change when your data or the app changes.',
+    noEstimate: 'Without estimate',
+    remove: 'Remove from history',
+    methods: (list: string) => `Calculation versions: ${list}`,
     privacy:
       'The PDF holds the results on this page and nothing else: no name and no serial number. It goes only where you send it.',
     status: {

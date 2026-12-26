@@ -46,6 +46,7 @@ function RootStack() {
           <Stack.Screen name="analytics-report" />
           <Stack.Screen name="compare-analytics" />
           <Stack.Screen name="report" />
+          <Stack.Screen name="kept-report" />
           <Stack.Screen name="test-prepare" />
           <Stack.Screen name="test-run" />
           <Stack.Screen name="test-result" />
