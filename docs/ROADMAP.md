@@ -8,10 +8,10 @@ Tasks and their status are in [GitHub Issues](https://github.com/KRusselAlex/bat
 | 1. Setup | Expo, TypeScript, Router, first screen | App seen running on the iPhone | Done: opened in Expo Go. Checklist results still to record |
 | 2. UI foundation | Tabs, dashboard, empty states, buyer guide, About, English and French | Navigation tested on the iPhone | In progress: see below |
 | 3. Diagnostic engine | Models, calculations, anomalies, confidence | Automated tests pass | Not started |
-| 4. Analytics parser | Import and parse `.ips` / `.analytics` | A real report imports correctly | Built. The reader matches one real file; iPhone check pending |
-| 5. Monitoring | Battery observations with recorded gaps | Real observations stored | Built. iPhone check pending |
-| 6. Controlled tests | Test sessions, interruption recovery | A session completes on the iPhone | In progress: Mixed use and Idle built, iPhone check pending |
-| 7. Reports | History, comparison, PDF export | A PDF is exported and shared | Built: report, PDF and history. iPhone check pending |
+| 4. Analytics parser | Import and parse `.ips` / `.analytics` | A real report imports correctly | Done: works on the iPhone, reported by the owner |
+| 5. Monitoring | Battery observations with recorded gaps | Real observations stored | Works on the iPhone, reported by the owner. Still to measure: rounding of the level |
+| 6. Controlled tests | Test sessions, interruption recovery | A session completes on the iPhone | In progress: Mixed use and Idle built. A completed test still to confirm |
+| 7. Reports | History, comparison, PDF export | A PDF is exported and shared | Done: report, PDF and history work on the iPhone, reported by the owner |
 | 8. Native integration | Swift modules, only if needed | Development build tested | Not started |
 | 9. Refinement | Performance, accessibility, privacy, release | Compliance checklist complete | Not started |
 

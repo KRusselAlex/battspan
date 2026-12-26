@@ -45,6 +45,7 @@ Record results here. A feature counts as working only after it has been seen wor
 | Date | iPhone / iOS | Result |
 | --- | --- | --- |
 | 2026-12-26 | iPhone 13 Pro Max | App opened in Expo Go, reported by the owner. Checklist not recorded. Monitoring and tests not checked yet |
+| 2026-12-26 | iPhone 13 Pro Max | Owner reports that everything works in Expo Go, after the report history was added. Items were not reported one by one, and no completed battery test has been confirmed |
 
 ## Level 3: development build
 

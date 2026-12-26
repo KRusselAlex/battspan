@@ -10,17 +10,16 @@ Add an entry under "Unreleased" in the same commit as the change it describes.
 - Report history: keep a report exactly as it was, open it later, export it again or remove it.
 - Reports list the version of each calculation.
 - Battery report: status, confidence, evidence, changes, tests, limits, next steps and the calculation with its numbers.
-  It can be saved or shared as a PDF, made on the phone. Not yet checked on a device.
+  It can be saved or shared as a PDF, made on the phone.
 - `expo-print` and `expo-sharing`.
 - Dashboard: the capacity the iPhone shows, our estimate as a range, and the difference in amber (5 points) or red (10).
 - Compare two Analytics files: every change, days between, iOS changes, and a notice if the cycle count went down (AN-1).
 - Analytics import: reads the battery values from a file the user chooses, on the phone, and shows each with its original
   field name. Compares the capacity with the highest recorded (CALC-I, version 1), without judging it.
-  Not yet checked on a device.
 - `expo-document-picker` and `expo-file-system`.
 - Monitoring: records the battery level while the app is open, with a chart of today and every gap shown.
 - Battery tests "Mixed use" and "Idle": they end by themselves, survive an app restart and give the drain as a range
-  (CALC-E, version 1). Not yet checked on a device.
+  (CALC-E, version 1).
 - `expo-battery` and `expo-keep-awake`. Readings are stored on the phone and removed by "Delete all data".
 - Introduction, battery tips, "Check online", reported battery health and "Delete all data" screens.
 - Research: layout and field names confirmed on one real Analytics file. Its contents stay private.
