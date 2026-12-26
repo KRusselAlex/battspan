@@ -45,7 +45,7 @@ is the span. It is a range, not a charge level, so it never touches the ends.
 | English and French; About, privacy and disclaimer screens | Reports that show the evidence, calculations and sources |
 
 **The app cannot judge a battery yet.** A test shows how fast it drained, not whether that is normal. The tests are new
-and have not been checked on a device. See the [roadmap](docs/ROADMAP.md) and [changelog](CHANGELOG.md).
+and have not been checked on a device. See the [roadmap](docs/ROADMAP.md), [tasks](https://github.com/KRusselAlex/battspan/issues) and [changelog](CHANGELOG.md).
 
 Built with React Native, Expo and TypeScript. Data stays on the phone: there is no account and no server.
 

@@ -33,6 +33,7 @@ Add an entry under "Unreleased" in the same commit as the change it describes.
 
 ### Changed
 
+- Tasks are tracked in GitHub Issues. This replaces the Jira backlog file.
 - The app is now called **Battspan** (was "Battery Diagnostic"), with its own logo, app icons (light, dark, tinted)
   and launch screen.
 - The GitHub repository is now `battspan`. The README explains the project and its name.

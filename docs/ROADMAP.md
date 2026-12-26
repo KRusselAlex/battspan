@@ -1,6 +1,7 @@
 # Roadmap
 
 One phase at a time. The app must stay runnable after each.
+Tasks and their status are in [GitHub Issues](https://github.com/KRusselAlex/battspan/issues).
 
 | Phase | Scope | Done when | Status |
 | --- | --- | --- | --- |
