@@ -8,7 +8,10 @@
 
 The app reads the device model, system version and app version to show them on screen. It does not
 store them or send them to the publisher. It stores on the device: the chosen language, the battery
-health figure the user enters with its date, and whether the introduction was seen. "Delete all data" removes all three.
+health figure the user enters with its date, and whether the introduction was seen. While recording is switched on or a
+battery test runs, it also stores the time, battery level, charging state and Low Power Mode state about once a minute,
+plus the kind, start, end and end reason of each test. Readings are kept until the user deletes them.
+"Delete all data" removes everything listed here.
 iPhone backups may include them. External links
 open in the browser, where the visited site's own policy applies. It has no account, advertising, analytics or tracking.
 
@@ -20,9 +23,8 @@ These sections take effect only once the feature exists and this policy is updat
 
 - **Analytics files you import** would be processed on the device. They can contain device
   identifiers and information about app use, so only battery-related fields would be kept.
-- **Battery observations, test sessions and reports** would be stored on the device.
+- **Reports** would be stored on the device.
 - **Exporting a report** would happen only when you choose to share it.
-- **Deletion:** the app would offer a way to delete all of its stored data.
 
 ## Your rights
 

@@ -40,11 +40,12 @@ is the span. It is a range, not a charge level, so it never touches the ends.
 | Works now | Planned |
 | --- | --- |
 | Buyer guide: two rules, six checks, reasons not to buy, sources | Import and read iPhone Analytics files |
-| English and French | Compare values and point out what does not match |
-| Introduction, battery tips, Apple links, reported health, delete all data | Battery tests and monitoring, within iOS limits |
-| About, privacy and disclaimer screens | Reports that show the evidence, calculations and sources |
+| Two battery tests, and monitoring while the app is open | Compare values and point out what does not match |
+| Introduction, battery tips, Apple links, reported health, delete all data | More tests: video, browsing, graphics, charging |
+| English and French; About, privacy and disclaimer screens | Reports that show the evidence, calculations and sources |
 
-**The app cannot analyse a battery yet.** See the [roadmap](docs/ROADMAP.md) and [changelog](CHANGELOG.md).
+**The app cannot judge a battery yet.** A test shows how fast it drained, not whether that is normal. The tests are new
+and have not been checked on a device. See the [roadmap](docs/ROADMAP.md) and [changelog](CHANGELOG.md).
 
 Built with React Native, Expo and TypeScript. Data stays on the phone: there is no account and no server.
 
@@ -73,6 +74,7 @@ If the phone cannot connect, see [Testing](docs/TESTING.md#troubleshooting).
 
 ```bash
 npm run typecheck
+npm run lint
 npm test
 ```
 

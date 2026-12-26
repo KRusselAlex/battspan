@@ -1,0 +1,70 @@
+import { Redirect } from 'expo-router';
+
+import { Button } from '@/components/button';
+import { Card } from '@/components/card';
+import { IconLine } from '@/components/icon-line';
+import { ListCard } from '@/components/list-card';
+import { ListRow } from '@/components/list-row';
+import { MovingGraphics } from '@/components/moving-graphics';
+import { Screen } from '@/components/screen';
+import { CHANGES_NEEDED, testPhase } from '@/core/battery/battery-test';
+import { drainRate } from '@/core/battery/drain-rate';
+import { observedTime } from '@/core/battery/observed-periods';
+import { MAX_SPACING } from '@/core/battery/reading';
+import { formatDuration } from '@/core/format-duration';
+import { useLanguage } from '@/i18n/language-context';
+import { useFormatTime } from '@/i18n/use-format-time';
+import { readingStorage } from '@/services/battery/reading-storage';
+import { useBattery } from '@/state/battery-context';
+
+export default function TestRunScreen() {
+  const { t } = useLanguage();
+  const formatTime = useFormatTime();
+  const { latest, now, activeTest, tests, stopTest } = useBattery();
+
+  if (!activeTest) {
+    // The test ended, here or by itself.
+    return tests[0] ? (
+      <Redirect href={{ pathname: '/test-result', params: { startedAt: tests[0].startedAt } }} />
+    ) : (
+      <Redirect href="/tests" />
+    );
+  }
+
+  const { kind, startedAt } = activeTest;
+  const readings = readingStorage.between(startedAt, now);
+  const elapsed = Math.max(0, now - startedAt);
+  const away = elapsed - observedTime(readings);
+
+  return (
+    <Screen
+      title={t.tests.kinds[kind].name}
+      subtitle={`${t.run.started} ${formatTime(startedAt)}`}
+      footer={<Button kind="secondary" label={t.run.end} onPress={stopTest} />}>
+      <ListCard>
+        <ListRow
+          isFirst
+          title={t.monitoring.now}
+          detail={readings[0] ? t.run.startLevel(readings[0].level) : undefined}
+          value={latest ? t.percent(latest.level) : t.battery.unknown}
+        />
+        <ListRow title={t.run.elapsed} value={formatDuration(elapsed)} />
+        <ListRow
+          title={t.run.changes}
+          detail={t.run.changesDetail}
+          value={`${drainRate(readings).changes} / ${CHANGES_NEEDED}`}
+        />
+      </ListCard>
+
+      {away > MAX_SPACING ? (
+        <Card background="warningBackground" border="warningBackground">
+          <IconLine icon="warning" color="warning" body={t.run.away(formatDuration(away))} />
+        </Card>
+      ) : null}
+
+      {testPhase(kind, elapsed) === 'moving' ? <MovingGraphics /> : null}
+
+      <IconLine icon="info" color="textSecondary" body={t.run.keepOpen} />
+    </Screen>
+  );
+}

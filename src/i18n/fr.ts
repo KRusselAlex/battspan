@@ -1,3 +1,4 @@
+import { displayRate } from '@/core/battery/drain-rate';
 import type { Translations } from '@/i18n/en';
 
 /** Names of iOS settings follow Apple's French support pages. */
@@ -51,7 +52,7 @@ export const fr: Translations = {
         'Voir ce que consomment les autres apps',
         'Fonctionner quand l’iPhone est éteint',
       ],
-      now: 'La lecture de fichiers et les tests arriveront dans de prochaines versions. Le guide d’achat et les conseils sont déjà prêts.',
+      now: 'La lecture de fichiers arrivera dans une prochaine version.',
     },
     know: {
       title: 'Bon à savoir',
@@ -154,6 +155,7 @@ export const fr: Translations = {
     subtitle: 'Cette action est irréversible.',
     removesTitle: 'Seront supprimés',
     health: 'L’état de la batterie que vous avez saisi',
+    battery: 'Les niveaux enregistrés et les résultats des tests',
     language: 'Votre choix de langue',
     introduction: 'La trace de votre passage dans l’introduction, qui s’affichera de nouveau',
     backup: 'Une sauvegarde antérieure de l’iPhone peut encore contenir ces données.',
@@ -163,7 +165,7 @@ export const fr: Translations = {
   dashboard: {
     status: 'Données insuffisantes',
     title: 'Pas encore de diagnostic',
-    body: 'Cette première version ne peut pas encore analyser une batterie. Le guide d’achat est déjà utilisable.',
+    body: 'Cette première version ne peut pas encore juger une batterie. Le guide d’achat et deux tests sont prêts.',
     estimated: 'État estimé',
     reported: 'État affiché par l’iPhone',
     cycles: 'Nombre de cycles',
@@ -175,20 +177,115 @@ export const fr: Translations = {
     body: 'Ne vous fiez ni à la parole du vendeur ni au pourcentage de la batterie. Ce pourcentage peut être gonflé.',
     button: 'Voir les vérifications',
   },
+  battery: {
+    unknown: 'inconnu',
+    states: {
+      unknown: 'État de charge inconnu',
+      unplugged: 'Débranché',
+      charging: 'En charge',
+      full: 'Plein, branché',
+    },
+    change: (from, to) => (from === to ? `${from} %` : `De ${from} % à ${to} %`),
+    rate: (rate) => {
+      const { low, high } = displayRate(rate);
+      const text = (value: number) => String(value).replace('.', ',');
+      return `${text(low)}–${text(high)} % par heure`;
+    },
+    chartNote:
+      'iOS donne le niveau par paliers de 5 % : la bande montre où peut se trouver le vrai niveau. Les barres du bas indiquent la recharge. Les zones vides n’ont pas été observées.',
+  },
   monitoring: {
-    title: 'Rien d’enregistré',
-    body: 'L’app notera le niveau de la batterie quand iOS le permet. Il y aura toujours des trous, et l’app les montrera.',
+    toggle: 'Enregistrer le niveau',
+    limit: 'Fonctionne seulement quand Battspan est ouvert à l’écran.',
+    now: 'Niveau de la batterie',
+    today: 'Aujourd’hui',
+    empty: 'Rien d’enregistré aujourd’hui.',
+    observed: (time) => `Observé pendant ${time}`,
+    periods: 'Périodes observées',
+    gaps: 'iOS met en pause les apps que vous n’utilisez pas : les trous sont normaux.',
   },
   tests: {
-    intro: 'Chaque test videra la batterie d’une façon connue et notera ce qui se passe.',
-    items: [
-      { name: 'Usage mixte', detail: 'Le meilleur premier test' },
+    intro: 'Choisissez un test. Il mesure la vitesse à laquelle la batterie se vide.',
+    running: 'Un test est en cours',
+    returnToTest: 'Revenir au test',
+    results: 'Résultats',
+    kinds: {
+      mixed: {
+        name: 'Usage mixte',
+        detail: 'Le meilleur premier test. Écran fixe et graphismes animés',
+      },
+      idle: { name: 'Repos', detail: 'Écran allumé, sans activité. Plus lent' },
+    },
+    laterTitle: 'Plus tard',
+    later: [
       { name: 'Lecture vidéo', detail: 'Décharge sous une charge régulière' },
       { name: 'Navigation web', detail: 'Décharge pendant le chargement de pages' },
       { name: 'Graphismes et processeur', detail: 'Charge lourde, l’iPhone chauffe' },
-      { name: 'Repos', detail: 'Décharge écran allumé, sans activité' },
       { name: 'Recharge', detail: 'Nécessite un chargeur' },
     ],
+  },
+  prepare: {
+    workload: {
+      mixed: 'L’app alterne écran fixe et graphismes animés toutes les 5 minutes.',
+      idle: 'L’écran reste allumé et rien ne bouge.',
+    },
+    neededTitle: 'Nécessaire pour commencer',
+    unplugged: 'Débranché',
+    unplug: 'Débranchez le chargeur',
+    level: (level, lowest) =>
+      level >= lowest
+        ? `Batterie à ${level} %`
+        : `Batterie à ${level} %. Rechargez jusqu’à ${lowest} % ou plus`,
+    adviceTitle: 'Pour un résultat fiable',
+    advice: [
+      'Réglez la luminosité au milieu et désactivez la luminosité automatique',
+      'N’activez pas le mode économie d’énergie',
+      'Laissez Battspan ouvert jusqu’à la fin',
+      'Gardez un autre téléphone pour les urgences',
+    ],
+    lengthTitle: 'Combien de temps ?',
+    length:
+      'Souvent de 1 à 3 heures. Le test s’arrête seul après trois baisses du niveau, à 20 %, ou si vous branchez le chargeur.',
+    start: 'Commencer le test',
+    notReady: 'Le bouton de départ apparaît quand les deux points sont prêts.',
+  },
+  run: {
+    started: 'Commencé à',
+    startLevel: (level) => `${level} % au départ`,
+    elapsed: 'Temps écoulé',
+    changes: 'Baisses chronométrées',
+    changesDetail: 'D’affilée, sans interruption',
+    away: (time) =>
+      `Non observé pendant ${time}. La mesure recommence après chaque interruption.`,
+    keepOpen:
+      'Gardez cet écran ouvert. Il se met à jour une fois par minute pour consommer moins.',
+    end: 'Arrêter le test',
+  },
+  result: {
+    rateTitle: 'Batterie utilisée',
+    noRate: 'Pas de résultat',
+    quality: {
+      low: 'Résultat approximatif : seulement deux baisses chronométrées.',
+      moderate: 'Au moins trois baisses ont été chronométrées.',
+    },
+    noRateReason: (changes) =>
+      changes < 2
+        ? 'Le niveau n’a pas assez baissé sans interruption. Il faut au moins deux baisses.'
+        : 'Le niveau a baissé trop vite pour être chronométré. Relancez le test.',
+    endedTitle: 'Pourquoi le test s’est arrêté',
+    endReasons: {
+      complete: 'Le test avait assez de données.',
+      lowBattery: 'La batterie a atteint 20 %.',
+      pluggedIn: 'Le chargeur a été branché.',
+      stopped: 'Vous l’avez arrêté.',
+    },
+    meaningTitle: 'Est-ce bon ou mauvais ?',
+    meaning:
+      'Un seul résultat ne suffit pas. Refaites le test dans quelques semaines, sur le même téléphone avec les mêmes réglages, pour voir une évolution.',
+    methodTitle: 'Comment c’est calculé',
+    method:
+      'Nous chronométrons les baisses du niveau, de la première à la dernière. La plage couvre seulement les erreurs de temps. iOS peut aussi se tromper sur le niveau lui-même. Cette méthode est nouvelle et n’a pas été comparée à un appareil de mesure.',
+    remove: 'Supprimer ce résultat',
   },
   reports: {
     title: 'Aucun rapport',
@@ -317,7 +414,7 @@ export const fr: Translations = {
     title: 'Confidentialité',
     points: [
       'Pas de compte, de publicité ni de pistage',
-      'L’app n’enregistre que vos réglages et l’état de batterie que vous saisissez, sur cet iPhone',
+      'L’app n’enregistre que vos réglages et les données de votre batterie, sur cet iPhone',
       'Elle n’envoie rien à l’auteur',
       'Vous pouvez tout supprimer dans les Réglages',
     ],

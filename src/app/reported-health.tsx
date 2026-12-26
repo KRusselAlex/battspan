@@ -12,10 +12,12 @@ import { Radius, Spacing } from '@/constants/theme';
 import { parseHealthInput } from '@/core/health/reported-health';
 import { useTheme } from '@/hooks/use-theme';
 import { useLanguage } from '@/i18n/language-context';
+import { useFormatDate } from '@/i18n/use-format-time';
 import { useAppData } from '@/state/app-data-context';
 
 export default function ReportedHealthScreen() {
-  const { language, t } = useLanguage();
+  const { t } = useLanguage();
+  const formatDate = useFormatDate();
   const { reportedHealth, setReportedHealth } = useAppData();
   const theme = useTheme();
   const router = useRouter();
@@ -71,10 +73,7 @@ export default function ReportedHealthScreen() {
           <IconLine
             icon="pencil"
             color="textSecondary"
-            body={`${t.health.enteredByYou}, ${new Date(reportedHealth.enteredAt).toLocaleDateString(
-              language,
-              { day: 'numeric', month: 'short', year: 'numeric' },
-            )}`}
+            body={`${t.health.enteredByYou}, ${formatDate(reportedHealth.enteredAt)}`}
           />
         ) : null}
         <Button label={t.health.save} onPress={save} />

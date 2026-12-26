@@ -1,4 +1,14 @@
-/** Everything the app stores. "Delete all data" removes each key in this list. */
-export const STORAGE_KEYS = ['language', 'reportedHealth', 'introductionSeen'] as const;
+/**
+ * Everything the app stores, except battery readings (see reading-storage.ts).
+ * "Delete all data" removes each key in this list.
+ */
+export const STORAGE_KEYS = [
+  'language',
+  'reportedHealth',
+  'introductionSeen',
+  'monitoring',
+  'activeTest',
+  'tests',
+] as const;
 
 export type StorageKey = (typeof STORAGE_KEYS)[number];

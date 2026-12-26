@@ -7,6 +7,7 @@ import {
 } from '@/core/health/reported-health';
 import { useLanguage } from '@/i18n/language-context';
 import { settingsStorage } from '@/services/settings/settings-storage';
+import { useBattery } from '@/state/battery-context';
 
 interface AppDataContextValue {
   reportedHealth: ReportedHealth | null;
@@ -20,6 +21,7 @@ const AppDataContext = createContext<AppDataContextValue | null>(null);
 
 export function AppDataProvider({ children }: { children: ReactNode }) {
   const { setPreference } = useLanguage();
+  const { removeAllBatteryData } = useBattery();
   const [reportedHealth, setHealthState] = useState(() =>
     parseStoredHealth(settingsStorage.get('reportedHealth')),
   );
@@ -46,6 +48,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
   function deleteAllData() {
     // Resetting the language writes to storage, so storage is emptied last.
     setPreference('system');
+    removeAllBatteryData();
     settingsStorage.removeAll();
     setHealthState(null);
     setIntroductionSeen(false);

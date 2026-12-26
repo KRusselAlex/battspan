@@ -4,12 +4,12 @@ One phase at a time. The app must stay runnable after each.
 
 | Phase | Scope | Done when | Status |
 | --- | --- | --- | --- |
-| 1. Setup | Expo, TypeScript, Router, first screen | App seen running on the iPhone | In progress: device test pending |
+| 1. Setup | Expo, TypeScript, Router, first screen | App seen running on the iPhone | Done: opened in Expo Go. Checklist results still to record |
 | 2. UI foundation | Tabs, dashboard, empty states, buyer guide, About, English and French | Navigation tested on the iPhone | In progress: see below |
 | 3. Diagnostic engine | Models, calculations, anomalies, confidence | Automated tests pass | Not started |
 | 4. Analytics parser | Import and parse `.ips` / `.analytics` | A real report imports correctly | Not started |
-| 5. Monitoring | Battery observations with recorded gaps | Real observations stored | Not started |
-| 6. Controlled tests | Test sessions, interruption recovery | A session completes on the iPhone | Not started |
+| 5. Monitoring | Battery observations with recorded gaps | Real observations stored | Built. iPhone check pending |
+| 6. Controlled tests | Test sessions, interruption recovery | A session completes on the iPhone | In progress: Mixed use and Idle built, iPhone check pending |
 | 7. Reports | History, comparison, PDF export | A PDF is exported and shared | Not started |
 | 8. Native integration | Swift modules, only if needed | Development build tested | Not started |
 | 9. Refinement | Performance, accessibility, privacy, release | Compliance checklist complete | Not started |
@@ -20,7 +20,17 @@ Built from the 42-screen design: the five tabs in their empty state, Language, P
 battery tips, "Check online", reported health and "Delete all data".
 Added to the design: the buyer guide and French.
 
-Still to build from the design: the import, test, monitoring and report flows (Phases 4 to 7).
+Still to build from the design: the import and report flows (Phases 4 and 7).
+
+## Phases 5 and 6 detail
+
+Built before Phases 3 and 4 because the owner asked for a test first. Only the calculation it needs (CALC-E) exists.
+
+- A test ends after three timed level drops, at 20%, or when plugged in. The design's Quick, Standard and Extended
+  lengths are not used: a fixed time can end before the level has moved.
+- After an interruption the test continues, and measuring starts again after the gap.
+- Not built: the "Did your iPhone shut down?" question, temperature state, brightness and network records, and the
+  video, browsing, graphics and charging tests.
 
 Changes from the design: the introduction says what *an app* can do, not what this version does; "Delete all data" lists
 only what is really stored and returns to the introduction; Save sits above the keyboard; the health scale grows below 70%.

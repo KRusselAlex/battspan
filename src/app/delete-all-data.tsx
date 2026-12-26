@@ -6,12 +6,16 @@ import { IconLine } from '@/components/icon-line';
 import { Screen } from '@/components/screen';
 import { ThemedText } from '@/components/themed-text';
 import { useLanguage } from '@/i18n/language-context';
+import { readingStorage } from '@/services/battery/reading-storage';
 import { useAppData } from '@/state/app-data-context';
+import { useBattery } from '@/state/battery-context';
 
 export default function DeleteAllDataScreen() {
   const { t, preference } = useLanguage();
   const { reportedHealth, deleteAllData } = useAppData();
+  const { tests, activeTest } = useBattery();
   const router = useRouter();
+  const hasBatteryData = tests.length > 0 || activeTest !== null || !readingStorage.isEmpty();
   const { deleteAll } = t;
   return (
     <Screen
@@ -28,6 +32,9 @@ export default function DeleteAllDataScreen() {
         <ThemedText variant="heading">{deleteAll.removesTitle}</ThemedText>
         {reportedHealth ? (
           <IconLine icon="trash" color="textSecondary" body={deleteAll.health} />
+        ) : null}
+        {hasBatteryData ? (
+          <IconLine icon="trash" color="textSecondary" body={deleteAll.battery} />
         ) : null}
         {preference !== 'system' ? (
           <IconLine icon="trash" color="textSecondary" body={deleteAll.language} />

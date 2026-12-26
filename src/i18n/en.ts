@@ -1,3 +1,5 @@
+import { displayRate } from '@/core/battery/drain-rate';
+
 /** English is the reference: `fr.ts` must have exactly the same shape. */
 export const en = {
   appName: 'Battspan',
@@ -45,7 +47,7 @@ export const en = {
         'See what other apps use',
         'Run while iPhone is off',
       ],
-      now: 'Reading files and running tests will come in later versions. The buyer guide and battery tips are ready now.',
+      now: 'Reading files will come in a later version.',
     },
     know: {
       title: 'Good to know',
@@ -138,6 +140,7 @@ export const en = {
     subtitle: 'This cannot be undone.',
     removesTitle: 'This removes',
     health: 'The reported health you entered',
+    battery: 'Recorded battery levels and test results',
     language: 'Your language choice',
     introduction: 'The record that you have seen the introduction, so it will show again',
     backup: 'An iPhone backup made earlier may still contain this data.',
@@ -147,7 +150,7 @@ export const en = {
   dashboard: {
     status: 'Insufficient data',
     title: 'No diagnosis yet',
-    body: 'This early version cannot analyse a battery yet. The buyer guide is ready to use.',
+    body: 'This early version cannot judge a battery yet. The buyer guide and two battery tests are ready.',
     estimated: 'Estimated health',
     reported: 'Reported health',
     cycles: 'Cycle count',
@@ -159,20 +162,108 @@ export const en = {
     body: 'Don’t rely on the seller’s word or on the battery percentage. The percentage can be boosted.',
     button: 'See what to check',
   },
+  battery: {
+    unknown: 'unknown',
+    states: {
+      unknown: 'Charging state unknown',
+      unplugged: 'Unplugged',
+      charging: 'Charging',
+      full: 'Full, plugged in',
+    },
+    change: (from: number, to: number) => (from === to ? `${from}%` : `${from}% to ${to}%`),
+    rate: (rate: { low: number; high: number }) => {
+      const { low, high } = displayRate(rate);
+      return `${low}–${high}% per hour`;
+    },
+    chartNote:
+      'iOS gives apps the level in 5% steps, so the band shows where the true level may be. Bars at the bottom show charging. Empty areas were not observed.',
+  },
   monitoring: {
-    title: 'Nothing recorded yet',
-    body: 'The app will note your battery level when iOS allows it. There will always be gaps, and the app will show them.',
+    toggle: 'Record battery level',
+    limit: 'Works only while Battspan is open on the screen.',
+    now: 'Battery level',
+    today: 'Today',
+    empty: 'Nothing recorded yet today.',
+    observed: (time: string) => `Observed for ${time}`,
+    periods: 'Observed periods',
+    gaps: 'iOS pauses apps you are not using, so gaps are normal.',
   },
   tests: {
-    intro: 'Each test will drain the battery in a known way and record what happens.',
-    items: [
-      { name: 'Mixed use', detail: 'Best first test' },
+    intro: 'Choose a test. It measures how fast your battery drains.',
+    running: 'A test is running',
+    returnToTest: 'Return to the test',
+    results: 'Results',
+    kinds: {
+      mixed: { name: 'Mixed use', detail: 'Best first test. Still screen and moving graphics' },
+      idle: { name: 'Idle', detail: 'Screen on, doing nothing. Slower' },
+    },
+    laterTitle: 'Coming later',
+    later: [
       { name: 'Video playback', detail: 'Drain under a steady load' },
       { name: 'Browsing', detail: 'Drain while pages load' },
       { name: 'Graphics and CPU', detail: 'Heavy load, gets warm' },
-      { name: 'Idle', detail: 'Drain with the screen on, doing nothing' },
       { name: 'Charging', detail: 'Needs a charger' },
     ],
+  },
+  prepare: {
+    workload: {
+      mixed: 'The app switches between a still screen and moving graphics every 5 minutes.',
+      idle: 'The screen stays on and nothing moves.',
+    },
+    neededTitle: 'Needed to start',
+    unplugged: 'Unplugged',
+    unplug: 'Unplug the charger',
+    level: (level: number, lowest: number) =>
+      level >= lowest ? `Battery at ${level}%` : `Battery at ${level}%. Charge to ${lowest}% or more`,
+    adviceTitle: 'For a fair result',
+    advice: [
+      'Set brightness to the middle, and turn Auto-Brightness off',
+      'Keep Low Power Mode off',
+      'Leave Battspan open until the end',
+      'Keep another phone for emergencies',
+    ],
+    lengthTitle: 'How long?',
+    length:
+      'Often 1 to 3 hours. The test ends by itself after the level has dropped three times, at 20%, or when you plug in.',
+    start: 'Start test',
+    notReady: 'The Start button appears when both points are ready.',
+  },
+  run: {
+    started: 'Started at',
+    startLevel: (level: number) => `${level}% at the start`,
+    elapsed: 'Time elapsed',
+    changes: 'Level drops timed',
+    changesDetail: 'In one stretch, without a break',
+    away: (time: string) =>
+      `Not observed for ${time}. Measuring starts again after each break.`,
+    keepOpen: 'Keep this screen open. It updates once a minute to use less battery.',
+    end: 'End test early',
+  },
+  result: {
+    rateTitle: 'Battery used',
+    noRate: 'No result',
+    quality: {
+      low: 'Rough result: only two level drops could be timed.',
+      moderate: 'Three or more level drops were timed.',
+    },
+    noRateReason: (changes: number): string =>
+      changes < 2
+        ? 'The level did not drop often enough without a break. At least two drops are needed.'
+        : 'The level dropped too quickly to time it. Run the test again.',
+    endedTitle: 'Why it ended',
+    endReasons: {
+      complete: 'The test had enough data.',
+      lowBattery: 'The battery reached 20%.',
+      pluggedIn: 'The charger was connected.',
+      stopped: 'You ended it.',
+    },
+    meaningTitle: 'Is this good or bad?',
+    meaning:
+      'One result cannot tell. Repeat the test in a few weeks, on the same phone with the same settings, to see a change.',
+    methodTitle: 'How it is calculated',
+    method:
+      'We time the moments when the level drops, from the first drop to the last. The range covers timing errors only. iOS may also be wrong about the level itself. This method is new and has not been checked against measuring equipment.',
+    remove: 'Delete this result',
   },
   reports: {
     title: 'No reports yet',
@@ -301,7 +392,7 @@ export const en = {
     title: 'Privacy',
     points: [
       'No account, adverts or tracking',
-      'The app stores only your settings and the battery health you enter, on this iPhone',
+      'The app stores only your settings and your battery data, on this iPhone',
       'It sends nothing to the author',
       'You can delete everything in Settings',
     ],

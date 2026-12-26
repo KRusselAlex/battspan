@@ -1,0 +1,143 @@
+import { drainRate } from '@/core/battery/drain-rate';
+import { observedPeriods, observedTime } from '@/core/battery/observed-periods';
+import { toReading, type Reading } from '@/core/battery/reading';
+import { parseTests, testEndReason, testPhase } from '@/core/battery/battery-test';
+import { formatDuration } from '@/core/format-duration';
+
+const MINUTE = 60_000;
+
+/** One reading per minute. `level` gives the battery level at each minute. */
+function record(
+  minutes: number,
+  level: (minute: number) => number,
+  change: (minute: number) => Partial<Reading> = () => ({}),
+): Reading[] {
+  return Array.from({ length: minutes + 1 }, (_, minute) => ({
+    at: minute * MINUTE,
+    level: level(minute),
+    state: 'unplugged' as const,
+    lowPower: false,
+    ...change(minute),
+  }));
+}
+/** Drops 5% every hour, first at minute 30. */
+const hourlyDrop = (minute: number) => 80 - 5 * Math.floor((minute + 30) / 60);
+
+describe('toReading', () => {
+  it('turns the iOS fraction into a whole percentage', () =>
+    expect(toReading({ level: 0.8500000238, state: 1, lowPower: false }, 5)).toEqual({
+      at: 5,
+      level: 85,
+      state: 'unplugged',
+      lowPower: false,
+    }));
+
+  it.each([-1, NaN, 1.2])('treats level %p as missing', (level) =>
+    expect(toReading({ level, state: 1, lowPower: false }, 5)).toBeNull(),
+  );
+});
+
+describe('drainRate', () => {
+  it('times the changes, as in the CALC-E example', () => {
+    const result = drainRate(record(160, hourlyDrop));
+    expect(result.changes).toBe(3);
+    expect(result.rate?.low).toBeCloseTo(10 / (122 / 60), 3);
+    expect(result.rate?.high).toBeCloseTo(10 / (118 / 60), 3);
+    expect(result.quality).toBe('moderate');
+  });
+
+  it('gives low quality after two changes', () =>
+    expect(drainRate(record(100, hourlyDrop)).quality).toBe('low'));
+
+  it('gives no rate after one change, or none', () => {
+    expect(drainRate(record(60, hourlyDrop))).toEqual({ changes: 1, rate: null, quality: null });
+    expect(drainRate([])).toEqual({ changes: 0, rate: null, quality: null });
+  });
+
+  it('does not measure across a gap', () => {
+    const readings = record(160, hourlyDrop).filter(({ at }) => at < 95 * MINUTE || at > 105 * MINUTE);
+    expect(drainRate(readings).changes).toBe(2);
+    const gapBetween = record(100, hourlyDrop).filter(
+      ({ at }) => at < 50 * MINUTE || at > 60 * MINUTE,
+    );
+    expect(drainRate(gapBetween).rate).toBeNull();
+  });
+
+  it('does not measure across charging or a Low Power Mode change', () => {
+    const charged = record(100, hourlyDrop, (m) => (m === 50 ? { state: 'charging' } : {}));
+    const saver = record(100, hourlyDrop, (m) => ({ lowPower: m > 50 }));
+    expect(drainRate(charged).rate).toBeNull();
+    expect(drainRate(saver).rate).toBeNull();
+  });
+
+  it('starts again when the level rises while unplugged', () => {
+    const readings = record(100, (m) => (m < 30 ? 80 : m < 60 ? 75 : m < 90 ? 80 : 75));
+    expect(drainRate(readings).rate).toBeNull();
+  });
+
+  it('gives no rate when the changes are too close to time', () =>
+    expect(drainRate(record(10, (m) => (m < 3 ? 80 : m < 5 ? 75 : 70))).rate).toBeNull());
+});
+
+describe('observedPeriods', () => {
+  it('splits at gaps and when charging starts', () => {
+    const readings = record(60, () => 80, (m) => (m >= 40 ? { state: 'charging' } : {})).filter(
+      ({ at }) => at <= 10 * MINUTE || at >= 20 * MINUTE,
+    );
+    expect(
+      observedPeriods(readings).map(({ from, to, isCharging }) => [
+        from / MINUTE,
+        to / MINUTE,
+        isCharging,
+      ]),
+    ).toEqual([
+      [0, 10, false],
+      [20, 40, false],
+      [40, 60, true],
+    ]);
+    expect(observedTime(readings)).toBe(50 * MINUTE);
+  });
+
+  it('is empty without readings', () => expect(observedPeriods([])).toEqual([]));
+});
+
+describe('battery test', () => {
+  it('ends after three timed changes', () => {
+    expect(testEndReason(record(100, hourlyDrop))).toBeNull();
+    expect(testEndReason(record(150, hourlyDrop))).toBe('complete');
+  });
+
+  it('ends at 20%, or when plugged in', () => {
+    expect(testEndReason(record(5, () => 20))).toBe('lowBattery');
+    expect(testEndReason(record(5, () => 60, (m) => (m === 5 ? { state: 'charging' } : {})))).toBe(
+      'pluggedIn',
+    );
+  });
+
+  it('alternates still and moving every five minutes in mixed use only', () => {
+    expect([0, 4, 5, 9, 10].map((m) => testPhase('mixed', m * MINUTE))).toEqual([
+      'still',
+      'still',
+      'moving',
+      'moving',
+      'still',
+    ]);
+    expect(testPhase('idle', 5 * MINUTE)).toBe('still');
+  });
+
+  it('ignores damaged saved tests', () => {
+    const good = { kind: 'idle', startedAt: 1, endedAt: 2, endReason: 'stopped' };
+    expect(parseTests(JSON.stringify([good, { kind: 'x' }, null]))).toEqual([good]);
+    expect(parseTests('oops')).toEqual([]);
+    expect(parseTests(null)).toEqual([]);
+  });
+});
+
+it.each([
+  [0, '0 min'],
+  [59 * MINUTE, '59 min'],
+  [60 * MINUTE, '1 h'],
+  [84 * MINUTE, '1 h 24 min'],
+])('formats %p ms as %p', (ms, text) =>
+  expect(formatDuration(ms).replaceAll('\u00a0', ' ')).toBe(text),
+);

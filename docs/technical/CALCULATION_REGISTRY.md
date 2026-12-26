@@ -9,7 +9,7 @@ with this ID, a version, and tests.
 | CALC-B | Analytics capacity ratio | `Q_field / Q_reference × 100` | Proxy | % | Yes, with an imported file | First version; exploratory unless the reference is verified |
 | CALC-C | Capacity field difference | `\|Q_1 - Q_2\| / Q_2 × 100` | Comparison | % | Yes, but its meaning is unresolved | Display only |
 | CALC-D | Change between reports | `(Q_new - Q_old) / Q_old × 100` | Comparison | % | Yes, with two files | First version, display only |
-| CALC-E | Observed discharge in a test | `5 × (n - 1) / (t_n - t_1)` | Estimate | points/h | Yes, after a device check | Phase 6 |
+| CALC-E | Observed discharge in a test | `5 × (n - 1) / (t_n - t_1)` | Estimate | points/h | Yes, after a device check | Built, version 1: [`drain-rate.ts`](../../src/core/battery/drain-rate.ts) |
 | CALC-F | Observed charging | As CALC-E, while charging | Estimate | points/h | Yes, after a device check | Phase 6 |
 | CALC-G | Data quality | [Rules](../research/CONFIDENCE_AND_DATA_QUALITY.md) | Category | - | Yes | First version |
 | CALC-H | Apple health vs ratio | `H_apple - CALC-B` | Comparison | points | Yes | First version, display only |
@@ -33,6 +33,7 @@ With `e` the timing error of one change (assumed 1 minute, from the notification
 `lowest = Δ / (T + 2e)`   `highest = Δ / (T - 2e)`
 
 Requires `T > 2e`. This covers timing only, not errors in iOS's own estimate of the level.
+The app shows the range rounded outwards to 0.5 points/h. A change of Low Power Mode also interrupts the measurement.
 
 **Synthetic example.** Changes at 10:00, 11:00 and 12:00: `n = 3`, `Δ = 10 points`, `T = 2 h`.
 Result 5.0 points/h, range 4.9 to 5.1. Reading only the start and end levels would give 2.5 to 7.5.

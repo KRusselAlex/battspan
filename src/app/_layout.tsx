@@ -4,13 +4,16 @@ import { StatusBar } from 'expo-status-bar';
 import { useTheme } from '@/hooks/use-theme';
 import { LanguageProvider, useLanguage } from '@/i18n/language-context';
 import { AppDataProvider, useAppData } from '@/state/app-data-context';
+import { BatteryProvider } from '@/state/battery-context';
 
 export default function RootLayout() {
   return (
     <LanguageProvider>
-      <AppDataProvider>
-        <RootStack />
-      </AppDataProvider>
+      <BatteryProvider>
+        <AppDataProvider>
+          <RootStack />
+        </AppDataProvider>
+      </BatteryProvider>
     </LanguageProvider>
   );
 }
@@ -39,6 +42,9 @@ function RootStack() {
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen name="reported-health" />
           <Stack.Screen name="delete-all-data" />
+          <Stack.Screen name="test-prepare" />
+          <Stack.Screen name="test-run" />
+          <Stack.Screen name="test-result" />
         </Stack.Protected>
       </Stack>
     </>

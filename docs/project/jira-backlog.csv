@@ -1,18 +1,23 @@
-Issue Type,Summary,Description,Labels
-Epic,Phase 1 - Project setup,"Expo SDK 58, TypeScript, Expo Router and a first screen. Done when the app is seen running on the iPhone.",phase-1
-Task,Test the app on the physical iPhone,"Complete the Level 2 checklist in docs/TESTING.md and record the result.",phase-1
-Epic,Phase 2 - UI foundation,"Tabs, dashboard, battery information, monitoring, tests, reports and settings with clear empty states.",phase-2
-Epic,Research and methodology,"Approve docs/METHODOLOGY_PROPOSAL.md, then build the Research & Methodology section and traceable findings.",research
-Task,Examine a real Analytics file privately,"Confirm layout and field names. Never commit the file.",research
-Epic,Phase 3 - Diagnostic engine,"Data models, validation, capacity calculations, consistency analysis, anomaly detection and confidence, with automated tests.",phase-3
-Epic,Phase 4 - Analytics parser,"Import and parse .ips and .analytics files locally. Handle missing fields and malformed files.",phase-4
-Task,Create an anonymised Analytics fixture,"Remove serial numbers, identifiers, names and app usage before committing.",phase-4
-Epic,Phase 5 - Battery monitoring,"Store battery observations and record gaps. Document Expo Go and background limits.",phase-5
-Task,Measure battery percentage precision,"Confirm on the iPhone whether iOS rounds the level to 5% steps.",phase-5
-Epic,Phase 6 - Controlled tests,"Test sessions with quick, standard and extended modes, and recovery after an unexpected shutdown.",phase-6
-Epic,Phase 7 - Reports,"Diagnostic reports, historical comparison and PDF export.",phase-7
-Epic,Phase 8 - Native integration,"Swift modules only if needed, tested in an EAS development build.",phase-8
-Epic,Phase 9 - Refinement,"Performance, accessibility, privacy, error handling and battery efficiency.",phase-9
-Epic,Legal and compliance,"Complete docs/legal/COMPLIANCE.md.",legal
-Task,Legal review of privacy policy and disclaimer,"Have a qualified lawyer review both drafts before any distribution.",legal
-Task,Upgrade to Expo SDK 59,"Needed when App Store Expo Go moves to SDK 59, announced for early January 2027.",maintenance
+Issue Type,Summary,Description,Labels,Status
+Epic,Phase 1 - Project setup,"Expo SDK 58, TypeScript, Expo Router and a first screen. Done when the app is seen running on the iPhone.",phase-1,Done
+Task,Test the app on the physical iPhone,Complete the Level 2 checklist in docs/TESTING.md and record the result.,phase-1,In Progress
+Epic,Phase 2 - UI foundation,"Tabs, dashboard, battery information, monitoring, tests, reports and settings with clear empty states.",phase-2,In Progress
+Epic,Research and methodology,"Approve docs/METHODOLOGY_PROPOSAL.md, then build the Research & Methodology section and traceable findings.",research,In Progress
+Task,Examine a real Analytics file privately,Confirm layout and field names. Never commit the file.,research,Done
+Epic,Phase 3 - Diagnostic engine,"Data models, validation, capacity calculations, consistency analysis, anomaly detection and confidence, with automated tests.",phase-3,To Do
+Epic,Phase 4 - Analytics parser,Import and parse .ips and .analytics files locally. Handle missing fields and malformed files.,phase-4,To Do
+Task,Create an anonymised Analytics fixture,"Remove serial numbers, identifiers, names and app usage before committing.",phase-4,To Do
+Epic,Phase 5 - Battery monitoring,Store battery observations and record gaps. Document Expo Go and background limits.,phase-5,In Progress
+Task,Measure battery percentage precision,Confirm on the iPhone whether iOS rounds the level to 5% steps.,phase-5,To Do
+Epic,Phase 6 - Controlled tests,"Test sessions that end after enough level drops, and recovery after an interruption.",phase-6,In Progress
+Epic,Phase 7 - Reports,"Diagnostic reports, historical comparison and PDF export.",phase-7,To Do
+Epic,Phase 8 - Native integration,"Swift modules only if needed, tested in an EAS development build.",phase-8,To Do
+Epic,Phase 9 - Refinement,"Performance, accessibility, privacy, error handling and battery efficiency.",phase-9,To Do
+Epic,Legal and compliance,Complete docs/legal/COMPLIANCE.md.,legal,To Do
+Task,Legal review of privacy policy and disclaimer,Have a qualified lawyer review both drafts before any distribution.,legal,To Do
+Task,Upgrade to Expo SDK 59,"Needed when App Store Expo Go moves to SDK 59, announced for early January 2027.",maintenance,To Do
+Task,Record the battery level while the app is open,Chart of today with gaps shown.,phase-5,In Progress
+Task,Build the Mixed use and Idle tests,End after three timed drops; result as a range.,phase-6,In Progress
+Task,Check monitoring and one full test on the iPhone,Follow the monitoring and test items in docs/TESTING.md.,phase-6,To Do
+Task,Ask whether the iPhone shut down after an interrupted test,Four answers from the design.,phase-6,To Do
+Task,"Add video, browsing, graphics and charging tests",One at a time.,phase-6,To Do

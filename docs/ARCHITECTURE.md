@@ -26,6 +26,9 @@ Folders for later phases are created when their first file is needed.
 | 8 | 2026-12-26 | Settings in `expo-sqlite/kv-store` | SQLite is already planned. The web preview uses browser storage. |
 | 9 | 2026-12-26 | Shared state in React context (`src/state/`), no state library | Three stored values. Revisit when reports exist. |
 | 10 | 2026-12-26 | All storage keys in one typed list | "Delete all data" cannot miss a key. |
+| 11 | 2026-12-26 | Battery readings in one SQLite table, everything else in key-value storage | Readings grow by one row a minute and are read by time range. A test stores only its start and end. |
+| 12 | 2026-12-26 | Test results are recalculated from the readings, not stored | A corrected calculation then applies to old tests too. |
+| 13 | 2026-12-26 | More than 3 minutes without a reading is a gap | Readings come every minute. Nothing is drawn or measured across a gap. |
 
 To add a text: add it to `src/i18n/en.ts`, then to `fr.ts`. Never write text directly in a screen.
 

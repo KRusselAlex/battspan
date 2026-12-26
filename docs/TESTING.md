@@ -4,6 +4,7 @@
 
 ```bash
 npm run typecheck
+npm run lint
 npm test
 ```
 
@@ -19,6 +20,12 @@ Follow the [README](../README.md#run-it-on-an-iphone), then check:
 - [ ] First launch: three introduction pages, then the home screen. They do not return after a restart.
 - [ ] Reported health: the number keyboard does not hide Save. The figure is still there after a restart.
 - [ ] Delete all data: the introduction returns and the figure is gone, also after a restart.
+- [ ] Monitoring: the level matches the status bar to within 5%. Switch recording on, wait 3 minutes: a line appears.
+- [ ] Monitoring: lock the phone for 5 minutes. The chart shows a gap, not a line.
+- [ ] Monitoring: plug in. The state changes to Charging.
+- [ ] Tests: Start is offered only when unplugged and at 40% or more. The screen stays on during a test.
+- [ ] Tests: close the app during a test and reopen it. The test is still running and shows the time not observed.
+- [ ] Tests: a full Mixed use test ends by itself after three timed drops and shows a range.
 - [ ] Check online: every link opens.
 - [ ] Buyer guide: ticks work, and the links open in the browser.
 - [ ] Text stays readable with a large iOS text size.
@@ -29,7 +36,7 @@ Record results here. A feature counts as working only after it has been seen wor
 
 | Date | iPhone / iOS | Result |
 | --- | --- | --- |
-| - | - | Not tested on a device yet |
+| 2026-12-26 | iPhone 13 Pro Max | App opened in Expo Go, reported by the owner. Checklist not recorded. Monitoring and tests not checked yet |
 
 ## Level 3: development build
 

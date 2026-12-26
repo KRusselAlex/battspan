@@ -1,0 +1,98 @@
+import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
+
+import { Card } from '@/components/card';
+import { IconLine } from '@/components/icon-line';
+import { LevelChart } from '@/components/level-chart';
+import { Screen } from '@/components/screen';
+import { TextLink } from '@/components/text-link';
+import { ThemedText } from '@/components/themed-text';
+import { drainRate } from '@/core/battery/drain-rate';
+import { observedPeriods, observedTime } from '@/core/battery/observed-periods';
+import { MAX_SPACING } from '@/core/battery/reading';
+import { formatDuration } from '@/core/format-duration';
+import { useLanguage } from '@/i18n/language-context';
+import { useFormatDate, useFormatTime } from '@/i18n/use-format-time';
+import { readingStorage } from '@/services/battery/reading-storage';
+import { useBattery } from '@/state/battery-context';
+
+export default function TestResultScreen() {
+  const { startedAt } = useLocalSearchParams<{ startedAt: string }>();
+  const { t } = useLanguage();
+  const router = useRouter();
+  const formatDate = useFormatDate();
+  const formatTime = useFormatTime();
+  const { tests, removeTest } = useBattery();
+  const { result } = t;
+
+  const test = tests.find((item) => String(item.startedAt) === startedAt);
+  if (!test) return <Redirect href="/tests" />;
+
+  const readings = readingStorage.between(test.startedAt, test.endedAt);
+  const periods = observedPeriods(readings);
+  const { changes, rate, quality } = drainRate(readings);
+  const length = test.endedAt - test.startedAt;
+  const away = length - observedTime(readings);
+  const first = readings[0];
+  const last = readings[readings.length - 1];
+  const levels = first && last ? t.battery.change(first.level, last.level) : t.battery.unknown;
+
+  return (
+    <Screen
+      title={t.tests.kinds[test.kind].name}
+      subtitle={`${formatDate(test.startedAt)}, ${formatDuration(length)}`}>
+      <Card background="neutral" border="neutral">
+        <ThemedText>{result.rateTitle}</ThemedText>
+        <ThemedText variant="screenTitle" accessibilityRole="text">
+          {rate ? t.battery.rate(rate) : result.noRate}
+        </ThemedText>
+        <ThemedText color="textSecondary">
+          {quality ? result.quality[quality] : result.noRateReason(changes)}
+        </ThemedText>
+      </Card>
+
+      <Card>
+        <ThemedText variant="heading">{levels}</ThemedText>
+        <LevelChart
+          periods={periods}
+          from={test.startedAt}
+          to={Math.max(test.endedAt, test.startedAt + 1)}
+          timeLabels={[formatTime(test.startedAt), formatTime(test.endedAt)]}
+          description={levels}
+        />
+        <ThemedText variant="caption" color="textSecondary">
+          {t.battery.chartNote}
+        </ThemedText>
+      </Card>
+
+      <Card>
+        <IconLine
+          icon="info"
+          color="textSecondary"
+          title={result.endedTitle}
+          body={result.endReasons[test.endReason]}
+        />
+        {away > MAX_SPACING ? (
+          <IconLine icon="warning" color="warning" body={t.run.away(formatDuration(away))} />
+        ) : null}
+      </Card>
+
+      <Card>
+        <ThemedText variant="heading">{result.meaningTitle}</ThemedText>
+        <ThemedText color="textSecondary">{result.meaning}</ThemedText>
+      </Card>
+      <Card>
+        <ThemedText variant="heading">{result.methodTitle}</ThemedText>
+        <ThemedText color="textSecondary">{result.method}</ThemedText>
+      </Card>
+
+      <TextLink
+        label={result.remove}
+        color="danger"
+        onPress={() => {
+          router.dismissTo('/tests');
+          removeTest(test.startedAt);
+        }}
+      />
+    </Screen>
+  );
+}

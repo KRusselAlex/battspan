@@ -7,6 +7,10 @@ Add an entry under "Unreleased" in the same commit as the change it describes.
 
 ### Added
 
+- Monitoring: records the battery level while the app is open, with a chart of today and every gap shown.
+- Battery tests "Mixed use" and "Idle": they end by themselves, survive an app restart and give the drain as a range
+  (CALC-E, version 1). Not yet checked on a device.
+- `expo-battery` and `expo-keep-awake`. Readings are stored on the phone and removed by "Delete all data".
 - Introduction, battery tips, "Check online", reported battery health and "Delete all data" screens.
 - Research: layout and field names confirmed on one real Analytics file. Its contents stay private.
 - Contact email in About, the README and the draft privacy policy.
