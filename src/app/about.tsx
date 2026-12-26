@@ -20,6 +20,7 @@ export default function AboutScreen() {
       <ListCard>
         <ListRow isFirst title={t.about.author} value={Author.name} />
         <ListRow title={t.about.github} detail={Author.githubLabel} url={Author.githubUrl} />
+        <ListRow title={t.about.source} detail={t.about.licence} url={Author.sourceUrl} />
       </ListCard>
 
       <ListCard>

@@ -37,5 +37,5 @@ Working notes, not legal advice. Check the current text of each rule before subm
 - [ ] Professional trademark search for "Battspan" (EUIPO, INPI, USPTO and other target countries). First look on
       2026-12-26: no App Store app in the US or France, no web result, `battspan.com` not registered. This is not a
       trademark clearance.
-- [ ] Choose a source-code licence, or keep the code proprietary.
+- [x] Choose a source-code licence: MIT.
 - [ ] Review dependency licences and show required notices in the app.

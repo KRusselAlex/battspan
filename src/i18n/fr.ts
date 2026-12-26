@@ -152,6 +152,8 @@ export const fr: Translations = {
     title: 'À propos',
     author: 'Créée par',
     github: 'GitHub',
+    source: 'Code source',
+    licence: 'Open source, licence MIT',
     version: 'Version',
     device: 'Appareil',
     system: 'Système',

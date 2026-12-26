@@ -146,6 +146,8 @@ export const en = {
     title: 'About',
     author: 'Created by',
     github: 'GitHub',
+    source: 'Source code',
+    licence: 'Open source, MIT licence',
     version: 'Version',
     device: 'Device',
     system: 'System',

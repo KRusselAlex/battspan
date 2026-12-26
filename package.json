@@ -1,6 +1,7 @@
 {
   "name": "battspan",
   "version": "0.1.0",
+  "license": "MIT",
   "main": "expo-router/entry",
   "dependencies": {
     "expo": "~58.1.5",

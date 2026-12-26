@@ -93,7 +93,16 @@ Created by [Kouawou Alex-Russel](https://github.com/KRusselAlex).
 
 Battspan is independent, and not affiliated with or endorsed by Apple Inc. iPhone is a trademark of Apple Inc.
 
+## Contributing
+
+Issues and pull requests are welcome. Please:
+
+- run `npm run typecheck` and `npm test` first;
+- add every text in both English and French;
+- give a source for any claim about batteries or iOS, listed in the [source registry](docs/research/REFERENCES.md);
+- **never upload a real iPhone Analytics file**, in code or in an issue: it can contain personal data;
+- never add instructions or links for altering battery data.
+
 ## Licence
 
-No licence has been chosen, so no permission to reuse this code is granted.
-See [third-party notices](THIRD_PARTY_NOTICES.md) for the template's licence.
+Battspan is open source under the [MIT licence](LICENSE). See also the [third-party notices](THIRD_PARTY_NOTICES.md).
