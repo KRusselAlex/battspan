@@ -24,3 +24,20 @@ and the import, test, monitoring and report flows (Phases 4 to 7).
 
 Differences to settle in the design: "Suspicious" status, "Medium" confidence, test length by time only, and "4,352 mAh"
 as design capacity. The [methodology proposal](METHODOLOGY_PROPOSAL.md) changes all four.
+
+## Future: user guide
+
+Planned, not started. A step-by-step guide in English and French, for people with no technical knowledge. Each part is
+written when its feature works, so the guide never describes something the app cannot do.
+
+| Part | Written after |
+| --- | --- |
+| Buying a used iPhone: using the checks with the seller present | Phase 2 |
+| Finding and importing an Analytics file | Phase 4 |
+| Monitoring: what the app can and cannot see | Phase 5 |
+| Running a battery test, and what to do if it is interrupted | Phase 6 |
+| Reading a report: ranges, confidence and missing data | Phase 7 |
+| Common questions and privacy | Phase 9 |
+
+To decide: where it lives (in the app, on the web, or both). Replace the README screenshots with iPhone ones after the
+first test on a real device.

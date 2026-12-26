@@ -9,6 +9,15 @@ Battspan is an iPhone app that helps people judge a battery on evidence, not on 
 - **People buying a used iPhone**, who need to know what to check before they pay.
 - **iPhone owners** whose battery seems worse than the percentage says.
 
+## Screenshots
+
+| Home | Buyer guide | About |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/home-en.png" alt="Home screen in English, warning used-iPhone buyers" width="240"> | <img src="docs/screenshots/buyer-guide-en.png" alt="Buyer guide in English: two rules and the first checks" width="240"> | <img src="docs/screenshots/about-en.png" alt="About page in English with the logo, author and source code" width="240"> |
+| <img src="docs/screenshots/home-fr.png" alt="Home screen in French" width="240"> | <img src="docs/screenshots/buyer-guide-fr.png" alt="Buyer guide in French" width="240"> | <img src="docs/screenshots/about-fr.png" alt="About page in French" width="240"> |
+
+Taken in the browser preview, not on an iPhone. The app may look slightly different there.
+
 ## Why it exists
 
 The battery percentage in iPhone Settings is only one figure, and repair tools are reported to be able to change it.

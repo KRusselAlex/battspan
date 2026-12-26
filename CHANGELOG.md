@@ -7,6 +7,8 @@ Add an entry under "Unreleased" in the same commit as the change it describes.
 
 ### Added
 
+- README screenshots in English and French, from the browser preview.
+- Roadmap: plan for a user guide.
 - Battspan is open source under the MIT licence. About links to the source code.
 - Five tabs built from the design, showing honest empty states.
 - Buyer guide for used iPhones: two rules, six checks, reasons not to buy, the app's limits, and sources.
