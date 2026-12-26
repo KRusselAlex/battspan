@@ -145,6 +145,7 @@ export const en = {
   about: {
     title: 'About',
     author: 'Created by',
+    contact: 'Contact by email',
     github: 'GitHub',
     source: 'Source code',
     licence: 'Open source, MIT licence',

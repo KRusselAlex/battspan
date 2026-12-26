@@ -96,9 +96,13 @@ python3 scripts/generate-icons.py
 | [Legal](docs/legal/README.md) | Draft privacy policy, draft disclaimer, compliance checklist |
 | [Changelog](CHANGELOG.md) | Every notable change |
 
-## Author
+## Author and contact
 
 Created by [Kouawou Alex-Russel](https://github.com/KRusselAlex).
+
+**Contact:** [alex-russel.kouawou@epitech.eu](mailto:alex-russel.kouawou@epitech.eu). For a bug or an idea, please
+[open an issue](https://github.com/KRusselAlex/battspan/issues). Use email for anything private, such as a security
+problem. Please do not send iPhone Analytics files: they can contain personal data.
 
 Battspan is independent, and not affiliated with or endorsed by Apple Inc. iPhone is a trademark of Apple Inc.
 

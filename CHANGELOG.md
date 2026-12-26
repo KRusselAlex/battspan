@@ -7,6 +7,7 @@ Add an entry under "Unreleased" in the same commit as the change it describes.
 
 ### Added
 
+- Contact email in About, the README and the draft privacy policy.
 - README screenshots in English and French, from the browser preview.
 - Roadmap: plan for a user guide.
 - Battspan is open source under the MIT licence. About links to the source code.

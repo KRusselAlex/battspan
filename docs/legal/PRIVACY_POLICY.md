@@ -2,7 +2,7 @@
 
 > Draft, not in force. Describes version 0.1.0. Fields in [brackets] must be completed before release.
 
-**Publisher:** [legal name and address] · **Contact:** [email] · **Effective date:** [date]
+**Publisher:** [legal name and address] · **Contact:** alex-russel.kouawou@epitech.eu · **Effective date:** [date]
 
 ## Version 0.1.0
 

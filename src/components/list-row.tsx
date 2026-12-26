@@ -52,7 +52,7 @@ export function ListRow({ title, detail, value, href, url, isFirst = false }: Li
       accessibilityRole={url ? 'link' : 'button'}
       onPress={() => {
         if (href) router.push(href);
-        // Nothing useful to do if the phone has no browser available.
+        // Nothing useful to do if the phone has no browser or mail app available.
         else if (url) Linking.openURL(url).catch(() => undefined);
       }}
       style={({ pressed }) => [rowStyle, pressed && styles.pressed]}>
