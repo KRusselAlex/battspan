@@ -1,6 +1,6 @@
 # Calculation registry
 
-Status: specification. No calculation is implemented. Each will be a pure function in `src/core/calculations/`
+Status: CALC-E and CALC-I are implemented; the rest is specification. Each is a pure function in `src/core/`
 with this ID, a version, and tests.
 
 | ID | Name | Formula | Result kind | Unit | Possible with an iPhone app? | Status |
@@ -13,6 +13,7 @@ with this ID, a version, and tests.
 | CALC-F | Observed charging | As CALC-E, while charging | Estimate | points/h | Yes, after a device check | Phase 6 |
 | CALC-G | Data quality | [Rules](../research/CONFIDENCE_AND_DATA_QUALITY.md) | Category | - | Yes | First version |
 | CALC-H | Apple health vs ratio | `H_apple - CALC-B` | Comparison | points | Yes | First version, display only |
+| CALC-I | Capacity compared with its highest | `last_value_NominalChargeCapacity / last_value_NCCMax × 100` | Comparison | % | Yes, with an imported file | Built, version 1, display only: [`saved-reports.ts`](../../src/core/analytics/saved-reports.ts) |
 | - | Remaining time | - | - | - | **Rejected**: Apple advises against it [A6] | Not planned |
 | - | Health from cycles | - | - | - | **Rejected**: ageing is not linear [B1] | Never |
 
@@ -23,6 +24,8 @@ with this ID, a version, and tests.
 - **C:** `Q_2` is `NominalChargeCapacity`. Fixing the denominator avoids two different answers.
 - **D:** same key, same device, dates in order. If iOS changed between reports, say so.
 - **H:** keep the sign, so the user sees which is higher. In percentage points, not percent.
+- **I:** both values from the same file. Never clipped, never called battery health, and never judged: the meaning of both
+  fields is inferred from one real file.
 - **E, F:** `n` = number of 5-point changes seen, `t_1` and `t_n` = times of the first and last. Requires `n ≥ 2`,
   no gap and no change of charging state. The step size is an input, not a constant, because older iOS versions may differ.
 

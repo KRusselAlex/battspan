@@ -52,7 +52,7 @@ export const fr: Translations = {
         'Voir ce que consomment les autres apps',
         'Fonctionner quand l’iPhone est éteint',
       ],
-      now: 'La lecture de fichiers arrivera dans une prochaine version.',
+      now: 'L’app dit quand une valeur manque. Elle ne devine jamais.',
     },
     know: {
       title: 'Bon à savoir',
@@ -156,6 +156,7 @@ export const fr: Translations = {
     removesTitle: 'Seront supprimés',
     health: 'L’état de la batterie que vous avez saisi',
     battery: 'Les niveaux enregistrés et les résultats des tests',
+    analytics: 'Les valeurs de batterie des fichiers d’analyse',
     language: 'Votre choix de langue',
     introduction: 'La trace de votre passage dans l’introduction, qui s’affichera de nouveau',
     backup: 'Une sauvegarde antérieure de l’iPhone peut encore contenir ces données.',
@@ -165,11 +166,13 @@ export const fr: Translations = {
   dashboard: {
     status: 'Données insuffisantes',
     title: 'Pas encore de diagnostic',
-    body: 'Cette première version ne peut pas encore juger une batterie. Le guide d’achat et deux tests sont prêts.',
+    body: 'Cette première version ne peut pas encore juger une batterie. Le guide d’achat, deux tests et l’import de fichiers d’analyse sont prêts.',
     estimated: 'État estimé',
     reported: 'État affiché par l’iPhone',
     cycles: 'Nombre de cycles',
     needsFile: 'Nécessite un fichier d’analyse',
+    fromFile: 'De votre dernier fichier d’analyse',
+    notCalculated: 'Pas calculé dans cette version',
     fromSettings: 'À copier depuis les Réglages',
   },
   buyerCard: {
@@ -287,7 +290,70 @@ export const fr: Translations = {
       'Nous chronométrons les baisses du niveau, de la première à la dernière. La plage couvre seulement les erreurs de temps. iOS peut aussi se tromper sur le niveau lui-même. Cette méthode est nouvelle et n’a pas été comparée à un appareil de mesure.',
     remove: 'Supprimer ce résultat',
   },
+  importFile: {
+    title: 'Importer un fichier d’analyse',
+    subtitle: 'À faire dans l’app Réglages de l’iPhone, puis revenez ici.',
+    steps: [
+      'Touchez Confidentialité et sécurité',
+      'Touchez Analyse et améliorations, puis Données d’analyse',
+      'Ouvrez le fichier le plus récent dont le nom commence par « Analytics- »',
+      'Touchez le bouton de partage, puis Enregistrer dans Fichiers',
+      'Revenez ici et choisissez ce fichier',
+    ],
+    noFileTitle: 'Aucun fichier dans la liste ?',
+    noFile:
+      'Activez le partage de l’analyse de l’iPhone sur l’écran Analyse et améliorations, puis revérifiez après un jour ou deux. Ce réglage envoie aussi des données d’analyse à Apple. Vous pourrez le désactiver ensuite.',
+    privateTitle: 'Est-ce privé ?',
+    private:
+      'Oui. Battspan lit le fichier sur cet iPhone et ne garde que la date, la version d’iOS et les valeurs de la batterie. Le fichier contient aussi des données personnelles : ne l’envoyez pas à d’autres. Sur l’iPhone de quelqu’un d’autre, demandez d’abord son accord.',
+    choose: 'Choisir un fichier',
+    reading: 'Lecture du fichier…',
+    errors: {
+      noBattery: {
+        title: 'Aucune valeur de batterie trouvée',
+        body: 'Rien n’a été importé. Vérifiez que le nom commence par « Analytics- ». Si c’est le cas, essayez un fichier d’un autre jour.',
+      },
+      unreadable: {
+        title: 'Le fichier n’a pas pu être lu',
+        body: 'Rien n’a été importé. Le fichier est peut-être endommagé. Essayez celui d’un autre jour.',
+      },
+    },
+  },
+  analytics: {
+    title: 'Fichier d’analyse',
+    recorded: (date) => `Enregistré le ${date}`,
+    unknownDate: 'Date inconnue',
+    shown: 'Capacité maximum',
+    shownDetail: 'Le pourcentage du fichier, sans doute celui des Réglages',
+    share: 'Capacité par rapport à son maximum',
+    shareDetail: 'Capacité actuelle ÷ plus haute enregistrée',
+    compareTitle: 'Et si les deux diffèrent ?',
+    compare:
+      'Cela mérite une vérification, mais ne prouve rien. Raisons possibles : la batterie a été recalibrée ou remplacée, Apple calcule son pourcentage autrement, ou les données ont été modifiées. Apple n’explique pas ces valeurs. Apple ou un réparateur agréé peut tester la batterie.',
+    values: 'Valeurs du fichier',
+    notFound: 'Non trouvées',
+    unusable: 'Inutilisable',
+    units: {
+      percent: (value) => `${value} %`,
+      capacity: (value) => `${value} mAh`,
+      cycles: (value) => `${value} cycles`,
+    },
+    fields: {
+      last_value_MaximumCapacityPercent: 'Capacité maximum',
+      last_value_NominalChargeCapacity: 'Capacité actuelle',
+      last_value_NCCMax: 'Capacité la plus haute enregistrée',
+      last_value_NCCMin: 'Capacité la plus basse enregistrée',
+      last_value_AppleRawMaxCapacity: 'Capacité brute',
+      last_value_DesignCapacity: 'Capacité d’origine prévue',
+      last_value_CycleCount: 'Nombre de cycles',
+    },
+    limits:
+      'Les petits noms sont ceux du fichier. Apple ne publie pas leur sens : le nôtre est une lecture prudente, vérifiée sur un seul vrai fichier. Si les données de la batterie ont été modifiées, ce fichier peut aussi être faux.',
+    remove: 'Supprimer ces données',
+  },
   reports: {
+    files: 'Fichiers importés',
+    importBody: 'Lisez le nombre de cycles et la capacité dans un fichier créé par votre iPhone.',
     title: 'Aucun rapport',
     body: 'Un rapport réunira vos données avec un statut, un niveau de confiance et ses limites.',
   },

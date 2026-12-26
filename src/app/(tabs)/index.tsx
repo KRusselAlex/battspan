@@ -14,7 +14,9 @@ import { useAppData } from '@/state/app-data-context';
 export default function DashboardScreen() {
   const { t } = useLanguage();
   const router = useRouter();
-  const { reportedHealth } = useAppData();
+  const { reportedHealth, analyticsReports } = useAppData();
+  const latest = analyticsReports[0];
+  const cycles = latest?.values.last_value_CycleCount;
   return (
     <Screen title={t.tabs.dashboard} isTab>
       <Card background="warningBackground" border="warningBackground">
@@ -37,7 +39,7 @@ export default function DashboardScreen() {
         <ListRow
           isFirst
           title={t.dashboard.estimated}
-          detail={t.dashboard.needsFile}
+          detail={latest ? t.dashboard.notCalculated : t.dashboard.needsFile}
           value={t.common.missing}>
           <HealthScaleView value={null} />
         </ListRow>
@@ -50,8 +52,13 @@ export default function DashboardScreen() {
         </ListRow>
         <ListRow
           title={t.dashboard.cycles}
-          detail={t.dashboard.needsFile}
-          value={t.common.missing}
+          detail={latest ? t.dashboard.fromFile : t.dashboard.needsFile}
+          value={typeof cycles === 'number' ? String(cycles) : t.common.missing}
+          href={
+            latest
+              ? { pathname: '/analytics-report', params: { importedAt: latest.importedAt } }
+              : '/import-analytics'
+          }
         />
       </ListCard>
 

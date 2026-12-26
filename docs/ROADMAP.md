@@ -8,7 +8,7 @@ Tasks and their status are in [GitHub Issues](https://github.com/KRusselAlex/bat
 | 1. Setup | Expo, TypeScript, Router, first screen | App seen running on the iPhone | Done: opened in Expo Go. Checklist results still to record |
 | 2. UI foundation | Tabs, dashboard, empty states, buyer guide, About, English and French | Navigation tested on the iPhone | In progress: see below |
 | 3. Diagnostic engine | Models, calculations, anomalies, confidence | Automated tests pass | Not started |
-| 4. Analytics parser | Import and parse `.ips` / `.analytics` | A real report imports correctly | Not started |
+| 4. Analytics parser | Import and parse `.ips` / `.analytics` | A real report imports correctly | Built. The reader matches one real file; iPhone check pending |
 | 5. Monitoring | Battery observations with recorded gaps | Real observations stored | Built. iPhone check pending |
 | 6. Controlled tests | Test sessions, interruption recovery | A session completes on the iPhone | In progress: Mixed use and Idle built, iPhone check pending |
 | 7. Reports | History, comparison, PDF export | A PDF is exported and shared | Not started |
@@ -21,7 +21,12 @@ Built from the 42-screen design: the five tabs in their empty state, Language, P
 battery tips, "Check online", reported health and "Delete all data".
 Added to the design: the buyer guide and French.
 
-Still to build from the design: the import and report flows (Phases 4 and 7).
+Still to build from the design: the report flow (Phase 7) and comparing two files.
+
+## Phase 4 detail
+
+Only the layout seen in a real file is read: one JSON object per line. The other layout described by source D2 is not
+supported, because we have no example of it. Unlike the design, the import does not promise a health estimate.
 
 ## Phases 5 and 6 detail
 

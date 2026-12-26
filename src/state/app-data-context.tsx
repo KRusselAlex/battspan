@@ -1,5 +1,7 @@
 import { createContext, use, useState, type ReactNode } from 'react';
 
+import type { AnalyticsReport } from '@/core/analytics/parse-analytics';
+import { addReport, parseReports, type SavedReport } from '@/core/analytics/saved-reports';
 import {
   parseStoredHealth,
   serializeHealth,
@@ -12,6 +14,11 @@ import { useBattery } from '@/state/battery-context';
 interface AppDataContextValue {
   reportedHealth: ReportedHealth | null;
   setReportedHealth: (percent: number | null) => void;
+  /** Newest first. */
+  analyticsReports: SavedReport[];
+  /** Returns `importedAt`, which identifies the saved report. */
+  saveAnalyticsReport: (report: AnalyticsReport) => number;
+  removeAnalyticsReport: (importedAt: number) => void;
   introductionSeen: boolean;
   finishIntroduction: () => void;
   deleteAllData: () => void;
@@ -24,6 +31,9 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
   const { removeAllBatteryData } = useBattery();
   const [reportedHealth, setHealthState] = useState(() =>
     parseStoredHealth(settingsStorage.get('reportedHealth')),
+  );
+  const [analyticsReports, setReportsState] = useState(() =>
+    parseReports(settingsStorage.get('analyticsReports')),
   );
   const [introductionSeen, setIntroductionSeen] = useState(
     () => settingsStorage.get('introductionSeen') === 'yes',
@@ -40,6 +50,21 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     setHealthState(health);
   }
 
+  function storeReports(reports: SavedReport[]) {
+    settingsStorage.set('analyticsReports', JSON.stringify(reports));
+    setReportsState(reports);
+  }
+
+  function saveAnalyticsReport(report: AnalyticsReport): number {
+    const importedAt = Date.now();
+    storeReports(addReport(analyticsReports, { ...report, importedAt }));
+    return importedAt;
+  }
+
+  function removeAnalyticsReport(importedAt: number) {
+    storeReports(analyticsReports.filter((report) => report.importedAt !== importedAt));
+  }
+
   function finishIntroduction() {
     settingsStorage.set('introductionSeen', 'yes');
     setIntroductionSeen(true);
@@ -51,6 +76,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     removeAllBatteryData();
     settingsStorage.removeAll();
     setHealthState(null);
+    setReportsState([]);
     setIntroductionSeen(false);
   }
 
@@ -59,6 +85,9 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       value={{
         reportedHealth,
         setReportedHealth,
+        analyticsReports,
+        saveAnalyticsReport,
+        removeAnalyticsReport,
         introductionSeen,
         finishIntroduction,
         deleteAllData,

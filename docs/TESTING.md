@@ -26,6 +26,9 @@ Follow the [README](../README.md#run-it-on-an-iphone), then check:
 - [ ] Tests: Start is offered only when unplugged and at 40% or more. The screen stays on during a test.
 - [ ] Tests: close the app during a test and reopen it. The test is still running and shows the time not observed.
 - [ ] Tests: a full Mixed use test ends by itself after three timed drops and shows a range.
+- [ ] Import: the iOS steps shown match the Settings app, and a file ending in `.ips.ca.synced` can be chosen.
+- [ ] Import: the values equal those in the file, and Maximum capacity equals the figure in Settings.
+- [ ] Import: a file of another kind gives "No battery values found". Cancelling the picker changes nothing.
 - [ ] Check online: every link opens.
 - [ ] Buyer guide: ticks work, and the links open in the browser.
 - [ ] Text stays readable with a large iOS text size.

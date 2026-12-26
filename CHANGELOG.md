@@ -7,6 +7,10 @@ Add an entry under "Unreleased" in the same commit as the change it describes.
 
 ### Added
 
+- Analytics import: reads the battery values from a file the user chooses, on the phone, and shows each with its original
+  field name. Compares the capacity with the highest recorded (CALC-I, version 1), without judging it.
+  Not yet checked on a device.
+- `expo-document-picker` and `expo-file-system`.
 - Monitoring: records the battery level while the app is open, with a chart of today and every gap shown.
 - Battery tests "Mixed use" and "Idle": they end by themselves, survive an app restart and give the drain as a range
   (CALC-E, version 1). Not yet checked on a device.

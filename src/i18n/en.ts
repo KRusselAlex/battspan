@@ -47,7 +47,7 @@ export const en = {
         'See what other apps use',
         'Run while iPhone is off',
       ],
-      now: 'Reading files will come in a later version.',
+      now: 'The app says when a value is missing. It never guesses.',
     },
     know: {
       title: 'Good to know',
@@ -141,6 +141,7 @@ export const en = {
     removesTitle: 'This removes',
     health: 'The reported health you entered',
     battery: 'Recorded battery levels and test results',
+    analytics: 'Battery values from Analytics files',
     language: 'Your language choice',
     introduction: 'The record that you have seen the introduction, so it will show again',
     backup: 'An iPhone backup made earlier may still contain this data.',
@@ -150,11 +151,13 @@ export const en = {
   dashboard: {
     status: 'Insufficient data',
     title: 'No diagnosis yet',
-    body: 'This early version cannot judge a battery yet. The buyer guide and two battery tests are ready.',
+    body: 'This early version cannot judge a battery yet. The buyer guide, two battery tests and the Analytics import are ready.',
     estimated: 'Estimated health',
     reported: 'Reported health',
     cycles: 'Cycle count',
     needsFile: 'Needs an Analytics file',
+    fromFile: 'From your latest Analytics file',
+    notCalculated: 'Not calculated in this version',
     fromSettings: 'Copy it from iPhone Settings',
   },
   buyerCard: {
@@ -265,7 +268,70 @@ export const en = {
       'We time the moments when the level drops, from the first drop to the last. The range covers timing errors only. iOS may also be wrong about the level itself. This method is new and has not been checked against measuring equipment.',
     remove: 'Delete this result',
   },
+  importFile: {
+    title: 'Import Analytics file',
+    subtitle: 'Do this in the iPhone Settings app, then come back.',
+    steps: [
+      'Tap Privacy & Security',
+      'Tap Analytics & Improvements, then Analytics Data',
+      'Open the newest file whose name starts with “Analytics-”',
+      'Tap the share button, then Save to Files',
+      'Come back here and choose that file',
+    ],
+    noFileTitle: 'No file in the list?',
+    noFile:
+      'Turn on Share iPhone Analytics on the Analytics & Improvements screen, and check again after a day or two. This setting also sends analytics to Apple. You can turn it off afterwards.',
+    privateTitle: 'Is it private?',
+    private:
+      'Yes. Battspan reads the file on this iPhone and keeps only the date, iOS version and battery values. The file also holds personal details, so do not send it to others. On someone else’s iPhone, ask the owner first.',
+    choose: 'Choose file',
+    reading: 'Reading file…',
+    errors: {
+      noBattery: {
+        title: 'No battery values found',
+        body: 'Nothing was imported. Check that the name starts with “Analytics-”. If it does, try a file from another day.',
+      },
+      unreadable: {
+        title: 'The file could not be read',
+        body: 'Nothing was imported. The file may be damaged. Try one from another day.',
+      },
+    },
+  },
+  analytics: {
+    title: 'Analytics file',
+    recorded: (date: string) => `Recorded ${date}`,
+    unknownDate: 'Date unknown',
+    shown: 'Maximum capacity',
+    shownDetail: 'The percentage in the file, probably the one Settings shows',
+    share: 'Capacity compared with its highest',
+    shareDetail: 'Current capacity ÷ highest recorded',
+    compareTitle: 'What if they differ?',
+    compare:
+      'It is worth checking, but it proves nothing. Possible reasons: the battery was recalibrated or replaced, Apple calculates its percentage differently, or the data was changed. Apple does not explain these values. Apple or an authorised repairer can test the battery.',
+    values: 'Values in the file',
+    notFound: 'Not found',
+    unusable: 'Not usable',
+    units: {
+      percent: (value: number | string) => `${value}%`,
+      capacity: (value: number | string) => `${value} mAh`,
+      cycles: (value: number | string) => `${value} cycles`,
+    },
+    fields: {
+      last_value_MaximumCapacityPercent: 'Maximum capacity',
+      last_value_NominalChargeCapacity: 'Current capacity',
+      last_value_NCCMax: 'Highest capacity recorded',
+      last_value_NCCMin: 'Lowest capacity recorded',
+      last_value_AppleRawMaxCapacity: 'Raw capacity',
+      last_value_DesignCapacity: 'Design capacity',
+      last_value_CycleCount: 'Cycle count',
+    },
+    limits:
+      'The small names are the original names in the file. Apple does not publish their meaning, so ours is a careful reading, checked on one real file. If the battery’s own data was altered, this file can be wrong too.',
+    remove: 'Remove this data',
+  },
   reports: {
+    files: 'Imported files',
+    importBody: 'Read cycle count and capacity from a file your iPhone makes.',
     title: 'No reports yet',
     body: 'A report will bring your evidence together with a status, a confidence level and its limits.',
   },

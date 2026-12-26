@@ -12,7 +12,7 @@ import { useBattery } from '@/state/battery-context';
 
 export default function DeleteAllDataScreen() {
   const { t, preference } = useLanguage();
-  const { reportedHealth, deleteAllData } = useAppData();
+  const { reportedHealth, analyticsReports, deleteAllData } = useAppData();
   const { tests, activeTest } = useBattery();
   const router = useRouter();
   const hasBatteryData = tests.length > 0 || activeTest !== null || !readingStorage.isEmpty();
@@ -32,6 +32,9 @@ export default function DeleteAllDataScreen() {
         <ThemedText variant="heading">{deleteAll.removesTitle}</ThemedText>
         {reportedHealth ? (
           <IconLine icon="trash" color="textSecondary" body={deleteAll.health} />
+        ) : null}
+        {analyticsReports.length > 0 ? (
+          <IconLine icon="trash" color="textSecondary" body={deleteAll.analytics} />
         ) : null}
         {hasBatteryData ? (
           <IconLine icon="trash" color="textSecondary" body={deleteAll.battery} />

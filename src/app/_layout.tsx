@@ -42,6 +42,8 @@ function RootStack() {
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen name="reported-health" />
           <Stack.Screen name="delete-all-data" />
+          <Stack.Screen name="import-analytics" />
+          <Stack.Screen name="analytics-report" />
           <Stack.Screen name="test-prepare" />
           <Stack.Screen name="test-run" />
           <Stack.Screen name="test-result" />
