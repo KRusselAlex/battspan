@@ -18,6 +18,7 @@ We do not ask users to trust a diagnosis blindly. Every result shows its evidenc
 | Possible remaining-time projection | Apple advises against it [A6] | Rejected |
 | 1000 cycles for iPhone 15 and later | One Apple page says so [A2]; two say iPhone 15 only [A1, A3] | Cite A2 for later models |
 | Cycle count from Analytics | iPhone 15 and later also show it in Settings [A2] | Ask the user for it: a better source |
+| Compare Apple health with Analytics to find manipulation | Both may repeat the same altered battery data [D3, D4] | Agreement is never called "verified"; tests, parts history and inspection count as separate evidence |
 
 ## What is possible
 

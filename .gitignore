@@ -42,6 +42,9 @@ example
 /ios
 /android
 
+# Design export (35 MB), kept outside the repository
+Battery Diagnostic - Screens.html
+
 # Real iPhone Analytics exports can hold device identifiers: never commit them.
 # Only anonymised files under tests/fixtures/ are allowed.
 *.ips

@@ -12,11 +12,14 @@ npm test
 Follow the [README](../README.md#run-it-on-an-iphone), then check:
 
 - [ ] The app opens without a red error screen.
-- [ ] "Setup check" says "Running on your iPhone".
-- [ ] Device and iOS version match Settings > General > About.
-- [ ] "Running in" says "Expo Go" and Expo SDK starts with 58.
+- [ ] All five tabs open.
+- [ ] Settings > About: device and iOS version match the iPhone, and "Running in" says "Expo Go".
+- [ ] The app starts in French if the iPhone is in French, otherwise in English.
+- [ ] Settings > Language: the choice applies at once and is kept after closing the app.
+- [ ] Buyer guide: ticks work, and the links open in the browser.
+- [ ] Text stays readable with a large iOS text size.
 - [ ] Switching between light and dark mode changes the colours.
-- [ ] Editing text in `src/app/index.tsx` updates the phone without a restart.
+- [ ] Editing text in `src/i18n/en.ts` updates the phone without a restart.
 
 Record results here. A feature counts as working only after it has been seen working.
 

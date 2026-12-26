@@ -11,7 +11,18 @@
 | Drain | "Fell 10 points in this video test" | "Your battery lasts X hours" |
 | Validation | "Not yet validated" | "Scientifically proven" |
 
+## Altered battery data
+
+Repair tools are reported to rewrite battery health and cycle count [D3, D4], and to fool battery apps [D3].
+If the battery's own data is altered, **Apple's screen, the Analytics file and this app may all show the same
+false values**. Agreement between them is then not evidence of a genuine battery, because they may share one origin.
+
+- Values that agree must never be described as "verified" or "genuine".
+- Evidence with a different origin matters more: observed discharge, parts history [A12], an invoice, an inspection.
+- The buyer guide says this openly.
+
 ## Open questions
+
 
 1. What do `NominalChargeCapacity`, `AppleRawMaxCapacity` and `MaximumFCC` each mean?
 2. What is a verified reference capacity for iPhone 13 Pro Max and other older models?

@@ -21,6 +21,12 @@ Working notes, not legal advice. Check the current text of each rule before subm
 - [ ] Provide "delete all my data".
 - [ ] For a second-hand iPhone, get the owner's agreement before importing its Analytics.
 
+## Buyer guide
+
+- [ ] Lawyer check of the wording about sellers and altered batteries, in both languages.
+- [ ] Recheck every Apple step and French label when a new iOS version ships.
+- [ ] Never explain how to alter battery data, and never link to a tool that does.
+
 ## Before TestFlight or the App Store
 
 - [ ] Legal review of the privacy policy and disclaimer; complete all [bracketed] fields.

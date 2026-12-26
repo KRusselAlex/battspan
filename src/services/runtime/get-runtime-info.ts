@@ -14,11 +14,9 @@ function getHost(): RuntimeInfo['host'] {
 export function getRuntimeInfo(): RuntimeInfo {
   return {
     host: getHost(),
-    isPhysicalDevice: Device.isDevice,
     modelName: Device.modelName,
     osName: Device.osName,
     osVersion: Device.osVersion,
     appVersion: Constants.expoConfig?.version ?? null,
-    sdkVersion: Constants.expoConfig?.sdkVersion ?? null,
   };
 }

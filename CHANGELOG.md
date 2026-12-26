@@ -7,13 +7,17 @@ Add an entry under "Unreleased" in the same commit as the change it describes.
 
 ### Added
 
+- Five tabs built from the design, showing honest empty states.
+- Buyer guide for used iPhones: two rules, six checks, reasons not to buy, the app's limits, and sources.
+- English and French, following the iPhone's language or chosen in Settings.
+- About page with author and GitHub link; Privacy and Disclaimer screens.
+- Research: altered battery data can also mislead Analytics files and this app.
 - Expo SDK 58 project with TypeScript (strict) and Expo Router.
-- Home screen with a setup check: device, system, host app, SDK and app version. Light and dark mode.
-- Unit tests for the setup-check logic.
+- Light and dark mode.
+- Unit tests for language choice, translations and device information.
 - Architecture, iOS limitations, testing and roadmap documents.
 - Draft privacy policy, draft disclaimer and compliance checklist.
 - Git ignore rules that keep real iPhone Analytics files out of the repository.
-
 - Methodology proposal, source registry, research documents, field dictionary, calculation registry, data model
   and report specification. Awaiting approval; no engine code yet.
 

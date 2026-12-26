@@ -10,7 +10,7 @@ Do not cite a source that is not listed here, and do not cite one for a claim it
 | A | Apple documentation | iPhone and iOS behaviour |
 | B | Peer-reviewed research | Battery science, definitions, methods |
 | C | Standards and official registries | Rated values, test procedures |
-| D | Community reverse engineering | Leads only. Never a confirmed meaning |
+| D | Community reverse engineering, press and vendor claims | Leads only. Never a confirmed meaning |
 | E | Development tool documentation | How our tools behave |
 | O | Our own observations | What we measured, on the stated devices |
 | S | Our assumptions | Nothing by itself. Must be labelled as an assumption |
@@ -29,6 +29,9 @@ Do not cite a source that is not listed here, and do not cite one for a claim it
 | A8 | [Configuring background execution modes](https://developer.apple.com/documentation/xcode/configuring-background-execution-modes) | Suspension in the background |
 | A9 | [BGProcessingTask](https://developer.apple.com/documentation/backgroundtasks/bgprocessingtask) | When background processing runs |
 | A10 | [isLowPowerModeEnabled](https://developer.apple.com/documentation/foundation/processinfo/islowpowermodeenabled) | Low Power Mode |
+| A11 | [If you want to buy a preowned iPhone](https://support.apple.com/en-us/104999) (published 2026-03-16) | Buyer checks, Settings paths |
+| A12 | [iPhone Parts and Service History](https://support.apple.com/en-us/102658) (published 2026-10-22) | Meaning of Genuine, Used, Unknown |
+| A13 | [Activation Lock for iPhone and iPad](https://support.apple.com/en-us/108794) (published 2026-12-14) | Locked and erased phones |
 
 ## B: Peer-reviewed research
 
@@ -56,6 +59,8 @@ IEC and ISO capacity-test procedures are known only through B1. Read them before
 | --- | --- | --- |
 | D1 | [Reading an iPhone's real battery history from its own Analytics logs](https://dev.to/gomgomhi/reading-an-iphones-real-battery-history-from-its-own-analytics-logs-kk), M. Oh (2026-12-16) | Derivation, iOS versions and models not stated |
 | D2 | [ios-battery-checker](https://github.com/MrjTheDeveloper/ios-battery-checker) (last commit 2022-10-04) | No licence stated: **do not copy its code** |
+| D3 | [Device turning old iPhones into 'new' ones](https://vietnamnet.vn/en/device-turning-old-iphones-into-new-ones-available-in-vietnam-545547.html), VietNamNet (2019) | Technicians and users say health can be reset to 100% and cycle counts fabricated, and that battery apps are fooled |
+| D4 | JCID product page for a battery "data cycle modify" board, iPhone 11 to 15 Pro Max (seen 2026-12-26) | The vendor states it can reset health data or cycles. Not linked, to avoid promoting it |
 
 ## E: Tools
 

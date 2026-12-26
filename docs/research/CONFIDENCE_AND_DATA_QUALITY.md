@@ -25,7 +25,8 @@ Apply in order. The first match wins. These rules are assumptions (class S) unti
 4. **High:** all inputs are "good" and at least two independent sources agree, **and** the method has a
    validation record for this model and iOS version.
 
-Two values from the same Analytics file are not independent. More readings of the same kind do not raise confidence.
+Two values from the same Analytics file are not independent. Nor are the Settings screen and an Analytics file:
+both may repeat what the battery reports, which can be altered [D3]. More readings of the same kind do not raise confidence.
 
 **Consequence:** no finding can be High before validation, and anything that depends on an undocumented Analytics
 field starts at Low. That is intended. No percentage is shown for confidence.

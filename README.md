@@ -4,8 +4,8 @@ An evidence-based iPhone battery analysis app, built with React Native, Expo and
 
 > Don't just trust the battery percentage. Test the battery.
 
-**Status: Phase 1 (project setup).** The app shows a setup check only. No battery feature
-exists yet. See the [roadmap](docs/ROADMAP.md) and [changelog](CHANGELOG.md).
+**Status: early development.** The app has its main screens, a buyer guide for used iPhones, and English and
+French. It cannot analyse a battery yet. See the [roadmap](docs/ROADMAP.md) and [changelog](CHANGELOG.md).
 
 ## Requirements
 

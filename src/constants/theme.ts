@@ -1,3 +1,4 @@
+/** Colours come from the "Battery Diagnostic - Screens" design. */
 export const Colors = {
   light: {
     text: '#11181C',
@@ -5,7 +6,14 @@ export const Colors = {
     background: '#F5F6F8',
     card: '#FFFFFF',
     border: '#E1E4E8',
-    positive: '#18794E',
+    tick: '#828C95',
+    accent: '#17607A',
+    neutral: '#E7EAED',
+    warning: '#855000',
+    warningBackground: '#FBEED6',
+    danger: '#B3261E',
+    primary: '#11181C',
+    onPrimary: '#FFFFFF',
   },
   dark: {
     text: '#ECEDEE',
@@ -13,8 +21,19 @@ export const Colors = {
     background: '#0E1011',
     card: '#1A1D1F',
     border: '#2B2F33',
-    positive: '#4CC38A',
+    tick: '#69727A',
+    accent: '#7CC4DC',
+    neutral: '#272B2E',
+    warning: '#F0B55E',
+    warningBackground: '#33260F',
+    danger: '#FF9C8F',
+    primary: '#ECEDEE',
+    onPrimary: '#11181C',
   },
 } as const;
 
-export const Spacing = { xs: 4, sm: 8, md: 16, lg: 24, xl: 32 } as const;
+export type ThemeColor = keyof typeof Colors.light;
+
+export const Spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24 } as const;
+
+export const Radius = { card: 16, button: 14, badge: 8 } as const;

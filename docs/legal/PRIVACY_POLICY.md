@@ -7,7 +7,8 @@
 ## Version 0.1.0
 
 The app reads the device model, system version and app version to show them on screen. It does not
-store them or send them to the publisher. It has no account, advertising, analytics or tracking.
+store them or send them to the publisher. It stores one setting on the device: the chosen language. External links
+open in the browser, where the visited site's own policy applies. It has no account, advertising, analytics or tracking.
 
 During development the app runs inside Expo Go, a separate app with its own privacy policy.
 
