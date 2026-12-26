@@ -28,6 +28,8 @@ Follow the [README](../README.md#run-it-on-an-iphone), then check:
 - [ ] Tests: a full Mixed use test ends by itself after three timed drops and shows a range.
 - [ ] Import: the iOS steps shown match the Settings app, and a file ending in `.ips.ca.synced` can be chosen.
 - [ ] Import: the values equal those in the file, and Maximum capacity equals the figure in Settings.
+- [ ] Dashboard: shows the iPhone's figure, our range and the difference, red from 10 points.
+- [ ] Compare: with files from two days, the values and dates match both files.
 - [ ] Import: a file of another kind gives "No battery values found". Cancelling the picker changes nothing.
 - [ ] Check online: every link opens.
 - [ ] Buyer guide: ticks work, and the links open in the browser.

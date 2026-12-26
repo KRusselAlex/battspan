@@ -1,7 +1,10 @@
 import { en } from '@/i18n/en';
 import { fr } from '@/i18n/fr';
 
-const SAMPLES: Record<string, unknown[]> = { '.battery.rate': [{ low: 4.2, high: 5.1 }] };
+const SAMPLES: Record<string, unknown[]> = {
+  '.battery.rate': [{ low: 4.2, high: 5.1 }],
+  '.gap.range': [{ low: 70, high: 79 }],
+};
 
 /** Lists every text with its path. TypeScript checks keys, but not list lengths or empty texts. */
 function texts(value: unknown, path = ''): [string, string | null][] {

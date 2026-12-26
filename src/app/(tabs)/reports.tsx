@@ -41,6 +41,15 @@ export default function ReportsScreen() {
               );
             })}
           </ListCard>
+          {analyticsReports.length > 1 ? (
+            <Button
+              kind="secondary"
+              label={t.compare.title}
+              onPress={() => router.push('/compare-analytics')}
+            />
+          ) : (
+            <ThemedText color="textSecondary">{t.reports.second}</ThemedText>
+          )}
         </>
       ) : null}
       <Card>

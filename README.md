@@ -39,8 +39,8 @@ is the span. It is a range, not a charge level, so it never touches the ends.
 
 | Works now | Planned |
 | --- | --- |
-| Buyer guide: two rules, six checks, reasons not to buy, sources | Compare two Analytics files |
-| Two battery tests, monitoring while the app is open, and Analytics file import | Compare values and point out what does not match |
+| Buyer guide: two rules, six checks, reasons not to buy, sources | Trends over several Analytics files |
+| Two battery tests, monitoring while the app is open, import and comparison of Analytics files | Compare values and point out what does not match |
 | Introduction, battery tips, Apple links, reported health, delete all data | More tests: video, browsing, graphics, charging |
 | English and French; About, privacy and disclaimer screens | Reports that show the evidence, calculations and sources |
 

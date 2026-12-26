@@ -7,6 +7,8 @@ Add an entry under "Unreleased" in the same commit as the change it describes.
 
 ### Added
 
+- Dashboard: the capacity the iPhone shows, our estimate as a range, and the difference in amber (5 points) or red (10).
+- Compare two Analytics files: every change, days between, iOS changes, and a notice if the cycle count went down (AN-1).
 - Analytics import: reads the battery values from a file the user chooses, on the phone, and shows each with its original
   field name. Compares the capacity with the highest recorded (CALC-I, version 1), without judging it.
   Not yet checked on a device.

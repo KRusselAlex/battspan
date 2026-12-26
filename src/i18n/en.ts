@@ -1,4 +1,5 @@
 import { displayRate } from '@/core/battery/drain-rate';
+import { signed } from '@/core/format-signed';
 
 /** English is the reference: `fr.ts` must have exactly the same shape. */
 export const en = {
@@ -13,6 +14,7 @@ export const en = {
   },
   common: { missing: 'Missing', notBuilt: 'Not available in this version yet.', back: 'Back' },
   percent: (value: number) => `${value}%`,
+  signed,
   onboarding: {
     next: 'Continue',
     start: 'I understand, start',
@@ -157,7 +159,8 @@ export const en = {
     cycles: 'Cycle count',
     needsFile: 'Needs an Analytics file',
     fromFile: 'From your latest Analytics file',
-    notCalculated: 'Not calculated in this version',
+    notInFile: 'The file lacks a value we need',
+    seeFile: 'See all values',
     fromSettings: 'Copy it from iPhone Settings',
   },
   buyerCard: {
@@ -301,10 +304,6 @@ export const en = {
     title: 'Analytics file',
     recorded: (date: string) => `Recorded ${date}`,
     unknownDate: 'Date unknown',
-    shown: 'Maximum capacity',
-    shownDetail: 'The percentage in the file, probably the one Settings shows',
-    share: 'Capacity compared with its highest',
-    shareDetail: 'Current capacity ÷ highest recorded',
     compareTitle: 'What if they differ?',
     compare:
       'It is worth checking, but it proves nothing. Possible reasons: the battery was recalibrated or replaced, Apple calculates its percentage differently, or the data was changed. Apple does not explain these values. Apple or an authorised repairer can test the battery.',
@@ -329,9 +328,48 @@ export const en = {
       'The small names are the original names in the file. Apple does not publish their meaning, so ours is a careful reading, checked on one real file. If the battery’s own data was altered, this file can be wrong too.',
     remove: 'Remove this data',
   },
+  gap: {
+    title: 'Battery capacity',
+    declared: 'Shown by the iPhone',
+    estimated: 'Our estimate',
+    range: ({ low, high }: { low: number; high: number }) => `${low}–${high}%`,
+    about: (value: number) => `about ${value}%`,
+    difference: 'Difference',
+    points: (value: number) => (Math.abs(value) === 1 ? 'point' : 'points'),
+    levels: {
+      big: {
+        title: 'Big difference',
+        body: 'The battery may hold clearly less than the iPhone shows. Have it tested before you trust the percentage.',
+      },
+      some: { title: 'Some difference', body: 'Worth watching. Import another file in a few weeks.' },
+      small: {
+        title: 'The two figures are close',
+        body: 'That alone does not prove the battery is good.',
+      },
+      higher: {
+        title: 'Our estimate is higher',
+        body: 'The highest capacity may not have been recorded. Trust our estimate less here.',
+      },
+    },
+    note: 'Our estimate is the current capacity ÷ the highest this battery recorded. The range allows 5% for an uncertain original capacity. A difference proves nothing by itself. The 5% and the red limit of 10 points are our choices.',
+  },
+  compare: {
+    title: 'Compare two files',
+    choose: 'Compare the newest file with',
+    days: (days: number) => (days === 1 ? '1 day apart' : `${days} days apart`),
+    change: (change: number, unit: string) =>
+      change === 0 ? 'No change' : `${signed(change)} ${unit}`.trim(),
+    cyclesTitle: 'The cycle count went down',
+    cycles:
+      'It should only go up. Possible reasons: the battery was replaced, the files come from two iPhones, or iOS now counts differently. Check the repair history.',
+    iosChanged: (before: string, after: string) =>
+      `iOS changed from ${before} to ${after}. That alone can change these values.`,
+    note: 'Compare files from the same iPhone only. Small ups and downs are normal, because the battery recalibrates. Two files do not show a trend.',
+  },
   reports: {
     files: 'Imported files',
     importBody: 'Read cycle count and capacity from a file your iPhone makes.',
+    second: 'Import a second file from another day to see what changed.',
     title: 'No reports yet',
     body: 'A report will bring your evidence together with a status, a confidence level and its limits.',
   },

@@ -1,5 +1,6 @@
 import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
 
+import { CapacityGapCard } from '@/components/capacity-gap-card';
 import { Card } from '@/components/card';
 import { IconLine } from '@/components/icon-line';
 import { ListCard } from '@/components/list-card';
@@ -7,8 +8,8 @@ import { ListRow } from '@/components/list-row';
 import { Screen } from '@/components/screen';
 import { TextLink } from '@/components/text-link';
 import { ThemedText } from '@/components/themed-text';
+import { capacityGap } from '@/core/analytics/compare';
 import { ANALYTICS_FIELDS, ANALYTICS_KEYS } from '@/core/analytics/parse-analytics';
-import { shareOfHighest } from '@/core/analytics/saved-reports';
 import { useLanguage } from '@/i18n/language-context';
 import { useFormatDate } from '@/i18n/use-format-time';
 import { useAppData } from '@/state/app-data-context';
@@ -26,8 +27,7 @@ export default function AnalyticsReportScreen() {
 
   const found = ANALYTICS_KEYS.filter((key) => typeof report.values[key] === 'number');
   const notFound = ANALYTICS_KEYS.filter((key) => typeof report.values[key] !== 'number');
-  const share = shareOfHighest(report);
-  const shown = report.values.last_value_MaximumCapacityPercent;
+  const gap = capacityGap(report);
 
   return (
     <Screen
@@ -40,21 +40,9 @@ export default function AnalyticsReportScreen() {
       ]
         .filter(Boolean)
         .join(' · ')}>
-      {share !== null ? (
+      {gap ? (
         <>
-          <ListCard>
-            <ListRow
-              isFirst
-              title={analytics.shown}
-              detail={analytics.shownDetail}
-              value={typeof shown === 'number' ? t.percent(shown) : t.common.missing}
-            />
-            <ListRow
-              title={analytics.share}
-              detail={analytics.shareDetail}
-              value={t.percent(Math.round(share))}
-            />
-          </ListCard>
+          <CapacityGapCard gap={gap} />
           <Card>
             <ThemedText variant="heading">{analytics.compareTitle}</ThemedText>
             <ThemedText color="textSecondary">{analytics.compare}</ThemedText>

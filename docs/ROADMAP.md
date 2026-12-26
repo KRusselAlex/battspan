@@ -21,12 +21,13 @@ Built from the 42-screen design: the five tabs in their empty state, Language, P
 battery tips, "Check online", reported health and "Delete all data".
 Added to the design: the buyer guide and French.
 
-Still to build from the design: the report flow (Phase 7) and comparing two files.
+Still to build from the design: the report flow (Phase 7).
 
 ## Phase 4 detail
 
 Only the layout seen in a real file is read: one JSON object per line. The other layout described by source D2 is not
-supported, because we have no example of it. Unlike the design, the import does not promise a health estimate.
+supported, because we have no example of it. The estimate on the dashboard is a range from the
+file's own values, not a measurement.
 
 ## Phases 5 and 6 detail
 

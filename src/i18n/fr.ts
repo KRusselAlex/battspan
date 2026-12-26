@@ -1,4 +1,5 @@
 import { displayRate } from '@/core/battery/drain-rate';
+import { signed } from '@/core/format-signed';
 import type { Translations } from '@/i18n/en';
 
 /** Names of iOS settings follow Apple's French support pages. */
@@ -18,6 +19,7 @@ export const fr: Translations = {
     back: 'Retour',
   },
   percent: (value) => `${value} %`,
+  signed,
   onboarding: {
     next: 'Continuer',
     start: 'J’ai compris, commencer',
@@ -172,7 +174,8 @@ export const fr: Translations = {
     cycles: 'Nombre de cycles',
     needsFile: 'Nécessite un fichier d’analyse',
     fromFile: 'De votre dernier fichier d’analyse',
-    notCalculated: 'Pas calculé dans cette version',
+    notInFile: 'Il manque une valeur dans le fichier',
+    seeFile: 'Voir toutes les valeurs',
     fromSettings: 'À copier depuis les Réglages',
   },
   buyerCard: {
@@ -323,10 +326,6 @@ export const fr: Translations = {
     title: 'Fichier d’analyse',
     recorded: (date) => `Enregistré le ${date}`,
     unknownDate: 'Date inconnue',
-    shown: 'Capacité maximum',
-    shownDetail: 'Le pourcentage du fichier, sans doute celui des Réglages',
-    share: 'Capacité par rapport à son maximum',
-    shareDetail: 'Capacité actuelle ÷ plus haute enregistrée',
     compareTitle: 'Et si les deux diffèrent ?',
     compare:
       'Cela mérite une vérification, mais ne prouve rien. Raisons possibles : la batterie a été recalibrée ou remplacée, Apple calcule son pourcentage autrement, ou les données ont été modifiées. Apple n’explique pas ces valeurs. Apple ou un réparateur agréé peut tester la batterie.',
@@ -351,9 +350,51 @@ export const fr: Translations = {
       'Les petits noms sont ceux du fichier. Apple ne publie pas leur sens : le nôtre est une lecture prudente, vérifiée sur un seul vrai fichier. Si les données de la batterie ont été modifiées, ce fichier peut aussi être faux.',
     remove: 'Supprimer ces données',
   },
+  gap: {
+    title: 'Capacité de la batterie',
+    declared: 'Affiché par l’iPhone',
+    estimated: 'Notre estimation',
+    range: ({ low, high }) => `${low}–${high} %`,
+    about: (value) => `environ ${value} %`,
+    difference: 'Différence',
+    points: (value) => (Math.abs(value) <= 1 ? 'point' : 'points'),
+    levels: {
+      big: {
+        title: 'Grande différence',
+        body: 'La batterie contient peut-être nettement moins que ce que l’iPhone affiche. Faites-la tester avant de croire le pourcentage.',
+      },
+      some: {
+        title: 'Une certaine différence',
+        body: 'À surveiller. Importez un autre fichier dans quelques semaines.',
+      },
+      small: {
+        title: 'Les deux chiffres sont proches',
+        body: 'Cela ne prouve pas à lui seul que la batterie est bonne.',
+      },
+      higher: {
+        title: 'Notre estimation est plus haute',
+        body: 'La capacité la plus haute n’a peut-être pas été enregistrée. Notre estimation est moins fiable ici.',
+      },
+    },
+    note: 'Notre estimation est la capacité actuelle ÷ la plus haute enregistrée par cette batterie. La plage prévoit 5 % d’écart, car la capacité d’origine est incertaine. Une différence ne prouve rien à elle seule. Ces 5 % et la limite rouge de 10 points sont nos choix.',
+  },
+  compare: {
+    title: 'Comparer deux fichiers',
+    choose: 'Comparer le fichier le plus récent avec',
+    days: (days) => (days <= 1 ? `${days} jour d’écart` : `${days} jours d’écart`),
+    change: (change, unit) =>
+      change === 0 ? 'Aucun changement' : `${signed(change)} ${unit}`.trim(),
+    cyclesTitle: 'Le nombre de cycles a baissé',
+    cycles:
+      'Il devrait seulement augmenter. Raisons possibles : la batterie a été remplacée, les fichiers viennent de deux iPhone, ou iOS compte autrement. Vérifiez les réparations passées.',
+    iosChanged: (before, after) =>
+      `iOS est passé de ${before} à ${after}. Cela suffit parfois à changer ces valeurs.`,
+    note: 'Comparez seulement des fichiers du même iPhone. De petites variations sont normales, car la batterie se recalibre. Deux fichiers ne montrent pas une tendance.',
+  },
   reports: {
     files: 'Fichiers importés',
     importBody: 'Lisez le nombre de cycles et la capacité dans un fichier créé par votre iPhone.',
+    second: 'Importez un deuxième fichier d’un autre jour pour voir ce qui a changé.',
     title: 'Aucun rapport',
     body: 'Un rapport réunira vos données avec un statut, un niveau de confiance et ses limites.',
   },
