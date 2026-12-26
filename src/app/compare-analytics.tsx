@@ -8,9 +8,9 @@ import { ListRow } from '@/components/list-row';
 import { RadioRow } from '@/components/radio-row';
 import { Screen } from '@/components/screen';
 import { ThemedText } from '@/components/themed-text';
-import { capacityGap, compareReports } from '@/core/analytics/compare';
-import { ANALYTICS_FIELDS } from '@/core/analytics/parse-analytics';
+import { compareReports } from '@/core/analytics/compare';
 import type { SavedReport } from '@/core/analytics/saved-reports';
+import { comparisonRows } from '@/core/report/create-report';
 import { useLanguage } from '@/i18n/language-context';
 import { useFormatDate } from '@/i18n/use-format-time';
 import { useAppData } from '@/state/app-data-context';
@@ -26,14 +26,9 @@ export default function CompareAnalyticsScreen() {
   if (!older) return <Redirect href="/reports" />;
 
   const { compare } = t;
-  const { days, changes, cyclesDecreased } = compareReports(older, newer);
-  const gapBefore = capacityGap(older);
-  const gapAfter = capacityGap(newer);
-  const estimateChange = gapBefore && gapAfter ? gapAfter.estimated - gapBefore.estimated : 0;
+  const { days, cyclesDecreased } = compareReports(older, newer);
   const dateOf = ({ recordedAt }: SavedReport) =>
     recordedAt ? formatDate(recordedAt) : t.analytics.unknownDate;
-  const show = (value: number | null, unit: (text: string) => string) =>
-    value === null ? t.common.missing : unit(value.toLocaleString(language));
 
   return (
     <Screen
@@ -70,31 +65,15 @@ export default function CompareAnalyticsScreen() {
       ) : null}
 
       <ListCard>
-        {gapBefore && gapAfter ? (
+        {comparisonRows(older, newer, { t, language }).map((row, index) => (
           <ListRow
-            isFirst
-            title={t.gap.estimated}
-            detail={compare.change(estimateChange, t.gap.points(estimateChange))}
-            value={`${t.percent(gapBefore.estimated)} → ${t.percent(gapAfter.estimated)}`}
+            key={row.label}
+            isFirst={index === 0}
+            title={row.label}
+            detail={row.detail}
+            value={row.value}
           />
-        ) : null}
-        {changes.map(({ key, before, after, change }, index) => {
-          const { unit } = ANALYTICS_FIELDS[key];
-          const format = t.analytics.units[unit];
-          return (
-            <ListRow
-              key={key}
-              isFirst={index === 0 && !(gapBefore && gapAfter)}
-              title={t.analytics.fields[key]}
-              detail={
-                change === null
-                  ? undefined
-                  : compare.change(change, unit === 'percent' ? t.gap.points(change) : '')
-              }
-              value={`${show(before, format)} → ${show(after, format)}`}
-            />
-          );
-        })}
+        ))}
       </ListCard>
 
       {older.iosVersion !== newer.iosVersion ? (

@@ -9,14 +9,29 @@ import { ThemedText } from '@/components/themed-text';
 import { useLanguage } from '@/i18n/language-context';
 import { useFormatDate } from '@/i18n/use-format-time';
 import { useAppData } from '@/state/app-data-context';
+import { useBattery } from '@/state/battery-context';
 
 export default function ReportsScreen() {
   const { t } = useLanguage();
   const router = useRouter();
   const formatDate = useFormatDate();
   const { analyticsReports } = useAppData();
+  const { tests } = useBattery();
+  const hasReport = analyticsReports.length > 0 || tests.length > 0;
   return (
     <Screen title={t.tabs.reports} isTab>
+      {hasReport ? (
+        <Card>
+          <ThemedText variant="heading">{t.report.title}</ThemedText>
+          <ThemedText color="textSecondary">{t.report.intro}</ThemedText>
+          <Button label={t.report.see} onPress={() => router.push('/report')} />
+        </Card>
+      ) : (
+        <Card>
+          <ThemedText variant="heading">{t.reports.title}</ThemedText>
+          <ThemedText color="textSecondary">{t.reports.body}</ThemedText>
+        </Card>
+      )}
       {analyticsReports.length > 0 ? (
         <>
           <ThemedText variant="heading">{t.reports.files}</ThemedText>
@@ -55,11 +70,11 @@ export default function ReportsScreen() {
       <Card>
         <ThemedText variant="heading">{t.importFile.title}</ThemedText>
         <ThemedText color="textSecondary">{t.reports.importBody}</ThemedText>
-        <Button label={t.importFile.title} onPress={() => router.push('/import-analytics')} />
-      </Card>
-      <Card>
-        <ThemedText variant="heading">{t.reports.title}</ThemedText>
-        <ThemedText color="textSecondary">{t.reports.body}</ThemedText>
+        <Button
+          kind={hasReport ? 'secondary' : 'primary'}
+          label={t.importFile.title}
+          onPress={() => router.push('/import-analytics')}
+        />
       </Card>
     </Screen>
   );

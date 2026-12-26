@@ -11,6 +11,7 @@ interface ListRowProps {
   title: string;
   detail?: string;
   value?: string;
+  valueColor?: ThemeColor;
   icon?: IconName;
   /** Draws the icon on a tile and the title in bold, for rows that give advice. */
   isTip?: boolean;
@@ -27,6 +28,7 @@ export function ListRow({
   title,
   detail,
   value,
+  valueColor = 'textSecondary',
   icon,
   isTip = false,
   color = 'text',
@@ -56,7 +58,7 @@ export function ListRow({
           ) : null}
         </View>
         {value ? (
-          <ThemedText color="textSecondary" style={styles.value}>
+          <ThemedText color={valueColor} style={styles.value}>
             {value}
           </ThemedText>
         ) : null}

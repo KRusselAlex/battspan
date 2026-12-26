@@ -366,12 +366,86 @@ export const en = {
       `iOS changed from ${before} to ${after}. That alone can change these values.`,
     note: 'Compare files from the same iPhone only. Small ups and downs are normal, because the battery recalibrates. Two files do not show a trend.',
   },
+  report: {
+    title: 'Battery report',
+    see: 'See the report',
+    intro: 'Your results, how they were calculated, and what they cannot say.',
+    share: 'Save or share PDF',
+    making: 'Making the PDF…',
+    failed: 'The PDF could not be made. Try again.',
+    privacy:
+      'The PDF holds the results on this page and nothing else: no name and no serial number. It goes only where you send it.',
+    status: {
+      investigate: {
+        title: 'Needs further investigation',
+        body: 'Some battery values do not match each other. The app cannot say why.',
+      },
+      attention: {
+        title: 'Needs attention',
+        body: 'The battery may hold a little less than the iPhone shows. That can be normal.',
+      },
+      normal: {
+        title: 'Nothing to check found',
+        body: 'The values we have agree with each other. That does not prove the battery is good.',
+      },
+      insufficient: {
+        title: 'Insufficient data',
+        body: 'There is not enough to judge the battery. This does not mean there is a problem.',
+      },
+    },
+    confidence: {
+      low: 'Confidence: low. Apple does not publish the meaning of these values, and our method has not been validated.',
+      notAssessable: 'Confidence: not assessable.',
+    },
+    noCapacity: 'No estimate: it needs an Analytics file with the capacity values.',
+    changes: (from: string, to: string) => `Changes from ${from} to ${to}`,
+    away: (time: string) => `Not observed for ${time}.`,
+    unknownTitle: 'What this report cannot tell',
+    unknown: [
+      'Whether the battery is genuine or has been replaced',
+      'Whether its data was changed',
+      'Its true capacity, which needs laboratory equipment',
+      'Whether it can still deliver enough power under load',
+    ],
+    noTest: 'How fast it drains, because no battery test was finished',
+    nextTitle: 'What to do next',
+    next: {
+      investigate: [
+        'Ask Apple or an authorised repairer to test the battery',
+        'Check the repair history: Settings > General > About',
+        'If you are buying this iPhone, do not rely on the percentage',
+        'Import another file in a week or two, to see if the difference stays',
+      ],
+      attention: [
+        'Import another file in a few weeks',
+        'Run a battery test, and repeat it later with the same settings',
+      ],
+      normal: [
+        'If the battery seems weak, have it tested anyway',
+        'Import another file in a few months',
+      ],
+      insufficient: [
+        'Import a recent Analytics file',
+        'Run a Mixed use test',
+        'Do not decide on a purchase from this report',
+      ],
+    },
+    methodTitle: 'How we got these results',
+    shareFormula: 'Our estimate = current capacity ÷ highest capacity recorded × 100',
+    proofTitle: 'Can this prove manipulation?',
+    proof:
+      'No. The app reads what the battery reports. If that data was altered, this report can be wrong too. A difference can also have ordinary causes, such as recalibration or a new battery.',
+    madeOn: (model: string, version: string) =>
+      `Made with Battspan ${version} on this device: ${model}. Method and sources: github.com/KRusselAlex/battspan`,
+    otherPhone:
+      'An Analytics file does not name its iPhone. Check that the file comes from the iPhone you are judging. Battery tests always describe the device above.',
+  },
   reports: {
     files: 'Imported files',
     importBody: 'Read cycle count and capacity from a file your iPhone makes.',
     second: 'Import a second file from another day to see what changed.',
     title: 'No reports yet',
-    body: 'A report will bring your evidence together with a status, a confidence level and its limits.',
+    body: 'A report needs an Analytics file or a finished battery test.',
   },
   settings: {
     language: 'Language',

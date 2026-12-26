@@ -31,6 +31,8 @@ Folders for later phases are created when their first file is needed.
 | 13 | 2026-12-26 | More than 3 minutes without a reading is a gap | Readings come every minute. Nothing is drawn or measured across a gap. |
 | 14 | 2026-12-26 | Only a fixed list of battery fields is kept from an Analytics file, and the app's copy of the file is deleted | The files hold identifiers and app names. |
 | 15 | 2026-12-26 | Fields are found by name, not by event name | Apple can rename the event; a field we do not know is ignored either way. |
+| 16 | 2026-12-26 | The report is one plain data structure (`src/core/report/`), drawn by the screen and by the PDF page | They cannot disagree, and the content is tested without a phone. |
+| 17 | 2026-12-26 | The temporary PDF is deleted after sharing | The user decides which copies exist. |
 
 To add a text: add it to `src/i18n/en.ts`, then to `fr.ts`. Never write text directly in a screen.
 

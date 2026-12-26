@@ -30,6 +30,8 @@ Follow the [README](../README.md#run-it-on-an-iphone), then check:
 - [ ] Import: the values equal those in the file, and Maximum capacity equals the figure in Settings.
 - [ ] Dashboard: shows the iPhone's figure, our range and the difference, red from 10 points.
 - [ ] Compare: with files from two days, the values and dates match both files.
+- [ ] Report: "Save or share PDF" opens the share sheet with a name like `Battspan-2026-12-26.pdf`. Save it to Files and open it:
+      all pages readable, nothing cut off, same values as the screen. Then export a second time, and cancel once.
 - [ ] Import: a file of another kind gives "No battery values found". Cancelling the picker changes nothing.
 - [ ] Check online: every link opens.
 - [ ] Buyer guide: ticks work, and the links open in the browser.

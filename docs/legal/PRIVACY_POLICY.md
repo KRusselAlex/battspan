@@ -17,18 +17,15 @@ import, and up to seven battery values: maximum capacity, five capacities and th
 temporary copy. The original file is not changed. Everything else in the file, including identifiers and app use, is
 not stored.
 
-"Delete all data" removes everything listed here.
+The battery report is made on the device from this data. When the user exports it, the app makes a PDF that also names
+the device model and app version, opens the iOS share sheet, and then deletes its own copy. The PDF goes only where the
+user sends it. Copies the user saved or sent are outside the app.
+
+"Delete all data" removes everything the app stores.
 iPhone backups may include them. External links
 open in the browser, where the visited site's own policy applies. It has no account, advertising, analytics or tracking.
 
 During development the app runs inside Expo Go, a separate app with its own privacy policy.
-
-## Planned, not yet built
-
-These sections take effect only once the feature exists and this policy is updated:
-
-- **Reports** would be stored on the device.
-- **Exporting a report** would happen only when you choose to share it.
 
 ## Your rights
 

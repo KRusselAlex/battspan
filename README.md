@@ -42,10 +42,10 @@ is the span. It is a range, not a charge level, so it never touches the ends.
 | Buyer guide: two rules, six checks, reasons not to buy, sources | Trends over several Analytics files |
 | Two battery tests, monitoring while the app is open, import and comparison of Analytics files | Compare values and point out what does not match |
 | Introduction, battery tips, Apple links, reported health, delete all data | More tests: video, browsing, graphics, charging |
-| English and French; About, privacy and disclaimer screens | Reports that show the evidence, calculations and sources |
+| A report with the evidence, calculations and limits, as a PDF. English and French | A history of saved reports |
 
-**The app cannot judge a battery yet.** A test shows how fast it drained, not whether that is normal. The tests
-and the import are new and have not been checked on a device. See the [roadmap](docs/ROADMAP.md), [tasks](https://github.com/KRusselAlex/battspan/issues) and [changelog](CHANGELOG.md).
+**The app cannot judge a battery yet.** A test shows how fast it drained, not whether that is normal. The tests,
+import and report are new and have not been checked on a device. See the [roadmap](docs/ROADMAP.md), [tasks](https://github.com/KRusselAlex/battspan/issues) and [changelog](CHANGELOG.md).
 
 Built with React Native, Expo and TypeScript. Data stays on the phone: there is no account and no server.
 

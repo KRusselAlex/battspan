@@ -11,7 +11,7 @@ Tasks and their status are in [GitHub Issues](https://github.com/KRusselAlex/bat
 | 4. Analytics parser | Import and parse `.ips` / `.analytics` | A real report imports correctly | Built. The reader matches one real file; iPhone check pending |
 | 5. Monitoring | Battery observations with recorded gaps | Real observations stored | Built. iPhone check pending |
 | 6. Controlled tests | Test sessions, interruption recovery | A session completes on the iPhone | In progress: Mixed use and Idle built, iPhone check pending |
-| 7. Reports | History, comparison, PDF export | A PDF is exported and shared | Not started |
+| 7. Reports | History, comparison, PDF export | A PDF is exported and shared | In progress: report and PDF built, iPhone check pending |
 | 8. Native integration | Swift modules, only if needed | Development build tested | Not started |
 | 9. Refinement | Performance, accessibility, privacy, release | Compliance checklist complete | Not started |
 
@@ -21,7 +21,13 @@ Built from the 42-screen design: the five tabs in their empty state, Language, P
 battery tips, "Check online", reported health and "Delete all data".
 Added to the design: the buyer guide and French.
 
-Still to build from the design: the report flow (Phase 7).
+Still to build from the design: the report history.
+
+## Phase 7 detail
+
+The report is made from the present data each time it is opened. The exported PDF is the copy that does not change.
+Not built: a history of saved reports, and choosing what the PDF includes. The status "Needs further investigation"
+replaces the design's "Suspicious", and confidence is never above low before validation.
 
 ## Phase 4 detail
 

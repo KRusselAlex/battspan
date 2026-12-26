@@ -1,5 +1,8 @@
 # Diagnostic report specification
 
+Built so far (version 1): [`create-report.ts`](../../src/core/report/create-report.ts). Not built: one status per dimension,
+"Why am I seeing this?", method versions and references in the PDF, and monitoring data.
+
 ## Part A: Your battery diagnostic
 
 1. **Assessment**, one sentence, with a status and confidence. No overall score.

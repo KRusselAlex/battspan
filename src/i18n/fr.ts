@@ -391,12 +391,86 @@ export const fr: Translations = {
       `iOS est passé de ${before} à ${after}. Cela suffit parfois à changer ces valeurs.`,
     note: 'Comparez seulement des fichiers du même iPhone. De petites variations sont normales, car la batterie se recalibre. Deux fichiers ne montrent pas une tendance.',
   },
+  report: {
+    title: 'Rapport de batterie',
+    see: 'Voir le rapport',
+    intro: 'Vos résultats, comment ils sont calculés et ce qu’ils ne disent pas.',
+    share: 'Enregistrer ou partager le PDF',
+    making: 'Création du PDF…',
+    failed: 'Le PDF n’a pas pu être créé. Réessayez.',
+    privacy:
+      'Le PDF contient les résultats de cette page et rien d’autre : ni nom, ni numéro de série. Il va seulement là où vous l’envoyez.',
+    status: {
+      investigate: {
+        title: 'À examiner de plus près',
+        body: 'Certaines valeurs de la batterie ne concordent pas. L’app ne peut pas dire pourquoi.',
+      },
+      attention: {
+        title: 'À surveiller',
+        body: 'La batterie contient peut-être un peu moins que ce que l’iPhone affiche. Cela peut être normal.',
+      },
+      normal: {
+        title: 'Rien à vérifier trouvé',
+        body: 'Les valeurs disponibles concordent. Cela ne prouve pas que la batterie est bonne.',
+      },
+      insufficient: {
+        title: 'Données insuffisantes',
+        body: 'Il n’y a pas assez de données pour juger la batterie. Cela ne veut pas dire qu’il y a un problème.',
+      },
+    },
+    confidence: {
+      low: 'Confiance : faible. Apple ne publie pas le sens de ces valeurs, et notre méthode n’a pas été validée.',
+      notAssessable: 'Confiance : impossible à évaluer.',
+    },
+    noCapacity: 'Pas d’estimation : il faut un fichier d’analyse avec les valeurs de capacité.',
+    changes: (from, to) => `Changements entre le ${from} et le ${to}`,
+    away: (time) => `Non observé pendant ${time}.`,
+    unknownTitle: 'Ce que ce rapport ne peut pas dire',
+    unknown: [
+      'Si la batterie est d’origine ou a été remplacée',
+      'Si ses données ont été modifiées',
+      'Sa vraie capacité, qui demande un matériel de laboratoire',
+      'Si elle fournit encore assez de puissance en cas de forte demande',
+    ],
+    noTest: 'Sa vitesse de décharge, car aucun test n’a été terminé',
+    nextTitle: 'Que faire ensuite',
+    next: {
+      investigate: [
+        'Demandez à Apple ou à un réparateur agréé de tester la batterie',
+        'Vérifiez les réparations passées : Réglages > Général > Informations',
+        'Si vous achetez cet iPhone, ne vous fiez pas au pourcentage',
+        'Importez un autre fichier dans une ou deux semaines, pour voir si la différence reste',
+      ],
+      attention: [
+        'Importez un autre fichier dans quelques semaines',
+        'Lancez un test de batterie, puis refaites-le plus tard avec les mêmes réglages',
+      ],
+      normal: [
+        'Si la batterie semble faible, faites-la tester quand même',
+        'Importez un autre fichier dans quelques mois',
+      ],
+      insufficient: [
+        'Importez un fichier d’analyse récent',
+        'Lancez un test d’usage mixte',
+        'Ne décidez pas d’un achat avec ce rapport',
+      ],
+    },
+    methodTitle: 'Comment ces résultats sont obtenus',
+    shareFormula: 'Notre estimation = capacité actuelle ÷ capacité la plus haute enregistrée × 100',
+    proofTitle: 'Cela peut-il prouver une manipulation ?',
+    proof:
+      'Non. L’app lit ce que la batterie déclare. Si ces données ont été modifiées, ce rapport peut aussi être faux. Une différence peut aussi avoir des causes ordinaires, comme un recalibrage ou une batterie neuve.',
+    madeOn: (model, version) =>
+      `Créé avec Battspan ${version} sur cet appareil : ${model}. Méthode et sources : github.com/KRusselAlex/battspan`,
+    otherPhone:
+      'Un fichier d’analyse ne nomme pas son iPhone. Vérifiez qu’il vient de l’iPhone que vous jugez. Les tests de batterie décrivent toujours l’appareil ci-dessus.',
+  },
   reports: {
     files: 'Fichiers importés',
     importBody: 'Lisez le nombre de cycles et la capacité dans un fichier créé par votre iPhone.',
     second: 'Importez un deuxième fichier d’un autre jour pour voir ce qui a changé.',
     title: 'Aucun rapport',
-    body: 'Un rapport réunira vos données avec un statut, un niveau de confiance et ses limites.',
+    body: 'Un rapport demande un fichier d’analyse ou un test de batterie terminé.',
   },
   settings: {
     language: 'Langue',
