@@ -110,7 +110,7 @@ Battspan is independent, and not affiliated with or endorsed by Apple Inc. iPhon
 
 Issues and pull requests are welcome. Please:
 
-- run `npm run typecheck` and `npm test` first;
+- run `npm run typecheck`, `npm run lint` and `npm test` first;
 - add every text in both English and French;
 - give a source for any claim about batteries or iOS, listed in the [source registry](docs/research/REFERENCES.md);
 - **never upload a real iPhone Analytics file**, in code or in an issue: it can contain personal data;
