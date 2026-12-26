@@ -14,6 +14,13 @@ Add an entry under "Unreleased" in the same commit as the change it describes.
 - Draft privacy policy, draft disclaimer and compliance checklist.
 - Git ignore rules that keep real iPhone Analytics files out of the repository.
 
+- Methodology proposal, source registry, research documents, field dictionary, calculation registry, data model
+  and report specification. Awaiting approval; no engine code yet.
+
+### Changed
+
+- iOS limitations: 5% rounding confirmed by Apple's release notes; corrected the Expo Go background-task entry.
+
 ### Removed
 
 - Expo template demo screens, components, images and unused packages.

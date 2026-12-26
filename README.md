@@ -42,6 +42,7 @@ npm test
 | [Architecture](docs/ARCHITECTURE.md) | Layers, folders, technical decisions |
 | [iOS limitations](docs/IOS_LIMITATIONS.md) | What iOS does not allow |
 | [Testing](docs/TESTING.md) | Test levels, device checklist, troubleshooting |
+| [Methodology proposal](docs/METHODOLOGY_PROPOSAL.md) | How results will be produced and explained, with sources |
 | [Roadmap](docs/ROADMAP.md) | The nine phases |
 | [Legal](docs/legal/README.md) | Draft privacy policy, draft disclaimer, compliance checklist |
 | [Changelog](CHANGELOG.md) | Every notable change |

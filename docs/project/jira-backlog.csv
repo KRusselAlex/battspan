@@ -2,6 +2,8 @@ Issue Type,Summary,Description,Labels
 Epic,Phase 1 - Project setup,"Expo SDK 58, TypeScript, Expo Router and a first screen. Done when the app is seen running on the iPhone.",phase-1
 Task,Test the app on the physical iPhone,"Complete the Level 2 checklist in docs/TESTING.md and record the result.",phase-1
 Epic,Phase 2 - UI foundation,"Tabs, dashboard, battery information, monitoring, tests, reports and settings with clear empty states.",phase-2
+Epic,Research and methodology,"Approve docs/METHODOLOGY_PROPOSAL.md, then build the Research & Methodology section and traceable findings.",research
+Task,Examine a real Analytics file privately,"Confirm layout and field names. Never commit the file.",research
 Epic,Phase 3 - Diagnostic engine,"Data models, validation, capacity calculations, consistency analysis, anomaly detection and confidence, with automated tests.",phase-3
 Epic,Phase 4 - Analytics parser,"Import and parse .ips and .analytics files locally. Handle missing fields and malformed files.",phase-4
 Task,Create an anonymised Analytics fixture,"Remove serial numbers, identifiers, names and app usage before committing.",phase-4

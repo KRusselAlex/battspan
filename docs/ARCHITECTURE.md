@@ -21,6 +21,7 @@ Folders for later phases are created when their first file is needed.
 | 3 | 2026-12-26 | `StyleSheet`, not NativeWind | Enough for the current UI, with no extra dependency. |
 | 4 | 2026-12-26 | No backend | Data stays on the device; nothing planned so far needs a server. |
 | 5 | 2026-12-26 | Unknown values are `null` and shown as "Not reported" | The app must never invent diagnostic data. |
+| 6 | 2026-12-26 | Traceability is a core requirement | Every finding links to its evidence, calculation version and sources. See the [proposal](METHODOLOGY_PROPOSAL.md) (awaiting approval). |
 
 ### When SDK 59 arrives
 
