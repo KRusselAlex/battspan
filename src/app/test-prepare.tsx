@@ -5,7 +5,7 @@ import { Card } from '@/components/card';
 import { IconLine } from '@/components/icon-line';
 import { Screen } from '@/components/screen';
 import { ThemedText } from '@/components/themed-text';
-import { isTestKind, LOWEST_START } from '@/core/battery/battery-test';
+import { HIGHEST_START, isTestKind, LOWEST_START, testDirection } from '@/core/battery/battery-test';
 import { useLanguage } from '@/i18n/language-context';
 import { useBattery } from '@/state/battery-context';
 
@@ -19,15 +19,19 @@ export default function TestPrepareScreen() {
   if (activeTest) return <Redirect href="/test-run" />;
   if (!isTestKind(kind)) return <Redirect href="/tests" />;
 
+  const direction = testDirection(kind);
+  const isCharge = direction === 'charge';
+  const hasPower = latest?.state === (isCharge ? 'charging' : 'unplugged');
+  const limit = isCharge ? HIGHEST_START : LOWEST_START;
   const checks = [
     {
-      isReady: latest?.state === 'unplugged',
-      text: latest?.state === 'unplugged' ? prepare.unplugged : prepare.unplug,
+      isReady: hasPower,
+      text: prepare.power[direction][hasPower ? 'ready' : 'fix'],
     },
     {
-      isReady: latest !== null && latest.level >= LOWEST_START,
+      isReady: latest !== null && (isCharge ? latest.level <= limit : latest.level >= limit),
       text: latest
-        ? prepare.level(latest.level, LOWEST_START)
+        ? prepare.level[direction](latest.level, limit)
         : `${t.monitoring.now} ${t.battery.unknown}`,
     },
   ];
@@ -63,13 +67,13 @@ export default function TestPrepareScreen() {
       </Card>
       <Card>
         <ThemedText variant="heading">{prepare.adviceTitle}</ThemedText>
-        {prepare.advice.map((item) => (
+        {prepare.advice[direction].map((item) => (
           <IconLine key={item} icon="dash" color="textSecondary" body={item} />
         ))}
       </Card>
       <Card>
         <ThemedText variant="heading">{prepare.lengthTitle}</ThemedText>
-        <ThemedText>{prepare.length}</ThemedText>
+        <ThemedText>{prepare.length[direction]}</ThemedText>
       </Card>
       <Card border="danger">
         <IconLine

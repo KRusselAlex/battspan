@@ -36,7 +36,7 @@ Stop immediately if the phone becomes very hot, swells or smells.
 | Browsing | Scripted pages in the app | Not Safari |
 | Graphics/CPU | Repeatable drawing and calculation | Not a commercial game |
 | Mixed | Fixed sequence of the above | Not the user's own day |
-| Charging | None; record while plugged in | Does not give watts, current or efficiency |
+| Charging | None; record while plugged in, below 80% | Does not give watts, current or efficiency |
 
 ## Reporting
 

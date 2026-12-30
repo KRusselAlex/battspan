@@ -1,10 +1,18 @@
-import { drainRate } from './drain-rate';
+import { levelRate, type Direction, type RateResult } from './level-rate';
 import { isPluggedIn, READING_INTERVAL, type Reading } from './reading';
 
-export const TEST_KINDS = ['mixed', 'idle'] as const;
+export const TEST_KINDS = ['mixed', 'idle', 'charging'] as const;
 export type TestKind = (typeof TEST_KINDS)[number];
 
-const END_REASONS = ['complete', 'lowBattery', 'pluggedIn', 'stopped', 'interrupted'] as const;
+const END_REASONS = [
+  'complete',
+  'lowBattery',
+  'pluggedIn',
+  'charged',
+  'unplugged',
+  'stopped',
+  'interrupted',
+] as const;
 export type EndReason = (typeof END_REASONS)[number];
 
 /** What the user says happened. The app cannot see a shutdown by itself. */
@@ -31,13 +39,33 @@ export const CHANGES_NEEDED = 3;
 export const LOWEST_LEVEL = 20;
 /** Below this, three 5% changes no longer fit before the test must stop. */
 export const LOWEST_START = 40;
+/** iPhones charge fast up to this level, then more slowly [A14]. */
+export const HIGHEST_LEVEL = 80;
+/** Above this, a fast charger reaches 80% too soon to time it well. */
+export const HIGHEST_START = 50;
+/** A fast charger can add 5% in three minutes. Timing it for longer narrows the range. */
+export const CHARGE_TIME_NEEDED = 30 * 60_000;
 const PHASE_LENGTH = 5 * 60_000;
 
-export function testEndReason(readings: Reading[]): EndReason | null {
+export function testDirection(kind: TestKind): Direction {
+  return kind === 'charging' ? 'charge' : 'drain';
+}
+
+export function testRate(kind: TestKind, readings: Reading[]): RateResult {
+  return levelRate(readings, testDirection(kind));
+}
+
+export function testEndReason(kind: TestKind, readings: Reading[]): EndReason | null {
   const last = readings[readings.length - 1];
   if (!last) return null;
+  const { changes, time } = testRate(kind, readings);
+  if (testDirection(kind) === 'charge') {
+    if (last.state === 'unplugged') return 'unplugged';
+    if (last.level >= HIGHEST_LEVEL) return 'charged';
+    return changes >= CHANGES_NEEDED && time >= CHARGE_TIME_NEEDED ? 'complete' : null;
+  }
   if (isPluggedIn(last)) return 'pluggedIn';
-  if (drainRate(readings).changes >= CHANGES_NEEDED) return 'complete';
+  if (changes >= CHANGES_NEEDED) return 'complete';
   return last.level <= LOWEST_LEVEL ? 'lowBattery' : null;
 }
 

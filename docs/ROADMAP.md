@@ -10,7 +10,7 @@ Tasks and their status are in [GitHub Issues](https://github.com/KRusselAlex/bat
 | 3. Diagnostic engine | Models, calculations, anomalies, confidence | Automated tests pass | Not started |
 | 4. Analytics parser | Import and parse `.ips` / `.analytics` | A real report imports correctly | Done: works on the iPhone, reported by the owner |
 | 5. Monitoring | Battery observations with recorded gaps | Real observations stored | Works on the iPhone, reported by the owner. Still to measure: rounding of the level |
-| 6. Controlled tests | Test sessions, interruption recovery | A session completes on the iPhone | In progress: Mixed use and Idle built. A completed test still to confirm |
+| 6. Controlled tests | Test sessions, interruption recovery | A session completes on the iPhone | In progress: Mixed use, Idle and Charging built. A completed test still to confirm |
 | 7. Reports | History, comparison, PDF export | A PDF is exported and shared | Done: report, PDF and history work on the iPhone, reported by the owner |
 | 8. Native integration | Swift modules, only if needed | Development build tested | Not started |
 | 9. Refinement | Performance, accessibility, privacy, release | Compliance checklist complete | Not started |
@@ -44,7 +44,8 @@ Built before Phases 3 and 4 because the owner asked for a test first. Only the c
 - After a pause the test continues, and measuring starts again after the gap. If the app had to start from zero more
   than a minute after the last reading, the test ends there and the app asks whether the iPhone shut down.
 - Not built: temperature state, brightness and network records, and the
-  video, browsing, graphics and charging tests.
+  video, browsing and graphics tests. Video needs a player and a bundled clip. Browsing would make the app contact
+  websites, so it needs a decision and a new privacy text first.
 
 Changes from the design: the introduction says what *an app* can do, not what this version does; "Delete all data" lists
 only what is really stored and returns to the introduction; Save sits above the keyboard; the health scale grows below 70%.

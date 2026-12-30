@@ -40,8 +40,8 @@ is the span. It is a range, not a charge level, so it never touches the ends.
 | Works now | Planned |
 | --- | --- |
 | Buyer guide: two rules, six checks, reasons not to buy, sources | Trends over several Analytics files |
-| Two battery tests, monitoring while the app is open, import and comparison of Analytics files | Compare values and point out what does not match |
-| Introduction, battery tips, Apple links, reported health, delete all data | More tests: video, browsing, graphics, charging |
+| Three battery tests (Mixed use, Idle, Charging), monitoring while the app is open, import and comparison of Analytics files | Compare values and point out what does not match |
+| Introduction, battery tips, Apple links, reported health, delete all data | More tests: video, browsing, graphics |
 | A report with the evidence, calculations and limits, as a PDF or in a history. English and French | References inside the report |
 
 **The app cannot judge a battery yet.** A test shows how fast it drained, not whether that is normal. It works on an iPhone 13 Pro

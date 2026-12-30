@@ -75,7 +75,10 @@ export function BatteryProvider({ children }: { children: ReactNode }) {
         setLatest(reading);
         setNow(at);
         if (!activeTest) return;
-        const reason = testEndReason(readingStorage.between(activeTest.startedAt, at));
+        const reason = testEndReason(
+          activeTest.kind,
+          readingStorage.between(activeTest.startedAt, at),
+        );
         if (reason) {
           setTests(saveFinished({ ...activeTest, endedAt: at, endReason: reason }));
           setActiveTest(null);

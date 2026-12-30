@@ -1,4 +1,4 @@
-import { displayRate } from '@/core/battery/drain-rate';
+import { displayRate } from '@/core/battery/level-rate';
 import { signed } from '@/core/format-signed';
 
 /** English is the reference: `fr.ts` must have exactly the same shape. */
@@ -154,7 +154,7 @@ export const en = {
   dashboard: {
     status: 'Insufficient data',
     title: 'No diagnosis yet',
-    body: 'This early version cannot judge a battery yet. The buyer guide, two battery tests and the Analytics import are ready.',
+    body: 'This early version cannot judge a battery yet. The buyer guide, the battery tests and the Analytics import are ready.',
     estimated: 'Estimated health',
     reported: 'Reported health',
     cycles: 'Cycle count',
@@ -196,42 +196,63 @@ export const en = {
     gaps: 'iOS pauses apps you are not using, so gaps are normal.',
   },
   tests: {
-    intro: 'Choose a test. It measures how fast your battery drains.',
+    intro: 'Choose a test. It measures how fast your battery drains or charges.',
     running: 'A test is running',
     returnToTest: 'Return to the test',
     results: 'Results',
     kinds: {
       mixed: { name: 'Mixed use', detail: 'Best first test. Still screen and moving graphics' },
       idle: { name: 'Idle', detail: 'Screen on, doing nothing. Slower' },
+      charging: { name: 'Charging', detail: 'How fast your charger fills the battery, up to 80%' },
     },
     laterTitle: 'Coming later',
     later: [
       { name: 'Video playback', detail: 'Drain under a steady load' },
       { name: 'Browsing', detail: 'Drain while pages load' },
       { name: 'Graphics and CPU', detail: 'Heavy load, gets warm' },
-      { name: 'Charging', detail: 'Needs a charger' },
     ],
   },
   prepare: {
     workload: {
       mixed: 'The app switches between a still screen and moving graphics every 5 minutes.',
       idle: 'The screen stays on and nothing moves.',
+      charging: 'The screen stays on while the battery charges. Do not use the iPhone.',
     },
     neededTitle: 'Needed to start',
-    unplugged: 'Unplugged',
-    unplug: 'Unplug the charger',
-    level: (level: number, lowest: number) =>
-      level >= lowest ? `Battery at ${level}%` : `Battery at ${level}%. Charge to ${lowest}% or more`,
+    power: {
+      drain: { ready: 'Unplugged', fix: 'Unplug the charger' },
+      charge: { ready: 'Charging', fix: 'Connect the charger' },
+    },
+    level: {
+      drain: (level: number, lowest: number) =>
+        level >= lowest ? `Battery at ${level}%` : `Battery at ${level}%. Charge to ${lowest}% or more`,
+      charge: (level: number, highest: number) =>
+        level <= highest
+          ? `Battery at ${level}%`
+          : `Battery at ${level}%. Start at ${highest}% or less, because charging slows down after 80%`,
+    },
     adviceTitle: 'For a fair result',
-    advice: [
-      'Set brightness to the middle, and turn Auto-Brightness off',
-      'Keep Low Power Mode off',
-      'Leave Battspan open until the end',
-      'Keep another phone for emergencies',
-    ],
+    advice: {
+      drain: [
+        'Set brightness to the middle, and turn Auto-Brightness off',
+        'Keep Low Power Mode off',
+        'Leave Battspan open until the end',
+        'Keep another phone for emergencies',
+      ],
+      charge: [
+        'Use a charger and cable you trust',
+        'Next time, use the same charger and cable to compare',
+        'Keep the iPhone out of the sun, and off beds and cushions',
+        'Leave Battspan open until the end',
+      ],
+    },
     lengthTitle: 'How long?',
-    length:
-      'Often 1 to 3 hours. The test ends by itself after the level has dropped three times, at 20%, or when you plug in.',
+    length: {
+      drain:
+        'Often 1 to 3 hours. The test ends by itself after the level has dropped three times, at 20%, or when you plug in.',
+      charge:
+        'Often 30 minutes to 1 hour. The test ends by itself when it has enough data, at 80%, or when you unplug.',
+    },
     start: 'Start test',
     notReady: 'The Start button appears when both points are ready.',
   },
@@ -239,38 +260,58 @@ export const en = {
     started: 'Started at',
     startLevel: (level: number) => `${level}% at the start`,
     elapsed: 'Time elapsed',
-    changes: 'Level drops timed',
+    changes: { drain: 'Level drops timed', charge: 'Level rises timed' },
     changesDetail: 'In one stretch, without a break',
     away: (time: string) =>
       `Not observed for ${time}. Measuring starts again after each break.`,
     keepOpen: 'Keep this screen open. It updates once a minute to use less battery.',
+    chargeEnd: 'It also needs 30 minutes between the first and last rise, or 80%.',
     end: 'End test early',
   },
   result: {
-    rateTitle: 'Battery used',
-    noRate: 'No result',
-    quality: {
-      low: 'Rough result: only two level drops could be timed.',
-      moderate: 'Three or more level drops were timed.',
+    drain: {
+      rateTitle: 'Battery used',
+      quality: {
+        low: 'Rough result: only two level drops could be timed.',
+        moderate: 'Three or more level drops were timed.',
+      },
+      noRateReason: (changes: number): string =>
+        changes < 2
+          ? 'The level did not drop often enough without a break. At least two drops are needed.'
+          : 'The level dropped too quickly to time it. Run the test again.',
+      meaning:
+        'One result cannot tell. Repeat the test in a few weeks, on the same phone with the same settings, to see a change.',
+      method:
+        'We time the moments when the level drops, from the first drop to the last. The range covers timing errors only. iOS may also be wrong about the level itself. This method is new and has not been checked against measuring equipment.',
     },
-    noRateReason: (changes: number): string =>
-      changes < 2
-        ? 'The level did not drop often enough without a break. At least two drops are needed.'
-        : 'The level dropped too quickly to time it. Run the test again.',
+    charge: {
+      rateTitle: 'Battery charged',
+      quality: {
+        low: 'Rough result: only two level rises could be timed.',
+        moderate: 'Three or more level rises were timed.',
+      },
+      noRateReason: (changes: number): string =>
+        changes < 2
+          ? 'The level did not rise often enough without a break. At least two rises are needed.'
+          : 'The level rose too quickly to time it. Start the test at a lower level.',
+      meaning:
+        'This result says little about battery health. The speed depends mostly on the charger, the cable, heat and what the iPhone is doing. Compare only tests with the same charger and cable.',
+      method:
+        'We time the moments when the level rises, from the first rise to the last, below 80%. The range covers timing errors only. It is not the power of your charger in watts. This method is new and has not been checked against measuring equipment.',
+    },
+    noRate: 'No result',
     endedTitle: 'Why it ended',
     endReasons: {
       complete: 'The test had enough data.',
       lowBattery: 'The battery reached 20%.',
       pluggedIn: 'The charger was connected.',
+      charged: 'The battery reached 80%. Above that, iPhones charge more slowly.',
+      unplugged: 'The charger was disconnected.',
       stopped: 'You ended it.',
       interrupted: 'The app was closed or the iPhone was off.',
     },
     meaningTitle: 'Is this good or bad?',
-    meaning:
-      'One result cannot tell. Repeat the test in a few weeks, on the same phone with the same settings, to see a change.',
     methodTitle: 'How it is calculated',
-    method:
-      'We time the moments when the level drops, from the first drop to the last. The range covers timing errors only. iOS may also be wrong about the level itself. This method is new and has not been checked against measuring equipment.',
     remove: 'Delete this result',
   },
   interrupted: {

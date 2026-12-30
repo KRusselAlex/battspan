@@ -1,4 +1,4 @@
-import { displayRate } from '@/core/battery/drain-rate';
+import { displayRate } from '@/core/battery/level-rate';
 import { signed } from '@/core/format-signed';
 import type { Translations } from '@/i18n/en';
 
@@ -169,7 +169,7 @@ export const fr: Translations = {
   dashboard: {
     status: 'Données insuffisantes',
     title: 'Pas encore de diagnostic',
-    body: 'Cette première version ne peut pas encore juger une batterie. Le guide d’achat, deux tests et l’import de fichiers d’analyse sont prêts.',
+    body: 'Cette première version ne peut pas encore juger une batterie. Le guide d’achat, les tests de batterie et l’import de fichiers d’analyse sont prêts.',
     estimated: 'État estimé',
     reported: 'État affiché par l’iPhone',
     cycles: 'Nombre de cycles',
@@ -212,7 +212,7 @@ export const fr: Translations = {
     gaps: 'iOS met en pause les apps que vous n’utilisez pas : les trous sont normaux.',
   },
   tests: {
-    intro: 'Choisissez un test. Il mesure la vitesse à laquelle la batterie se vide.',
+    intro: 'Choisissez un test. Il mesure la vitesse à laquelle la batterie se vide ou se recharge.',
     running: 'Un test est en cours',
     returnToTest: 'Revenir au test',
     results: 'Résultats',
@@ -222,37 +222,61 @@ export const fr: Translations = {
         detail: 'Le meilleur premier test. Écran fixe et graphismes animés',
       },
       idle: { name: 'Repos', detail: 'Écran allumé, sans activité. Plus lent' },
+      charging: {
+        name: 'Recharge',
+        detail: 'La vitesse de votre chargeur, jusqu’à 80 %',
+      },
     },
     laterTitle: 'Plus tard',
     later: [
       { name: 'Lecture vidéo', detail: 'Décharge sous une charge régulière' },
       { name: 'Navigation web', detail: 'Décharge pendant le chargement de pages' },
       { name: 'Graphismes et processeur', detail: 'Charge lourde, l’iPhone chauffe' },
-      { name: 'Recharge', detail: 'Nécessite un chargeur' },
     ],
   },
   prepare: {
     workload: {
       mixed: 'L’app alterne écran fixe et graphismes animés toutes les 5 minutes.',
       idle: 'L’écran reste allumé et rien ne bouge.',
+      charging: 'L’écran reste allumé pendant la recharge. N’utilisez pas l’iPhone.',
     },
     neededTitle: 'Nécessaire pour commencer',
-    unplugged: 'Débranché',
-    unplug: 'Débranchez le chargeur',
-    level: (level, lowest) =>
-      level >= lowest
-        ? `Batterie à ${level} %`
-        : `Batterie à ${level} %. Rechargez jusqu’à ${lowest} % ou plus`,
+    power: {
+      drain: { ready: 'Débranché', fix: 'Débranchez le chargeur' },
+      charge: { ready: 'En charge', fix: 'Branchez le chargeur' },
+    },
+    level: {
+      drain: (level, lowest) =>
+        level >= lowest
+          ? `Batterie à ${level} %`
+          : `Batterie à ${level} %. Rechargez jusqu’à ${lowest} % ou plus`,
+      charge: (level, highest) =>
+        level <= highest
+          ? `Batterie à ${level} %`
+          : `Batterie à ${level} %. Commencez à ${highest} % ou moins, car la recharge ralentit après 80 %`,
+    },
     adviceTitle: 'Pour un résultat fiable',
-    advice: [
-      'Réglez la luminosité au milieu et désactivez la luminosité automatique',
-      'N’activez pas le mode économie d’énergie',
-      'Laissez Battspan ouvert jusqu’à la fin',
-      'Gardez un autre téléphone pour les urgences',
-    ],
+    advice: {
+      drain: [
+        'Réglez la luminosité au milieu et désactivez la luminosité automatique',
+        'N’activez pas le mode économie d’énergie',
+        'Laissez Battspan ouvert jusqu’à la fin',
+        'Gardez un autre téléphone pour les urgences',
+      ],
+      charge: [
+        'Utilisez un chargeur et un câble fiables',
+        'La prochaine fois, gardez le même chargeur et le même câble pour comparer',
+        'Gardez l’iPhone à l’abri du soleil, et pas sur un lit ou un coussin',
+        'Laissez Battspan ouvert jusqu’à la fin',
+      ],
+    },
     lengthTitle: 'Combien de temps ?',
-    length:
-      'Souvent de 1 à 3 heures. Le test s’arrête seul après trois baisses du niveau, à 20 %, ou si vous branchez le chargeur.',
+    length: {
+      drain:
+        'Souvent de 1 à 3 heures. Le test s’arrête seul après trois baisses du niveau, à 20 %, ou si vous branchez le chargeur.',
+      charge:
+        'Souvent de 30 minutes à 1 heure. Le test s’arrête seul quand il a assez de données, à 80 %, ou si vous débranchez.',
+    },
     start: 'Commencer le test',
     notReady: 'Le bouton de départ apparaît quand les deux points sont prêts.',
   },
@@ -260,39 +284,59 @@ export const fr: Translations = {
     started: 'Commencé à',
     startLevel: (level) => `${level} % au départ`,
     elapsed: 'Temps écoulé',
-    changes: 'Baisses chronométrées',
+    changes: { drain: 'Baisses chronométrées', charge: 'Hausses chronométrées' },
     changesDetail: 'D’affilée, sans interruption',
     away: (time) =>
       `Non observé pendant ${time}. La mesure recommence après chaque interruption.`,
     keepOpen:
       'Gardez cet écran ouvert. Il se met à jour une fois par minute pour consommer moins.',
+    chargeEnd: 'Il faut aussi 30 minutes entre la première et la dernière hausse, ou 80 %.',
     end: 'Arrêter le test',
   },
   result: {
-    rateTitle: 'Batterie utilisée',
-    noRate: 'Pas de résultat',
-    quality: {
-      low: 'Résultat approximatif : seulement deux baisses chronométrées.',
-      moderate: 'Au moins trois baisses ont été chronométrées.',
+    drain: {
+      rateTitle: 'Batterie utilisée',
+      quality: {
+        low: 'Résultat approximatif : seulement deux baisses chronométrées.',
+        moderate: 'Au moins trois baisses ont été chronométrées.',
+      },
+      noRateReason: (changes) =>
+        changes < 2
+          ? 'Le niveau n’a pas assez baissé sans interruption. Il faut au moins deux baisses.'
+          : 'Le niveau a baissé trop vite pour être chronométré. Relancez le test.',
+      meaning:
+        'Un seul résultat ne suffit pas. Refaites le test dans quelques semaines, sur le même téléphone avec les mêmes réglages, pour voir une évolution.',
+      method:
+        'Nous chronométrons les baisses du niveau, de la première à la dernière. La plage couvre seulement les erreurs de temps. iOS peut aussi se tromper sur le niveau lui-même. Cette méthode est nouvelle et n’a pas été comparée à un appareil de mesure.',
     },
-    noRateReason: (changes) =>
-      changes < 2
-        ? 'Le niveau n’a pas assez baissé sans interruption. Il faut au moins deux baisses.'
-        : 'Le niveau a baissé trop vite pour être chronométré. Relancez le test.',
+    charge: {
+      rateTitle: 'Batterie rechargée',
+      quality: {
+        low: 'Résultat approximatif : seulement deux hausses chronométrées.',
+        moderate: 'Au moins trois hausses ont été chronométrées.',
+      },
+      noRateReason: (changes) =>
+        changes < 2
+          ? 'Le niveau n’a pas assez monté sans interruption. Il faut au moins deux hausses.'
+          : 'Le niveau a monté trop vite pour être chronométré. Commencez le test à un niveau plus bas.',
+      meaning:
+        'Ce résultat en dit peu sur l’état de la batterie. La vitesse dépend surtout du chargeur, du câble, de la chaleur et de ce que fait l’iPhone. Comparez seulement des tests faits avec le même chargeur et le même câble.',
+      method:
+        'Nous chronométrons les hausses du niveau, de la première à la dernière, en dessous de 80 %. La plage couvre seulement les erreurs de temps. Ce n’est pas la puissance de votre chargeur en watts. Cette méthode est nouvelle et n’a pas été comparée à un appareil de mesure.',
+    },
+    noRate: 'Pas de résultat',
     endedTitle: 'Pourquoi le test s’est arrêté',
     endReasons: {
       complete: 'Le test avait assez de données.',
       lowBattery: 'La batterie a atteint 20 %.',
       pluggedIn: 'Le chargeur a été branché.',
+      charged: 'La batterie a atteint 80 %. Au-delà, l’iPhone se recharge plus lentement.',
+      unplugged: 'Le chargeur a été débranché.',
       stopped: 'Vous l’avez arrêté.',
       interrupted: 'L’app a été fermée ou l’iPhone était éteint.',
     },
     meaningTitle: 'Est-ce bon ou mauvais ?',
-    meaning:
-      'Un seul résultat ne suffit pas. Refaites le test dans quelques semaines, sur le même téléphone avec les mêmes réglages, pour voir une évolution.',
     methodTitle: 'Comment c’est calculé',
-    method:
-      'Nous chronométrons les baisses du niveau, de la première à la dernière. La plage couvre seulement les erreurs de temps. iOS peut aussi se tromper sur le niveau lui-même. Cette méthode est nouvelle et n’a pas été comparée à un appareil de mesure.',
     remove: 'Supprimer ce résultat',
   },
   interrupted: {

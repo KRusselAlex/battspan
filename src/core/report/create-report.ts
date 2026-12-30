@@ -1,8 +1,7 @@
 import { capacityGap, compareReports, type CapacityGap } from '@/core/analytics/compare';
 import { ANALYTICS_FIELDS, ANALYTICS_KEYS } from '@/core/analytics/parse-analytics';
 import type { SavedReport } from '@/core/analytics/saved-reports';
-import type { FinishedTest } from '@/core/battery/battery-test';
-import { drainRate } from '@/core/battery/drain-rate';
+import { testDirection, testRate, type FinishedTest } from '@/core/battery/battery-test';
 import { observedTime } from '@/core/battery/observed-periods';
 import { MAX_SPACING, type Reading } from '@/core/battery/reading';
 import { formatDuration } from '@/core/format-duration';
@@ -60,7 +59,7 @@ export interface ReportTexts {
 const TESTS_SHOWN = 5;
 
 /** Raise a version here and in docs/technical/CALCULATION_REGISTRY.md when a calculation changes. */
-const METHODS = 'CALC-D v1, CALC-E v1, CALC-I v1, CALC-J v1, CALC-K v1, AN-1 v1, AN-3 v1';
+const METHODS = 'CALC-D v1, CALC-E v1, CALC-F v1, CALC-I v1, CALC-J v1, CALC-K v1, AN-1 v1, AN-3 v1';
 
 const TONES: Partial<Record<ReportStatus | CapacityGap['level'], Tone>> = {
   investigate: 'danger',
@@ -90,6 +89,9 @@ export function createReport(input: ReportInput, texts: ReportTexts): BatteryRep
   const comparison = previous ? compareReports(previous, file) : null;
   const shutdowns = input.tests.filter((test) => test.cause === 'shutdown');
   const status = reportStatus(gap, comparison?.cyclesDecreased ?? false, shutdowns.length > 0);
+  const directions = (['drain', 'charge'] as const).filter((direction) =>
+    input.tests.some((test) => testDirection(test.kind) === direction),
+  );
   const isAboutShutdown = status === 'attention' && shutdowns.length > 0;
   const dateOf = ({ recordedAt }: SavedReport) =>
     recordedAt ? formatDate(recordedAt) : t.analytics.unknownDate;
@@ -142,12 +144,12 @@ export function createReport(input: ReportInput, texts: ReportTexts): BatteryRep
       ? {
           title: t.tabs.tests,
           rows: input.tests.slice(0, TESTS_SHOWN).map((test) => testRow(test, texts)),
-          notes: [t.result.meaning],
+          notes: directions.map((direction) => t.result[direction].meaning),
         }
       : null,
     {
       title: report.unknownTitle,
-      items: [...report.unknown, ...(input.tests.length > 0 ? [] : [report.noTest])],
+      items: [...report.unknown, ...(directions.includes('drain') ? [] : [report.noTest])],
     },
     {
       title: report.nextTitle,
@@ -157,7 +159,7 @@ export function createReport(input: ReportInput, texts: ReportTexts): BatteryRep
       title: report.methodTitle,
       notes: [
         ...(file && gap ? [report.shareFormula, shareCalculation(file, texts), t.gap.note] : []),
-        ...(input.tests.length > 0 ? [t.result.method] : []),
+        ...directions.map((direction) => t.result[direction].method),
         ...(file ? [t.analytics.limits] : []),
       ],
     },
@@ -259,14 +261,14 @@ function testRow(
   test: ReportInput['tests'][number],
   { t, formatDate }: ReportTexts,
 ): ReportRow {
-  const { rate, quality } = drainRate(test.readings);
+  const { rate, quality } = testRate(test.kind, test.readings);
   const length = test.endedAt - test.startedAt;
   const away = length - observedTime(test.readings);
   return {
     label: t.tests.kinds[test.kind].name,
     detail: [
       `${formatDate(test.startedAt)}, ${formatDuration(length)}.`,
-      quality && t.result.quality[quality],
+      quality && t.result[testDirection(test.kind)].quality[quality],
       away > MAX_SPACING && t.report.away(formatDuration(away)),
     ]
       .filter(Boolean)

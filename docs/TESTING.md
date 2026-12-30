@@ -27,6 +27,8 @@ Follow the [README](../README.md#run-it-on-an-iphone), then check:
 - [ ] Tests: switch to another app for 5 minutes and return. The test is still running and shows the time not observed.
 - [ ] Tests: during a test, swipe Battspan away, wait 2 minutes and reopen it. The dashboard asks "Did your iPhone shut
       down?". The answer appears in the result and can be changed. Do not drain a battery on purpose to test this.
+- [ ] Tests: Charging is offered only when charging and at 50% or less. It ends at 80%, when unplugged, or after three
+      rises and 30 minutes, and shows a range.
 - [ ] Tests: a full Mixed use test ends by itself after three timed drops and shows a range.
 - [ ] Import: the iOS steps shown match the Settings app, and a file ending in `.ips.ca.synced` can be chosen.
 - [ ] Import: the values equal those in the file, and Maximum capacity equals the figure in Settings.

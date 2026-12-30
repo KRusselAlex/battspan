@@ -7,6 +7,7 @@ Add an entry under "Unreleased" in the same commit as the change it describes.
 
 ### Added
 
+- Battery test "Charging": how fast the charger fills the battery below 80%, as a range (CALC-F, version 1).
 - "Did your iPhone shut down?": asked when the app was closed or the iPhone was off during a battery test. A reported
   shutdown (AN-3) appears in the report, which then says "Needs attention".
 - Report history: keep a report exactly as it was, open it later, export it again or remove it.

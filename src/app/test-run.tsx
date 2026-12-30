@@ -7,8 +7,7 @@ import { ListCard } from '@/components/list-card';
 import { ListRow } from '@/components/list-row';
 import { MovingGraphics } from '@/components/moving-graphics';
 import { Screen } from '@/components/screen';
-import { CHANGES_NEEDED, testPhase } from '@/core/battery/battery-test';
-import { drainRate } from '@/core/battery/drain-rate';
+import { CHANGES_NEEDED, testDirection, testPhase, testRate } from '@/core/battery/battery-test';
 import { observedTime } from '@/core/battery/observed-periods';
 import { MAX_SPACING } from '@/core/battery/reading';
 import { formatDuration } from '@/core/format-duration';
@@ -50,9 +49,9 @@ export default function TestRunScreen() {
         />
         <ListRow title={t.run.elapsed} value={formatDuration(elapsed)} />
         <ListRow
-          title={t.run.changes}
+          title={t.run.changes[testDirection(kind)]}
           detail={t.run.changesDetail}
-          value={`${drainRate(readings).changes} / ${CHANGES_NEEDED}`}
+          value={`${testRate(kind, readings).changes} / ${CHANGES_NEEDED}`}
         />
       </ListCard>
 
@@ -65,6 +64,9 @@ export default function TestRunScreen() {
       {testPhase(kind, elapsed) === 'moving' ? <MovingGraphics /> : null}
 
       <IconLine icon="info" color="textSecondary" body={t.run.keepOpen} />
+      {testDirection(kind) === 'charge' ? (
+        <IconLine icon="info" color="textSecondary" body={t.run.chargeEnd} />
+      ) : null}
     </Screen>
   );
 }

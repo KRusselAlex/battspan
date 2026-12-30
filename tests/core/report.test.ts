@@ -179,3 +179,26 @@ describe('a reported shutdown (AN-3)', () => {
     expect(report.sections.map(({ title }) => title)).not.toContain('Shutdowns you reported');
   });
 });
+
+it('explains a charging test as a charging test', () => {
+  const rising = Array.from({ length: 61 }, (_, minute) => ({
+    at: minute * MINUTE,
+    level: 20 + 5 * Math.floor(minute / 20),
+    state: 'charging' as const,
+    lowPower: false,
+  }));
+  const test = {
+    kind: 'charging' as const,
+    startedAt: 0,
+    endedAt: 60 * MINUTE,
+    endReason: 'complete' as const,
+    readings: rising,
+  };
+  const text = JSON.stringify(make({ ...EMPTY, tests: [test] }));
+  expect(text).toContain('14–16% per hour');
+  expect(text).toMatch(/level rises were timed/);
+  expect(text).toMatch(/little about battery health/);
+  expect(text).not.toMatch(/level drops/);
+  // A charging test does not show how fast the battery drains.
+  expect(text).toMatch(/How fast it drains/);
+});

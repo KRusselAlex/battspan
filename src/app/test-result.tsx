@@ -6,7 +6,7 @@ import { LevelChart } from '@/components/level-chart';
 import { Screen } from '@/components/screen';
 import { TextLink } from '@/components/text-link';
 import { ThemedText } from '@/components/themed-text';
-import { drainRate } from '@/core/battery/drain-rate';
+import { testDirection, testRate } from '@/core/battery/battery-test';
 import { observedPeriods, observedTime } from '@/core/battery/observed-periods';
 import { MAX_SPACING } from '@/core/battery/reading';
 import { formatDuration } from '@/core/format-duration';
@@ -22,14 +22,15 @@ export default function TestResultScreen() {
   const formatDate = useFormatDate();
   const formatTime = useFormatTime();
   const { tests, removeTest } = useBattery();
-  const { result } = t;
 
   const test = tests.find((item) => String(item.startedAt) === startedAt);
   if (!test) return <Redirect href="/tests" />;
 
   const readings = readingStorage.between(test.startedAt, test.endedAt);
   const periods = observedPeriods(readings);
-  const { changes, rate, quality } = drainRate(readings);
+  const { changes, rate, quality } = testRate(test.kind, readings);
+  const { result } = t;
+  const texts = result[testDirection(test.kind)];
   const length = test.endedAt - test.startedAt;
   const away = length - observedTime(readings);
   const first = readings[0];
@@ -41,12 +42,12 @@ export default function TestResultScreen() {
       title={t.tests.kinds[test.kind].name}
       subtitle={`${formatDate(test.startedAt)}, ${formatDuration(length)}`}>
       <Card background="neutral" border="neutral">
-        <ThemedText>{result.rateTitle}</ThemedText>
+        <ThemedText>{texts.rateTitle}</ThemedText>
         <ThemedText variant="screenTitle" accessibilityRole="text">
           {rate ? t.battery.rate(rate) : result.noRate}
         </ThemedText>
         <ThemedText color="textSecondary">
-          {quality ? result.quality[quality] : result.noRateReason(changes)}
+          {quality ? texts.quality[quality] : texts.noRateReason(changes)}
         </ThemedText>
       </Card>
 
@@ -99,11 +100,11 @@ export default function TestResultScreen() {
 
       <Card>
         <ThemedText variant="heading">{result.meaningTitle}</ThemedText>
-        <ThemedText color="textSecondary">{result.meaning}</ThemedText>
+        <ThemedText color="textSecondary">{texts.meaning}</ThemedText>
       </Card>
       <Card>
         <ThemedText variant="heading">{result.methodTitle}</ThemedText>
-        <ThemedText color="textSecondary">{result.method}</ThemedText>
+        <ThemedText color="textSecondary">{texts.method}</ThemedText>
       </Card>
 
       <TextLink

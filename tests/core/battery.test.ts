@@ -1,4 +1,4 @@
-import { drainRate } from '@/core/battery/drain-rate';
+import { levelRate } from '@/core/battery/level-rate';
 import { observedPeriods, observedTime } from '@/core/battery/observed-periods';
 import { toReading, type Reading } from '@/core/battery/reading';
 import {
@@ -26,6 +26,8 @@ function record(
     ...change(minute),
   }));
 }
+const drainRate = (readings: Reading[]) => levelRate(readings, 'drain');
+const charging = () => ({ state: 'charging' as const });
 /** Drops 5% every hour, first at minute 30. */
 const hourlyDrop = (minute: number) => 80 - 5 * Math.floor((minute + 30) / 60);
 
@@ -56,8 +58,13 @@ describe('drainRate', () => {
     expect(drainRate(record(100, hourlyDrop)).quality).toBe('low'));
 
   it('gives no rate after one change, or none', () => {
-    expect(drainRate(record(60, hourlyDrop))).toEqual({ changes: 1, rate: null, quality: null });
-    expect(drainRate([])).toEqual({ changes: 0, rate: null, quality: null });
+    expect(drainRate(record(60, hourlyDrop))).toEqual({
+      changes: 1,
+      time: 0,
+      rate: null,
+      quality: null,
+    });
+    expect(drainRate([])).toEqual({ changes: 0, time: 0, rate: null, quality: null });
   });
 
   it('does not measure across a gap', () => {
@@ -85,6 +92,41 @@ describe('drainRate', () => {
     expect(drainRate(record(10, (m) => (m < 3 ? 80 : m < 5 ? 75 : 70))).rate).toBeNull());
 });
 
+describe('charge rate (CALC-F)', () => {
+  const rise = (every: number, from = 20) => (m: number) => from + 5 * Math.floor(m / every);
+
+  it('times the rises while charging', () => {
+    // 5% every 20 minutes. Changes at 20, 40 and 60: 10 points in 40 minutes.
+    const result = levelRate(record(60, rise(20), charging), 'charge');
+    expect(result.changes).toBe(3);
+    expect(result.time).toBe(40 * MINUTE);
+    expect(result.rate?.low).toBeCloseTo(10 / (42 / 60), 3);
+    expect(result.rate?.high).toBeCloseTo(10 / (38 / 60), 3);
+  });
+
+  it('does not mix charging and draining', () => {
+    expect(levelRate(record(60, rise(20), charging), 'drain').changes).toBe(0);
+    expect(levelRate(record(160, hourlyDrop), 'charge').changes).toBe(0);
+    const paused = record(50, rise(20), (m) => ({ state: m === 30 ? 'unplugged' : 'charging' }));
+    expect(levelRate(paused, 'charge').rate).toBeNull();
+  });
+
+  it('ends after three rises and 30 minutes of timing', () => {
+    const end = (minutes: number, every: number) =>
+      testEndReason('charging', record(minutes, rise(every), charging));
+    expect(end(59, 20)).toBeNull();
+    expect(end(60, 20)).toBe('complete');
+    // A fast charger: three rises come long before 30 minutes.
+    expect(end(9, 3)).toBeNull();
+    expect(end(33, 3)).toBe('complete');
+  });
+
+  it('ends at 80%, where charging slows down, or when unplugged', () => {
+    expect(testEndReason('charging', record(18, rise(3, 50), charging))).toBe('charged');
+    expect(testEndReason('charging', record(5, () => 30))).toBe('unplugged');
+  });
+});
+
 describe('observedPeriods', () => {
   it('splits at gaps and when charging starts', () => {
     const readings = record(60, () => 80, (m) => (m >= 40 ? { state: 'charging' } : {})).filter(
@@ -109,13 +151,13 @@ describe('observedPeriods', () => {
 
 describe('battery test', () => {
   it('ends after three timed changes', () => {
-    expect(testEndReason(record(100, hourlyDrop))).toBeNull();
-    expect(testEndReason(record(150, hourlyDrop))).toBe('complete');
+    expect(testEndReason('mixed', record(100, hourlyDrop))).toBeNull();
+    expect(testEndReason('mixed', record(150, hourlyDrop))).toBe('complete');
   });
 
   it('ends at 20%, or when plugged in', () => {
-    expect(testEndReason(record(5, () => 20))).toBe('lowBattery');
-    expect(testEndReason(record(5, () => 60, (m) => (m === 5 ? { state: 'charging' } : {})))).toBe(
+    expect(testEndReason('mixed', record(5, () => 20))).toBe('lowBattery');
+    expect(testEndReason('mixed', record(5, () => 60, (m) => (m === 5 ? { state: 'charging' } : {})))).toBe(
       'pluggedIn',
     );
   });

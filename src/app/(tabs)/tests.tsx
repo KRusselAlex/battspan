@@ -7,8 +7,7 @@ import { ListCard } from '@/components/list-card';
 import { ListRow } from '@/components/list-row';
 import { Screen } from '@/components/screen';
 import { ThemedText } from '@/components/themed-text';
-import { TEST_KINDS } from '@/core/battery/battery-test';
-import { drainRate } from '@/core/battery/drain-rate';
+import { TEST_KINDS, testRate } from '@/core/battery/battery-test';
 import { useLanguage } from '@/i18n/language-context';
 import { useFormatDate, useFormatTime } from '@/i18n/use-format-time';
 import { readingStorage } from '@/services/battery/reading-storage';
@@ -50,7 +49,10 @@ export default function TestsScreen() {
           <ThemedText variant="heading">{t.tests.results}</ThemedText>
           <ListCard>
             {tests.map((test, index) => {
-              const { rate } = drainRate(readingStorage.between(test.startedAt, test.endedAt));
+              const { rate } = testRate(
+                test.kind,
+                readingStorage.between(test.startedAt, test.endedAt),
+              );
               return (
                 <ListRow
                   key={test.startedAt}

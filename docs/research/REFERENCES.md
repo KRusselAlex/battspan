@@ -32,6 +32,7 @@ Do not cite a source that is not listed here, and do not cite one for a claim it
 | A11 | [If you want to buy a preowned iPhone](https://support.apple.com/en-us/104999) (published 2026-03-16) | Buyer checks, Settings paths |
 | A12 | [iPhone Parts and Service History](https://support.apple.com/en-us/102658) (published 2026-10-22) | Meaning of Genuine, Used, Unknown |
 | A13 | [Activation Lock for iPhone and iPad](https://support.apple.com/en-us/108794) (published 2026-12-14) | Locked and erased phones |
+| A14 | [Why lithium-ion?](https://www.apple.com/batteries/why-lithium-ion/) (read 2026-12-30) | Fast charging to 80%, then slower charging |
 
 ## B: Peer-reviewed research
 
