@@ -11,15 +11,21 @@ import { CHANGES_NEEDED, testDirection, testPhase, testRate } from '@/core/batte
 import { observedTime } from '@/core/battery/observed-periods';
 import { MAX_SPACING } from '@/core/battery/reading';
 import { formatDuration } from '@/core/format-duration';
+import { useCalculationLoad } from '@/hooks/use-calculation-load';
 import { useLanguage } from '@/i18n/language-context';
 import { useFormatTime } from '@/i18n/use-format-time';
 import { readingStorage } from '@/services/battery/reading-storage';
 import { useBattery } from '@/state/battery-context';
 
+/** Eight see-through layers of moving shapes. */
+const HEAVY_LAYERS = 8;
+
 export default function TestRunScreen() {
   const { t } = useLanguage();
   const formatTime = useFormatTime();
   const { latest, now, activeTest, tests, stopTest } = useBattery();
+  const phase = activeTest ? testPhase(activeTest.kind, now - activeTest.startedAt) : 'still';
+  useCalculationLoad(phase === 'heavy');
 
   if (!activeTest) {
     // The test ended, here or by itself.
@@ -61,7 +67,12 @@ export default function TestRunScreen() {
         </Card>
       ) : null}
 
-      {testPhase(kind, elapsed) === 'moving' ? <MovingGraphics /> : null}
+      {phase === 'heavy' ? (
+        <Card border="danger">
+          <IconLine icon="thermometer" color="danger" title={t.run.warm} body={t.run.tooHot} />
+        </Card>
+      ) : null}
+      {phase === 'still' ? null : <MovingGraphics layers={phase === 'heavy' ? HEAVY_LAYERS : 1} />}
 
       <IconLine icon="info" color="textSecondary" body={t.run.keepOpen} />
       {testDirection(kind) === 'charge' ? (

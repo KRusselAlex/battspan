@@ -222,6 +222,7 @@ export const fr: Translations = {
         detail: 'Le meilleur premier test. Écran fixe et graphismes animés',
       },
       idle: { name: 'Repos', detail: 'Écran allumé, sans activité. Plus lent' },
+      graphics: { name: 'Graphismes', detail: 'Effort intense. L’iPhone chauffe' },
       charging: {
         name: 'Recharge',
         detail: 'La vitesse de votre chargeur, jusqu’à 80 %',
@@ -231,13 +232,14 @@ export const fr: Translations = {
     later: [
       { name: 'Lecture vidéo', detail: 'Décharge sous une charge régulière' },
       { name: 'Navigation web', detail: 'Décharge pendant le chargement de pages' },
-      { name: 'Graphismes et processeur', detail: 'Charge lourde, l’iPhone chauffe' },
     ],
   },
   prepare: {
     workload: {
       mixed: 'L’app alterne écran fixe et graphismes animés toutes les 5 minutes.',
       idle: 'L’écran reste allumé et rien ne bouge.',
+      graphics:
+        'L’app dessine et calcule sans arrêt, donc l’iPhone chauffe. Ne le couvrez pas et ne le laissez pas sans surveillance.',
       charging: 'L’écran reste allumé pendant la recharge. N’utilisez pas l’iPhone.',
     },
     neededTitle: 'Nécessaire pour commencer',
@@ -290,6 +292,8 @@ export const fr: Translations = {
       `Non observé pendant ${time}. La mesure recommence après chaque interruption.`,
     keepOpen:
       'Gardez cet écran ouvert. Il se met à jour une fois par minute pour consommer moins.',
+    warm: 'L’iPhone chauffe',
+    tooHot: 'S’il devient trop chaud pour être tenu, arrêtez le test. L’effort s’arrête aussi si vous quittez cet écran.',
     chargeEnd: 'Il faut aussi 30 minutes entre la première et la dernière hausse, ou 80 %.',
     end: 'Arrêter le test',
   },

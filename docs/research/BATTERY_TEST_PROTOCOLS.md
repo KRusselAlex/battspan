@@ -34,7 +34,7 @@ Stop immediately if the phone becomes very hot, swells or smells.
 | Idle | Screen on, static dark screen | Not real standby, which the app cannot observe |
 | Video | Bundled clip, looped | Not streaming |
 | Browsing | Scripted pages in the app | Not Safari |
-| Graphics/CPU | Repeatable drawing and calculation | Not a commercial game |
+| Graphics | Eight see-through layers of moving shapes, and calculation for 50 ms in every 100 ms. Both stop when the test screen closes | Not a commercial game. A hot iPhone slows itself down, which changes the load |
 | Mixed | Fixed sequence of the above | Not the user's own day |
 | Charging | None; record while plugged in, below 80% | Does not give watts, current or efficiency |
 

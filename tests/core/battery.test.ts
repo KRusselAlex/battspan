@@ -8,6 +8,7 @@ import {
   testEndReason,
   testPhase,
 } from '@/core/battery/battery-test';
+import { calculateFor, LOAD_INTERVAL, LOAD_LENGTH } from '@/core/battery/workload';
 import { formatDuration } from '@/core/format-duration';
 
 const MINUTE = 60_000;
@@ -171,6 +172,19 @@ describe('battery test', () => {
       'still',
     ]);
     expect(testPhase('idle', 5 * MINUTE)).toBe('still');
+  });
+
+  it('keeps the load of the Graphics test constant, and ends it like the other drain tests', () => {
+    expect([0, 5, 60].map((m) => testPhase('graphics', m * MINUTE))).toEqual(Array(3).fill('heavy'));
+    expect(testEndReason('graphics', record(150, hourlyDrop))).toBe('complete');
+    expect(testEndReason('graphics', record(5, () => 20))).toBe('lowBattery');
+  });
+
+  it('calculates for the given time, then stops', () => {
+    let time = 0;
+    expect(calculateFor(50, () => (time += 10))).toBe(4);
+    expect(calculateFor(0, () => 0)).toBe(0);
+    expect(LOAD_LENGTH).toBeLessThan(LOAD_INTERVAL);
   });
 
   it('is interrupted when the app starts again more than a minute after the last reading', () => {
