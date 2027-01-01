@@ -42,7 +42,8 @@
       ],
       "expo-localization",
       "expo-sqlite",
-      "expo-sharing"
+      "expo-sharing",
+      "expo-video"
     ],
     "experiments": {
       "typedRoutes": true,

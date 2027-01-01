@@ -7,6 +7,7 @@ import { ListCard } from '@/components/list-card';
 import { ListRow } from '@/components/list-row';
 import { MovingGraphics } from '@/components/moving-graphics';
 import { Screen } from '@/components/screen';
+import { TestVideo } from '@/components/test-video';
 import { CHANGES_NEEDED, testDirection, testPhase, testRate } from '@/core/battery/battery-test';
 import { observedTime } from '@/core/battery/observed-periods';
 import { MAX_SPACING } from '@/core/battery/reading';
@@ -72,7 +73,9 @@ export default function TestRunScreen() {
           <IconLine icon="thermometer" color="danger" title={t.run.warm} body={t.run.tooHot} />
         </Card>
       ) : null}
-      {phase === 'still' ? null : <MovingGraphics layers={phase === 'heavy' ? HEAVY_LAYERS : 1} />}
+      {phase === 'moving' ? <MovingGraphics /> : null}
+      {phase === 'heavy' ? <MovingGraphics layers={HEAVY_LAYERS} /> : null}
+      {phase === 'video' ? <TestVideo /> : null}
 
       <IconLine icon="info" color="textSecondary" body={t.run.keepOpen} />
       {testDirection(kind) === 'charge' ? (

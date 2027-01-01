@@ -35,6 +35,7 @@ Folders for later phases are created when their first file is needed.
 | 17 | 2026-12-26 | The temporary PDF is deleted after sharing | The user decides which copies exist. |
 | 18 | 2026-12-26 | A kept report stores its finished text, in its language, not the data behind it | It can never change. The cost: it is not translated, and it still holds values after their file is removed. |
 | 19 | 2026-12-26 | A test interrupted by a restart of the app ends at its last reading, and the user says why | iOS gives apps no sign of a shutdown. Asking is honest; guessing would create false warnings. |
+| 20 | 2027-01-01 | The Video test uses a clip drawn by our own script and stored in the app | No copyright question, no internet, and the same load every time. Changing the clip would make older results incomparable. |
 
 To add a text: add it to `src/i18n/en.ts`, then to `fr.ts`. Never write text directly in a screen.
 

@@ -180,6 +180,11 @@ describe('battery test', () => {
     expect(testEndReason('graphics', record(5, () => 20))).toBe('lowBattery');
   });
 
+  it('plays the clip for the whole Video test', () => {
+    expect([0, 5, 60].map((m) => testPhase('video', m * MINUTE))).toEqual(Array(3).fill('video'));
+    expect(testEndReason('video', record(150, hourlyDrop))).toBe('complete');
+  });
+
   it('calculates for the given time, then stops', () => {
     let time = 0;
     expect(calculateFor(50, () => (time += 10))).toBe(4);

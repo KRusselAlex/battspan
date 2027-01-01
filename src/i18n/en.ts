@@ -203,12 +203,12 @@ export const en = {
     kinds: {
       mixed: { name: 'Mixed use', detail: 'Best first test. Still screen and moving graphics' },
       idle: { name: 'Idle', detail: 'Screen on, doing nothing. Slower' },
+      video: { name: 'Video', detail: 'A silent clip, repeated. A steady, everyday load' },
       graphics: { name: 'Graphics', detail: 'Heavy load. The iPhone gets warm' },
       charging: { name: 'Charging', detail: 'How fast your charger fills the battery, up to 80%' },
     },
     laterTitle: 'Coming later',
     later: [
-      { name: 'Video playback', detail: 'Drain under a steady load' },
       { name: 'Browsing', detail: 'Drain while pages load' },
     ],
   },
@@ -216,6 +216,8 @@ export const en = {
     workload: {
       mixed: 'The app switches between a still screen and moving graphics every 5 minutes.',
       idle: 'The screen stays on and nothing moves.',
+      video:
+        'The app repeats a short silent clip. It is stored in the app, so nothing is streamed from the internet.',
       graphics:
         'The app draws and calculates without a break, so the iPhone gets warm. Do not cover it, and do not leave it alone.',
       charging: 'The screen stays on while the battery charges. Do not use the iPhone.',
@@ -269,6 +271,7 @@ export const en = {
     keepOpen: 'Keep this screen open. It updates once a minute to use less battery.',
     warm: 'The iPhone gets warm',
     tooHot: 'If it feels too hot to hold, end the test. The load also stops when you leave this screen.',
+    videoFailed: 'The video could not play, so this is not a Video test. End it and start again.',
     chargeEnd: 'It also needs 30 minutes between the first and last rise, or 80%.',
     end: 'End test early',
   },

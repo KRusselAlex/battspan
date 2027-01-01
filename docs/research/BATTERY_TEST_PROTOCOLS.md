@@ -32,7 +32,7 @@ Stop immediately if the phone becomes very hot, swells or smells.
 | Test | Workload | Main limitation |
 | --- | --- | --- |
 | Idle | Screen on, static dark screen | Not real standby, which the app cannot observe |
-| Video | Bundled clip, looped | Not streaming |
+| Video | Bundled clip, looped: 8 s, 1920×1080, 30 frames/s, H.264, no sound | Not streaming, and no sound |
 | Browsing | Scripted pages in the app | Not Safari |
 | Graphics | Eight see-through layers of moving shapes, and calculation for 50 ms in every 100 ms. Both stop when the test screen closes | Not a commercial game. A hot iPhone slows itself down, which changes the load |
 | Mixed | Fixed sequence of the above | Not the user's own day |
