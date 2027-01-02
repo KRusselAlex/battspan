@@ -27,6 +27,7 @@ Follow the [README](../README.md#run-it-on-an-iphone), then check:
 - [ ] Tests: switch to another app for 5 minutes and return. The test is still running and shows the time not observed.
 - [ ] Tests: during a test, swipe Battspan away, wait 2 minutes and reopen it. The dashboard asks "Did your iPhone shut
       down?". The answer appears in the result and can be changed. Do not drain a battery on purpose to test this.
+- [ ] Tests: Browsing scrolls a page by itself and opens a new one every 20 seconds, also in Airplane Mode.
 - [ ] Tests: Video moves from the first second, repeats smoothly, and continues after switching to another app and back.
       Music from another app keeps playing.
 - [ ] Tests: Graphics shows moving shapes and the heat warning. "End test early" reacts at once. Stay with the iPhone and

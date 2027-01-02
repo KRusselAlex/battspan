@@ -7,6 +7,7 @@ import { ListCard } from '@/components/list-card';
 import { ListRow } from '@/components/list-row';
 import { MovingGraphics } from '@/components/moving-graphics';
 import { Screen } from '@/components/screen';
+import { TestBrowser } from '@/components/test-browser';
 import { TestVideo } from '@/components/test-video';
 import { CHANGES_NEEDED, testDirection, testPhase, testRate } from '@/core/battery/battery-test';
 import { observedTime } from '@/core/battery/observed-periods';
@@ -76,6 +77,7 @@ export default function TestRunScreen() {
       {phase === 'moving' ? <MovingGraphics /> : null}
       {phase === 'heavy' ? <MovingGraphics layers={HEAVY_LAYERS} /> : null}
       {phase === 'video' ? <TestVideo /> : null}
+      {phase === 'browsing' ? <TestBrowser /> : null}
 
       <IconLine icon="info" color="textSecondary" body={t.run.keepOpen} />
       {testDirection(kind) === 'charge' ? (

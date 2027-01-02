@@ -1,7 +1,7 @@
 import { levelRate, type Direction, type RateResult } from './level-rate';
 import { isPluggedIn, READING_INTERVAL, type Reading } from './reading';
 
-export const TEST_KINDS = ['mixed', 'idle', 'video', 'graphics', 'charging'] as const;
+export const TEST_KINDS = ['mixed', 'idle', 'browsing', 'video', 'graphics', 'charging'] as const;
 export type TestKind = (typeof TEST_KINDS)[number];
 
 const END_REASONS = [
@@ -88,12 +88,12 @@ export function needsAnswer(test: FinishedTest): boolean {
   return test.endReason === 'interrupted' && test.cause === undefined;
 }
 
-export type Phase = 'still' | 'moving' | 'heavy' | 'video';
+export type Phase = 'still' | 'moving' | 'heavy' | 'video' | 'browsing';
 
 /** What the test screen does at this moment. */
 export function testPhase(kind: TestKind, elapsed: number): Phase {
   if (kind === 'graphics') return 'heavy';
-  if (kind === 'video') return 'video';
+  if (kind === 'video' || kind === 'browsing') return kind;
   return kind === 'mixed' && Math.floor(elapsed / PHASE_LENGTH) % 2 === 1 ? 'moving' : 'still';
 }
 

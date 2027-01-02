@@ -7,6 +7,8 @@ Add an entry under "Unreleased" in the same commit as the change it describes.
 
 ### Added
 
+- Battery test "Browsing": six web pages from the app itself, opened and scrolled in turn. No website is contacted.
+- `react-native-webview`.
 - Battery test "Video": a silent 1080p clip from the app, repeated. The clip is drawn by `scripts/make-test-clip.py`.
 - `expo-video`.
 - Battery test "Graphics": a constant heavy load of drawing and calculation, with a heat warning.

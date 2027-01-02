@@ -67,13 +67,6 @@ export default function TestsScreen() {
           </ListCard>
         </>
       ) : null}
-
-      <ThemedText variant="heading">{t.tests.laterTitle}</ThemedText>
-      <ListCard>
-        {t.tests.later.map((item, index) => (
-          <ListRow key={item.name} isFirst={index === 0} title={item.name} detail={item.detail} />
-        ))}
-      </ListCard>
     </Screen>
   );
 }
